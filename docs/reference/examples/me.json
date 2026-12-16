@@ -1,0 +1,511 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "DELETE /api/v1/me": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_account.py::test_delete_account",
+        "路径": "/api/v1/me",
+        "查询参数": {},
+        "请求": {
+          "confirm": true
+        },
+        "状态码": 200,
+        "回答": {
+          "deleted": true
+        }
+      },
+      "错误": {
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_account.py::test_delete_account_requires_web_session",
+          "路径": "/api/v1/me",
+          "查询参数": {},
+          "请求": {
+            "confirm": true
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "仅网站会话可用",
+            "request_id": "640d580f4c6b4156",
+            "retryable": false
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_account.py::test_delete_account",
+          "路径": "/api/v1/me",
+          "查询参数": {},
+          "请求": {},
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {
+              "fields": [
+                "confirm"
+              ]
+            },
+            "message": "请求格式不正确",
+            "request_id": "242ffd079d4249cd",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "DELETE /api/v1/me/identities/{identity_id}": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_auth_google_extension.py::test_link_and_unlink_google",
+        "路径": "/api/v1/me/identities/idn_示例1",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "created_at": "2026-11-23T13:23:23.892722+09:00",
+          "email": "user1@example.com",
+          "id": "usr_示例2",
+          "identities": [
+            {
+              "email": "user1@example.com",
+              "id": "idn_示例3",
+              "provider": "email"
+            }
+          ],
+          "must_change_password": false,
+          "preferences": {
+            "default_bilingual": null,
+            "default_domain": null,
+            "default_target_language": null,
+            "overlay_styles": null,
+            "subtitle_buffering": null,
+            "ui_language": "zh"
+          },
+          "terms": {
+            "accepted_version": "1.1",
+            "current_version": "1.1"
+          }
+        }
+      },
+      "错误": {
+        "auth.last_identity": {
+          "环境": "模拟",
+          "来自测试": "tests/test_auth_google_extension.py::test_link_and_unlink_google",
+          "路径": "/api/v1/me/identities/idn_示例1",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 409,
+          "回答": {
+            "code": "auth.last_identity",
+            "details": {},
+            "message": "auth.last_identity",
+            "request_id": "e217519313bd4faf",
+            "retryable": false
+          }
+        },
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_auth_google_extension.py::test_unlink_other_users_identity",
+          "路径": "/api/v1/me/identities/idn_示例1",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "f40380f8395143c0",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "GET /api/v1/me": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_legal.py::test_old_account_has_not_accepted",
+        "路径": "/api/v1/me",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "created_at": "2026-11-23T13:44:48.082277+09:00",
+          "email": "user1@example.com",
+          "id": "usr_示例1",
+          "identities": [
+            {
+              "email": "user1@example.com",
+              "id": "idn_示例2",
+              "provider": "email"
+            }
+          ],
+          "must_change_password": false,
+          "preferences": {
+            "default_bilingual": null,
+            "default_domain": null,
+            "default_target_language": null,
+            "overlay_styles": null,
+            "subtitle_buffering": null,
+            "ui_language": "zh"
+          },
+          "terms": {
+            "accepted_version": null,
+            "current_version": "1.1"
+          }
+        }
+      },
+      "错误": {
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_account.py::test_delete_account",
+          "路径": "/api/v1/me",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "aa6ac11408764df5",
+            "retryable": false
+          }
+        },
+        "auth.session_expired": {
+          "环境": "模拟",
+          "来自测试": "tests/test_account.py::test_delete_account",
+          "路径": "/api/v1/me",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 401,
+          "回答": {
+            "code": "auth.session_expired",
+            "details": {},
+            "message": "auth.session_expired",
+            "request_id": "9d7e303c1cee436f",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "GET /api/v1/me/last-watched": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_account.py::test_last_watched_isolated",
+        "路径": "/api/v1/me/last-watched",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "last_watched": null
+        }
+      },
+      "错误": {}
+    },
+    "GET /api/v1/me/preferences": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_iss181_s2_timing.py::test_timing_log_records_requests_and_loop",
+        "路径": "/api/v1/me/preferences",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "ui_language": "zh"
+        }
+      },
+      "错误": {}
+    },
+    "PATCH /api/v1/me/preferences": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_account.py::test_preferences_clear_value",
+        "路径": "/api/v1/me/preferences",
+        "查询参数": {},
+        "请求": {
+          "default_domain": null
+        },
+        "状态码": 200,
+        "回答": {
+          "ui_language": "zh"
+        }
+      },
+      "错误": {
+        "auth.password_change_required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_user_disable.py::test_must_change_session_can_only_see_self_change_password_logout",
+          "路径": "/api/v1/me/preferences",
+          "查询参数": {},
+          "请求": {},
+          "状态码": 403,
+          "回答": {
+            "code": "auth.password_change_required",
+            "details": {},
+            "message": "auth.password_change_required",
+            "request_id": "a803ed7a1fbc42ae",
+            "retryable": false
+          }
+        },
+        "request.csrf_failed": {
+          "环境": "模拟",
+          "来自测试": "tests/test_auth_password.py::test_csrf_required_for_web_writes",
+          "路径": "/api/v1/me/preferences",
+          "查询参数": {},
+          "请求": {
+            "default_bilingual": true
+          },
+          "状态码": 403,
+          "回答": {
+            "code": "request.csrf_failed",
+            "details": {},
+            "message": "request.csrf_failed",
+            "request_id": "174c4a9280b74bd3",
+            "retryable": false
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_account.py::test_preferences_patch_merge_and_validation",
+          "路径": "/api/v1/me/preferences",
+          "查询参数": {},
+          "请求": {
+            "ui_language": "fr"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {
+              "fields": [
+                "ui_language"
+              ]
+            },
+            "message": "请求格式不正确",
+            "request_id": "767396ec137d4480",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "POST /api/v1/me/identities/google": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_auth_google_extension.py::test_link_and_unlink_google",
+        "路径": "/api/v1/me/identities/google",
+        "查询参数": {},
+        "请求": {
+          "return_to": "/settings/account"
+        },
+        "状态码": 200,
+        "回答": {
+          "redirect_url": "<省略，共 399 个字符>"
+        }
+      },
+      "错误": {}
+    },
+    "POST /api/v1/me/password": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_user_disable.py::test_change_password_then_everything_works_and_extension_logs_in",
+        "路径": "/api/v1/me/password",
+        "查询参数": {},
+        "请求": {
+          "password": "<占位>"
+        },
+        "状态码": 200,
+        "回答": {
+          "created_at": "2026-11-23T13:48:52.986124+09:00",
+          "email": "user1@example.com",
+          "id": "usr_示例1",
+          "identities": [
+            {
+              "email": "user1@example.com",
+              "id": "idn_示例2",
+              "provider": "email"
+            }
+          ],
+          "must_change_password": false,
+          "preferences": {
+            "default_bilingual": null,
+            "default_domain": null,
+            "default_target_language": null,
+            "overlay_styles": null,
+            "subtitle_buffering": null,
+            "ui_language": "zh"
+          },
+          "terms": {
+            "accepted_version": "1.1",
+            "current_version": "1.1"
+          }
+        }
+      },
+      "错误": {
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_user_disable.py::test_change_password_needs_login",
+          "路径": "/api/v1/me/password",
+          "查询参数": {},
+          "请求": {
+            "password": "<占位>"
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "8c39405d7a1e47b9",
+            "retryable": false
+          }
+        },
+        "auth.session_expired": {
+          "环境": "模拟",
+          "来自测试": "tests/test_admin_users.py::test_change_password_waiting_while_admin_resets_again_is_refused",
+          "路径": "/api/v1/me/password",
+          "查询参数": {},
+          "请求": {
+            "password": "<占位>"
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.session_expired",
+            "details": {},
+            "message": "auth.session_expired",
+            "request_id": "0794e2884b574166",
+            "retryable": false
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_user_disable.py::test_new_password_rules[参数化]",
+          "路径": "/api/v1/me/password",
+          "查询参数": {},
+          "请求": {
+            "password": "<占位>"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {
+              "field": "password"
+            },
+            "message": "密码不符合要求",
+            "request_id": "018add82210643c3",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "POST /api/v1/me/terms": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_legal.py::test_accept_current_version_records_once",
+        "路径": "/api/v1/me/terms",
+        "查询参数": {},
+        "请求": {
+          "version": "1.1"
+        },
+        "状态码": 200,
+        "回答": {
+          "created_at": "2026-11-23T13:44:48.409483+09:00",
+          "email": "user1@example.com",
+          "id": "usr_示例1",
+          "identities": [
+            {
+              "email": "user1@example.com",
+              "id": "idn_示例2",
+              "provider": "email"
+            }
+          ],
+          "must_change_password": false,
+          "preferences": {
+            "default_bilingual": null,
+            "default_domain": null,
+            "default_target_language": null,
+            "overlay_styles": null,
+            "subtitle_buffering": null,
+            "ui_language": "zh"
+          },
+          "terms": {
+            "accepted_version": "1.1",
+            "current_version": "1.1"
+          }
+        }
+      },
+      "错误": {
+        "auth.password_change_required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_user_disable.py::test_must_change_session_can_only_see_self_change_password_logout",
+          "路径": "/api/v1/me/terms",
+          "查询参数": {},
+          "请求": {
+            "version": "x"
+          },
+          "状态码": 403,
+          "回答": {
+            "code": "auth.password_change_required",
+            "details": {},
+            "message": "auth.password_change_required",
+            "request_id": "563b742ced49454b",
+            "retryable": false
+          }
+        },
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_legal.py::test_requires_login",
+          "路径": "/api/v1/me/terms",
+          "查询参数": {},
+          "请求": {
+            "version": "1.1"
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "a953c50c28a94661",
+            "retryable": false
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_legal.py::test_invalid_body_rejected",
+          "路径": "/api/v1/me/terms",
+          "查询参数": {},
+          "请求": {
+            "version": ""
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {
+              "fields": [
+                "version"
+              ]
+            },
+            "message": "请求格式不正确",
+            "request_id": "4e465ec458ff4002",
+            "retryable": false
+          }
+        },
+        "terms.version_outdated": {
+          "环境": "模拟",
+          "来自测试": "tests/test_legal.py::test_outdated_version_rejected",
+          "路径": "/api/v1/me/terms",
+          "查询参数": {},
+          "请求": {
+            "version": "0.9"
+          },
+          "状态码": 409,
+          "回答": {
+            "code": "terms.version_outdated",
+            "details": {
+              "current_version": "1.1"
+            },
+            "message": "terms.version_outdated",
+            "request_id": "909345ad1bfd4a03",
+            "retryable": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "GET /api/v1/health": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_iss181_s4_ops.py::test_worker_status_each_and_replaced",
+        "路径": "/api/v1/health",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "simulated": false,
+          "status": "ok",
+          "worker": "ok"
+        }
+      },
+      "错误": {}
+    }
+  }
+}

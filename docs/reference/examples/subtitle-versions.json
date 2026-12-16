@@ -1,0 +1,244 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "GET /api/v1/subtitle-versions/{version_id}/cues": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_f11_3.py::test_copy_independent_and_no_owner_info",
+        "路径": "/api/v1/subtitle-versions/sub_示例1/cues",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "cues": [
+            {
+              "cue_id": "c0",
+              "end_ms": 2000,
+              "epoch": 0,
+              "finalized": true,
+              "revision": 1,
+              "sentence_id": null,
+              "source_text": "Hello.",
+              "start_ms": 0,
+              "target_text": "您好。"
+            },
+            {
+              "cue_id": "c1",
+              "end_ms": 5000,
+              "epoch": 0,
+              "finalized": true,
+              "revision": 1,
+              "sentence_id": null,
+              "source_text": "Bye.",
+              "start_ms": 3000,
+              "target_text": "再见。"
+            }
+          ],
+          "source": [
+            {
+              "end_ms": 2000,
+              "start_ms": 0,
+              "text": "Hello."
+            },
+            {
+              "end_ms": 5000,
+              "start_ms": 3000,
+              "text": "Bye."
+            }
+          ],
+          "version": {
+            "coverage": {
+              "blocks": [
+                [
+                  0,
+                  200000
+                ]
+              ],
+              "complete": false,
+              "gaps": [
+                [
+                  200000,
+                  600000
+                ]
+              ],
+              "label": "percent",
+              "percent": 33,
+              "processed_ms": 200000,
+              "total_cues": 2,
+              "total_ms": 600000,
+              "untranslated_cues": 0
+            },
+            "created_at": "2026-11-23T13:34:55.815521+09:00",
+            "domain": {
+              "custom_text": null,
+              "id": "general"
+            },
+            "id": "sub_示例1",
+            "library_item_id": "lib_示例3",
+            "missing": [
+              [
+                200000,
+                600000
+              ]
+            ],
+            "origin": "mine",
+            "refused_cues": 0,
+            "simulated": false,
+            "source_kind": "audio",
+            "source_language": "en",
+            "status": "partial",
+            "stopped": true,
+            "target_language": "zh-Hans",
+            "total_cues": 2,
+            "untranslated_cues": 0,
+            "updated_at": "2026-11-23T13:34:55.830878+09:00",
+            "video_id": "vid_示例2"
+          },
+          "video": {
+            "canonical_url": "https://www.youtube.com/watch?v=rbwk6gqndcf",
+            "id": "vid_示例2",
+            "platform": "youtube",
+            "platform_video_id": "rbwk6gqndcf"
+          }
+        }
+      },
+      "错误": {
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_saved.py::test_only_own_versions",
+          "路径": "/api/v1/subtitle-versions/sub_示例1/cues",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "2c333e754dff42fe",
+            "retryable": false
+          }
+        },
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_admin_content.py::test_delete_is_real_and_removes_everything",
+          "路径": "/api/v1/subtitle-versions/sub_示例1/cues",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "6d13300805394317",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "POST /api/v1/subtitle-versions/{version_id}/reuse": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_f11_2.py::test_after_reuse_owner_switches_to_better",
+        "路径": "/api/v1/subtitle-versions/sub_示例1/reuse",
+        "查询参数": {},
+        "请求": {
+          "video_meta": {
+            "author": "A",
+            "duration_ms": 600000,
+            "title": "My copy"
+          }
+        },
+        "状态码": 200,
+        "回答": {
+          "library_item_id": "lib_示例2",
+          "version": {
+            "coverage": {
+              "blocks": [
+                [
+                  0,
+                  300000
+                ]
+              ],
+              "complete": false,
+              "gaps": [
+                [
+                  300000,
+                  600000
+                ]
+              ],
+              "label": "percent",
+              "percent": 50,
+              "processed_ms": 300000,
+              "total_cues": 2,
+              "total_ms": 600000,
+              "untranslated_cues": 0
+            },
+            "created_at": "2026-11-23T13:34:42.251241+09:00",
+            "domain": {
+              "custom_text": null,
+              "id": "general"
+            },
+            "id": "sub_示例1",
+            "library_item_id": "lib_示例2",
+            "missing": [
+              [
+                300000,
+                600000
+              ]
+            ],
+            "origin": "shared",
+            "refused_cues": 0,
+            "simulated": false,
+            "source_kind": "audio",
+            "source_language": "en",
+            "status": "partial",
+            "stopped": false,
+            "target_language": "zh-Hans",
+            "total_cues": 2,
+            "untranslated_cues": 0,
+            "updated_at": "2026-11-23T13:34:42.251241+09:00",
+            "video_id": "vid_示例3"
+          }
+        }
+      },
+      "错误": {
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_f11_2.py::test_reuse_bad_ids",
+          "路径": "/api/v1/subtitle-versions/sub_示例1/reuse",
+          "查询参数": {},
+          "请求": {},
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "c474640ce1f94220",
+            "retryable": false
+          }
+        },
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_f11_2.py::test_reuse_after_revoke_not_found",
+          "路径": "/api/v1/subtitle-versions/sub_示例1/reuse",
+          "查询参数": {},
+          "请求": {
+            "video_meta": {
+              "author": "A",
+              "duration_ms": 600000,
+              "title": "My copy"
+            }
+          },
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "49585443f825460c",
+            "retryable": false
+          }
+        }
+      }
+    }
+  }
+}

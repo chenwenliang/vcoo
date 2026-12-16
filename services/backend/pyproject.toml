@@ -1,0 +1,39 @@
+[project]
+name = "vco-backend"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.141.1",
+  "uvicorn==0.53.0",
+  "pydantic==2.13.5",
+  "pydantic-settings==2.15.0",
+  "sqlalchemy==2.0.54",
+  # SQLAlchemy 在 Linux（x86_64 等）上才会顺带装它，Mac 上不装；写死后两边装的一样（ISS-169，2026-11-01 用户决定）
+  "greenlet==3.5.6",
+  "alembic==1.20.0",
+  "psycopg[binary]==3.3.6",
+  # 语音检测与切段 S3 起在插件里做（ISS-181 S3，PLAN-025-v4-S3），后端不再用 numpy、onnxruntime
+  "cryptography==50.0.1",
+  "httpx==0.28.1",
+  # 代码直接用到的，原来只靠 fastapi / httpx 顺带装进来（PLAN-015-v1-B2，R-P2-27）；httpcore 的内部写法见 adapters/http_call.guarded_transport
+  "anyio==4.15.1",
+  "starlette==1.7.0",
+  "httpcore==1.0.9",
+  "pyjwt[crypto]==2.15.0",
+  "email-validator==2.3.0",
+  # 图形校验码（F04.9，PLAN-009-v1-F04.9）
+  "pillow==12.3.0",
+  # 国家地址库读取（F18.1b，PLAN-010-v1-F18.1b Q2；库文件见 scripts/update-geoip.sh）
+  "maxminddb==3.2.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.1.1", "pytest-xdist==3.8.0", "srt==3.5.3", "aiosmtpd==1.4.6"]
+
+[tool.setuptools.packages.find]
+include = ["vco*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+faulthandler_timeout = 60
+markers = ["worker_errors_expected: 这项测试预期处理程序记下意外出错（C1 审查低 7，见 tests/conftest.py _no_swallowed_worker_errors）"]

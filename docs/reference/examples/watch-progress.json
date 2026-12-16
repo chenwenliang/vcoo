@@ -1,0 +1,61 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "POST /api/v1/watch-progress": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_account.py::test_last_watched_isolated",
+        "路径": "/api/v1/watch-progress",
+        "查询参数": {},
+        "请求": {
+          "position_ms": 5,
+          "video_id": "vid_示例1"
+        },
+        "状态码": 204,
+        "回答": null
+      },
+      "错误": {
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_account.py::test_watch_progress_and_last_watched",
+          "路径": "/api/v1/watch-progress",
+          "查询参数": {},
+          "请求": {
+            "position_ms": 1,
+            "video_id": "vid_missing"
+          },
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "6185cb669a7e42f1",
+            "retryable": false
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_account.py::test_watch_progress_and_last_watched",
+          "路径": "/api/v1/watch-progress",
+          "查询参数": {},
+          "请求": {
+            "position_ms": -1,
+            "video_id": "vid_示例1"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {
+              "fields": [
+                "position_ms"
+              ]
+            },
+            "message": "请求格式不正确",
+            "request_id": "d3d9d639d1134c6a",
+            "retryable": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+#!/bin/sh
+# git commit 前的本机检查（PLAN-015-v1-B5）；做什么、怎么跳过见 scripts/pre-commit.mjs。
+command -v node >/dev/null 2>&1 || { echo "提交前检查：找不到 node，不让提交（在终端里提交，或按 README 装好 Node 24）" >&2; exit 1; }
+exec node "$(dirname "$0")/../pre-commit.mjs"

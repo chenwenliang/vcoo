@@ -1,0 +1,367 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "DELETE /api/v1/model-profiles/{profile_id}": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_f09_3.py::test_iss043_paid_asr_result_kept_when_profile_deleted",
+        "路径": "/api/v1/model-profiles/mp_示例1",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 204,
+        "回答": null
+      },
+      "错误": {
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_profiles.py::test_other_users_profile_not_accessible",
+          "路径": "/api/v1/model-profiles/mp_示例1",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "47d04750a7c8457c",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "DELETE /api/v1/model-profiles/{profile_id}/key": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_profiles.py::test_delete_key_and_profile",
+        "路径": "/api/v1/model-profiles/mp_示例1/key",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "capabilities": {},
+          "endpoint": "https://api.example.com/v1",
+          "has_key": false,
+          "id": "mp_示例1",
+          "key_mask": null,
+          "model": "gpt-x",
+          "protocol": "openai_compatible",
+          "purpose": "translation",
+          "test_error_code": null,
+          "test_status": "untested",
+          "tested_at": null,
+          "usable": false
+        }
+      },
+      "错误": {
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_profiles.py::test_other_users_profile_not_accessible",
+          "路径": "/api/v1/model-profiles/mp_示例1/key",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "ec6d3f81873a4ece",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "GET /api/v1/model-profiles": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_profiles.py::test_save_never_returns_key",
+        "路径": "/api/v1/model-profiles",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "items": [
+            {
+              "capabilities": {},
+              "endpoint": "https://api.example.com/v1",
+              "has_key": true,
+              "id": "mp_示例1",
+              "key_mask": "••••1234",
+              "model": "gpt-x",
+              "protocol": "openai_compatible",
+              "purpose": "translation",
+              "retry_after_s": null,
+              "test_error_code": null,
+              "test_status": "untested",
+              "tested_at": null,
+              "usable": false
+            }
+          ]
+        }
+      },
+      "错误": {
+        "auth.password_change_required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_user_disable.py::test_must_change_session_can_only_see_self_change_password_logout",
+          "路径": "/api/v1/model-profiles",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 403,
+          "回答": {
+            "code": "auth.password_change_required",
+            "details": {},
+            "message": "auth.password_change_required",
+            "request_id": "15d736d1c9df42cf",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "POST /api/v1/model-profiles": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_iss181_s3_upload.py::test_format_and_min_segment_by_profile[参数化]",
+        "路径": "/api/v1/model-profiles",
+        "查询参数": {},
+        "请求": {
+          "api_key": "<占位>",
+          "endpoint": "https://93.184.216.34/asr",
+          "model": "whisperx",
+          "protocol": "whisperx",
+          "purpose": "asr"
+        },
+        "状态码": 200,
+        "回答": {
+          "capabilities": {},
+          "endpoint": "https://93.184.216.34/asr",
+          "has_key": true,
+          "id": "mp_示例1",
+          "key_mask": "••••1111",
+          "model": "whisperx",
+          "protocol": "whisperx",
+          "purpose": "asr",
+          "test_error_code": null,
+          "test_status": "untested",
+          "tested_at": null,
+          "usable": false
+        }
+      },
+      "错误": {
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_profiles.py::test_extension_cannot_change_profiles",
+          "路径": "/api/v1/model-profiles",
+          "查询参数": {},
+          "请求": {
+            "api_key": "<占位>",
+            "endpoint": "https://api.example.com/v1",
+            "model": "m",
+            "protocol": "openai_compatible",
+            "purpose": "translation"
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "仅网站会话可用",
+            "request_id": "ed1c8b23f2584493",
+            "retryable": false
+          }
+        },
+        "profile.endpoint_blocked": {
+          "环境": "模拟",
+          "来自测试": "tests/test_profiles.py::test_unsafe_endpoint_rejected",
+          "路径": "/api/v1/model-profiles",
+          "查询参数": {},
+          "请求": {
+            "api_key": "<占位>",
+            "endpoint": "https://api.example.com/v1",
+            "model": "gpt-x",
+            "protocol": "openai_compatible",
+            "purpose": "translation"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "profile.endpoint_blocked",
+            "details": {},
+            "message": "地址指向内网或保留地址",
+            "request_id": "02144fd799544909",
+            "retryable": false
+          }
+        },
+        "profile.endpoint_invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss214_216.py::test_u7_bad_host_format_is_endpoint_invalid[参数化]",
+          "路径": "/api/v1/model-profiles",
+          "查询参数": {},
+          "请求": {
+            "api_key": "<占位>",
+            "endpoint": "https://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.example.com/v1",
+            "model": "gpt-x",
+            "protocol": "openai_compatible",
+            "purpose": "translation"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "profile.endpoint_invalid",
+            "details": {},
+            "message": "域名格式不正确",
+            "request_id": "44dd5413f8784498",
+            "retryable": false
+          }
+        },
+        "profile.key_required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_profiles.py::test_endpoint_change_requires_key",
+          "路径": "/api/v1/model-profiles",
+          "查询参数": {},
+          "请求": {
+            "endpoint": "https://api.example.com/v1",
+            "model": "gpt-x",
+            "protocol": "gemini",
+            "purpose": "translation"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "profile.key_required",
+            "details": {},
+            "message": "profile.key_required",
+            "request_id": "3d02c2fa33d044f1",
+            "retryable": false
+          }
+        },
+        "profile.model_duplicate": {
+          "环境": "模拟",
+          "来自测试": "tests/test_profiles.py::test_model_name_must_differ_between_purposes",
+          "路径": "/api/v1/model-profiles",
+          "查询参数": {},
+          "请求": {
+            "api_key": "<占位>",
+            "endpoint": "https://api.example.com/v1",
+            "model": "GPT-X",
+            "protocol": "openai_compatible",
+            "purpose": "asr"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "profile.model_duplicate",
+            "details": {
+              "field": "model"
+            },
+            "message": "profile.model_duplicate",
+            "request_id": "c58f465bc2fb4b3e",
+            "retryable": false
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_whisperx.py::test_not_allowed_for_translation",
+          "路径": "/api/v1/model-profiles",
+          "查询参数": {},
+          "请求": {
+            "api_key": "<占位>",
+            "endpoint": "https://asr.example.com/asr",
+            "model": "whisperx",
+            "protocol": "whisperx",
+            "purpose": "translation"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {},
+            "message": "WhisperX（自建）只用于语音识别",
+            "request_id": "02025191d2d744a1",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "POST /api/v1/model-profiles/{profile_id}/test": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_iss126.py::test_error_statuses_mean_what_the_page_says[参数化]",
+        "路径": "/api/v1/model-profiles/mp_示例1/test",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "capabilities": {},
+          "endpoint": "https://asr.example.com/asr",
+          "has_key": true,
+          "id": "mp_示例1",
+          "key_mask": "••••1234",
+          "model": "whisperx",
+          "protocol": "whisperx",
+          "purpose": "asr",
+          "test_error_code": "model.not_found",
+          "test_status": "failed",
+          "tested_at": "2026-11-23T04:35:28.067652+00:00",
+          "usable": false
+        }
+      },
+      "错误": {
+        "auth.rate_limited": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss135_141.py::test_t5_second_test_of_same_profile_refused",
+          "路径": "/api/v1/model-profiles/mp_示例1/test",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 429,
+          "回答": {
+            "code": "auth.rate_limited",
+            "details": {
+              "retry_after_s": 150
+            },
+            "message": "auth.rate_limited",
+            "request_id": "30967ff8da2940f3",
+            "retryable": true
+          }
+        },
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss135_141.py::test_t4_profile_deleted_during_test",
+          "路径": "/api/v1/model-profiles/mp_示例1/test",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "d3b18a772d924251",
+            "retryable": false
+          }
+        },
+        "profile.changed_during_test": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss135_141.py::test_t2_delete_key_during_test",
+          "路径": "/api/v1/model-profiles/mp_示例1/test",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 409,
+          "回答": {
+            "code": "profile.changed_during_test",
+            "details": {},
+            "message": "profile.changed_during_test",
+            "request_id": "1e11856dd8614577",
+            "retryable": false
+          }
+        },
+        "profile.key_required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_profiles.py::test_delete_key_and_profile",
+          "路径": "/api/v1/model-profiles/mp_示例1/test",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 422,
+          "回答": {
+            "code": "profile.key_required",
+            "details": {},
+            "message": "profile.key_required",
+            "request_id": "481c33a79bbf4cbf",
+            "retryable": false
+          }
+        }
+      }
+    }
+  }
+}

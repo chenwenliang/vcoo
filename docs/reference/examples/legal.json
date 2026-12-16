@@ -1,0 +1,20 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "GET /api/v1/legal": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_legal.py::test_legal_public_without_login",
+        "路径": "/api/v1/legal",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "effective_date": "2026-10-22",
+          "version": "1.1"
+        }
+      },
+      "错误": {}
+    }
+  }
+}

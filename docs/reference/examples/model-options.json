@@ -1,0 +1,66 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "GET /api/v1/model-options": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_admin_models.py::test_create_appears_for_users_at_end_of_group_and_is_logged",
+        "路径": "/api/v1/model-options",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "endpoints": {
+            "anthropic": "https://api.anthropic.com",
+            "gemini": "https://generativelanguage.googleapis.com",
+            "openai_compatible": "https://api.openai.com/v1",
+            "whisperx": ""
+          },
+          "items": [
+            {
+              "endpoint": null,
+              "hint": {
+                "en": "Works for subtitles in our tests, about 1–2 s per segment (slower than the recommended one). Uses an OpenAI API key.",
+                "ja": "実測で字幕に使用できます。1 区間あたり約 1〜2 秒で、おすすめより少し遅めです。OpenAI の API キーを使用します。",
+                "zh": "实测可用于字幕，每段约 1–2 秒，比推荐的慢一些；使用 OpenAI 的 API Key。"
+              },
+              "is_default": true,
+              "model": "whisper-1",
+              "protocol": "openai_compatible",
+              "purpose": "asr",
+              "tag": "usable"
+            },
+            {
+              "endpoint": "https://api.groq.com/openai/v1",
+              "hint": {
+                "en": "Fastest in our tests (about 0.5 s per segment) with good accuracy. This model is provided by Groq; Groq's address has been filled in. Please use a Groq API key.",
+                "ja": "実測で最速（1 区間あたり約 0.5 秒）、精度も良好です。このモデルは Groq が提供しているため、Groq のアドレスを自動入力しました。Groq の API キーを使用してください。",
+                "zh": "实测最快（每段约 0.5 秒），准确度好。这个模型由 Groq 提供，已自动填入 Groq 的服务地址，请使用 Groq 的 API Key。"
+              },
+              "is_default": false,
+              "model": "whisper-large-v3-turbo",
+              "protocol": "openai_compatible",
+              "purpose": "asr",
+              "tag": "recommended"
+            }
+          ],
+          "protocols": {
+            "asr": [
+              "openai_compatible",
+              "whisperx"
+            ],
+            "translation": [
+              "openai_compatible",
+              "gemini"
+            ]
+          }
+        },
+        "说明": [
+          "回答.items 共 34 项，只列 2 项",
+          "回答.protocols.translation 共 3 项，只列 2 项"
+        ]
+      },
+      "错误": {}
+    }
+  }
+}

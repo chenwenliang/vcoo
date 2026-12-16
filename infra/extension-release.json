@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "date": "2026-12-16",
+  "size_bytes": 6111939,
+  "download_url": "/downloads/vco-extension-0.2.0.zip",
+  "sha256": "5e4cf8f96b7e1b11c06c851b89cb70400368293da02af0bef181066107d4623c",
+  "notes": {
+    "zh": "本机测试版（连接本机服务 127.0.0.1:8710）",
+    "en": "Local test build (connects to the local service at 127.0.0.1:8710)",
+    "ja": "ローカルテスト版（ローカルのサービス 127.0.0.1:8710 に接続）"
+  },
+  "store_listed": false,
+  "store_url": null,
+  "server_origin": "http://127.0.0.1:8710"
+}

@@ -1,0 +1,1361 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "GET /api/v1/jobs": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_jobs.py::test_job_list_pagination",
+        "路径": "/api/v1/jobs",
+        "查询参数": {
+          "cursor": "job_示例1",
+          "limit": "2"
+        },
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "items": [
+            {
+              "audio": null,
+              "created_at": "2026-11-23T13:44:40.581872+09:00",
+              "domain": {
+                "custom_text": null,
+                "id": "computing"
+              },
+              "error_code": null,
+              "error_purpose": null,
+              "finished_at": "2026-11-23T13:44:40.619218+09:00",
+              "id": "job_示例2",
+              "initiated_by": "extension",
+              "last_event_seq": 3,
+              "mode": "generate",
+              "parent_job_id": null,
+              "progress": null,
+              "rate_limited": false,
+              "source_language": "auto",
+              "source_path": "human_caption",
+              "status": "cancelled",
+              "target_language": "ja",
+              "title": "Demo",
+              "updated_at": "2026-11-23T13:44:40.619218+09:00",
+              "version_id": "sub_示例3",
+              "video": {
+                "canonical_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+                "duration_ms": null,
+                "id": "vid_示例4",
+                "platform": "youtube"
+              }
+            }
+          ],
+          "next_cursor": null
+        }
+      },
+      "错误": {}
+    },
+    "GET /api/v1/jobs/{job_id}": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_iss085.py::test_platform_auto_needs_only_translation_and_completes",
+        "路径": "/api/v1/jobs/job_示例1",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "audio": null,
+          "created_at": "2026-11-23T13:35:19.100288+09:00",
+          "domain": {
+            "custom_text": null,
+            "id": "news"
+          },
+          "error_code": null,
+          "error_purpose": null,
+          "finished_at": null,
+          "id": "job_示例1",
+          "initiated_by": "extension",
+          "last_event_seq": 3,
+          "mode": "generate",
+          "parent_job_id": null,
+          "progress": null,
+          "rate_limited": false,
+          "source_language": "auto",
+          "source_path": "platform_auto",
+          "status": "awaiting_capture",
+          "target_language": "zh-Hans",
+          "title": "Demo",
+          "updated_at": "2026-11-23T13:35:19.139610+09:00",
+          "version_id": "sub_示例2",
+          "video": {
+            "canonical_url": "https://x.com/i/status/2111142161584628060",
+            "duration_ms": 90000,
+            "id": "vid_示例3",
+            "platform": "x"
+          }
+        }
+      },
+      "错误": {
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_f10_5.py::test_delete_during_worker_call",
+          "路径": "/api/v1/jobs/job_示例1",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "1976381aaf44410b",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "GET /api/v1/jobs/{job_id}/events": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_c2.py::test_t12_sse_closes_when_session_expires",
+        "路径": "/api/v1/jobs/job_示例1/events",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "推送": true
+      },
+      "错误": {
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss181_s4_ops.py::test_api_timing_by_route_and_events_excluded",
+          "路径": "/api/v1/jobs/nope/events",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "6a4db0023e8f4503",
+            "retryable": false
+          }
+        },
+        "events.cursor_expired": {
+          "环境": "模拟",
+          "来自测试": "tests/test_jobs.py::test_sse_cursor_expired",
+          "路径": "/api/v1/jobs/job_示例1/events",
+          "查询参数": {
+            "after": "2"
+          },
+          "请求": null,
+          "状态码": 410,
+          "回答": {
+            "code": "events.cursor_expired",
+            "details": {
+              "last_event_seq": 9
+            },
+            "message": "events.cursor_expired",
+            "request_id": "f2dd5d64437047d0",
+            "retryable": false
+          }
+        },
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_jobs.py::test_cross_user_job_access",
+          "路径": "/api/v1/jobs/job_示例1/events",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "d403e058d175447d",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "GET /api/v1/jobs/{job_id}/snapshot": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_iss179.py::test_some_sentences_failed_only_those_pushed",
+        "路径": "/api/v1/jobs/job_示例1/snapshot",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "cues": [
+            {
+              "cue_id": "c1",
+              "end_ms": 1900,
+              "epoch": 0,
+              "finalized": true,
+              "revision": 1,
+              "sentence_id": "c1",
+              "source_text": "Sentence number 0.",
+              "start_ms": 0,
+              "target_text": "译Sentence number 0."
+            },
+            {
+              "cue_id": "c3",
+              "end_ms": 5900,
+              "epoch": 0,
+              "finalized": true,
+              "revision": 1,
+              "sentence_id": "c3",
+              "source_text": "Sentence number 2.",
+              "start_ms": 4000,
+              "target_text": "译Sentence number 2."
+            }
+          ],
+          "failed_ranges": [
+            [
+              2000,
+              3900
+            ],
+            [
+              6000,
+              7900
+            ]
+          ],
+          "job": {
+            "audio": null,
+            "created_at": "2026-11-23T13:39:24.098486+09:00",
+            "domain": {
+              "custom_text": null,
+              "id": "computing"
+            },
+            "error_code": null,
+            "error_purpose": null,
+            "finished_at": "2026-11-23T13:39:24.214710+09:00",
+            "id": "job_示例1",
+            "initiated_by": "extension",
+            "last_event_seq": 13,
+            "mode": "generate",
+            "parent_job_id": null,
+            "progress": {
+              "done": 3,
+              "failed": 2,
+              "refused": 0,
+              "total": 5
+            },
+            "rate_limited": false,
+            "source_language": "auto",
+            "source_path": "human_caption",
+            "status": "partial",
+            "target_language": "zh-Hans",
+            "title": "Demo",
+            "updated_at": "2026-11-23T13:39:24.214710+09:00",
+            "version_id": "sub_示例2",
+            "video": {
+              "canonical_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+              "duration_ms": 600000,
+              "id": "vid_示例3",
+              "platform": "youtube"
+            }
+          },
+          "last_event_seq": 13,
+          "simulated": false
+        },
+        "说明": [
+          "回答.cues 共 3 项，只列 2 项"
+        ]
+      },
+      "错误": {
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss181_s2_timing.py::test_timing_log_records_requests_and_loop",
+          "路径": "/api/v1/jobs/job_nope/snapshot",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "311031d4bfc04290",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "POST /api/v1/jobs": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_jobs.py::test_fake_pipeline_and_snapshot",
+        "路径": "/api/v1/jobs",
+        "查询参数": {},
+        "请求": {
+          "asr_profile_id": "mp_示例3",
+          "domain": {
+            "id": "computing"
+          },
+          "source_path": "human_caption",
+          "target_language": "zh-Hans",
+          "translation_profile_id": "mp_示例2",
+          "video_id": "vid_示例1",
+          "video_meta": {
+            "title": "Demo"
+          }
+        },
+        "状态码": 200,
+        "回答": {
+          "cache_hit": true,
+          "job": null,
+          "version_id": "sub_示例4"
+        }
+      },
+      "错误": {
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss206_208.py::test_t2_not_logged_in",
+          "路径": "/api/v1/jobs",
+          "查询参数": {},
+          "请求": {
+            "domain": {
+              "id": "computing"
+            },
+            "source_path": "human_caption",
+            "target_language": "zh-Hans",
+            "video_id": "vid_x",
+            "video_meta": {
+              "title": "Demo"
+            }
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "46a1609e5ca34c06",
+            "retryable": false
+          }
+        },
+        "job.active_exists": {
+          "环境": "模拟",
+          "来自测试": "tests/test_f09_3.py::test_continue_blocked_by_active_job",
+          "路径": "/api/v1/jobs",
+          "查询参数": {},
+          "请求": {
+            "continue_version_id": "sub_示例3",
+            "domain": {
+              "id": "computing"
+            },
+            "source_path": "human_caption",
+            "target_language": "zh-Hans",
+            "translation_profile_id": "mp_示例2",
+            "video_id": "vid_示例1",
+            "video_meta": {
+              "title": "Demo"
+            }
+          },
+          "状态码": 409,
+          "回答": {
+            "code": "job.active_exists",
+            "details": {
+              "active_job_id": "job_示例4"
+            },
+            "message": "job.active_exists",
+            "request_id": "4b680bb2533447e5",
+            "retryable": false
+          }
+        },
+        "job.idempotency_conflict": {
+          "环境": "模拟",
+          "来自测试": "tests/test_c5.py::test_same_key_changed_position_is_conflict",
+          "路径": "/api/v1/jobs",
+          "查询参数": {},
+          "请求": {
+            "domain": {
+              "id": "computing"
+            },
+            "initial_position_ms": 7000,
+            "source_path": "human_caption",
+            "target_language": "zh-Hans",
+            "video_id": "vid_示例1",
+            "video_meta": {
+              "title": "Demo"
+            }
+          },
+          "状态码": 409,
+          "回答": {
+            "code": "job.idempotency_conflict",
+            "details": {},
+            "message": "job.idempotency_conflict",
+            "request_id": "0249181435e240e3",
+            "retryable": false
+          }
+        },
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_jobs.py::test_invalid_inputs",
+          "路径": "/api/v1/jobs",
+          "查询参数": {},
+          "请求": {
+            "domain": {
+              "id": "computing"
+            },
+            "source_path": "human_caption",
+            "target_language": "zh-Hans",
+            "video_id": "vid_missing",
+            "video_meta": {
+              "title": "Demo"
+            }
+          },
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {
+              "field": "video_id"
+            },
+            "message": "not_found",
+            "request_id": "e59b711be4c5413b",
+            "retryable": false
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_jobs.py::test_invalid_inputs",
+          "路径": "/api/v1/jobs",
+          "查询参数": {},
+          "请求": {
+            "domain": {
+              "id": "computing"
+            },
+            "source_path": "human_caption",
+            "target_language": "zh-Hans",
+            "video_id": "vid_示例1",
+            "video_meta": {
+              "title": "Demo"
+            }
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {},
+            "message": "Idempotency-Key 长度应为 8–100",
+            "request_id": "56f4dc93e47a4361",
+            "retryable": false
+          }
+        },
+        "version.not_continuable": {
+          "环境": "模拟",
+          "来自测试": "tests/test_f09_3.py::test_not_continuable_cases",
+          "路径": "/api/v1/jobs",
+          "查询参数": {},
+          "请求": {
+            "audio_upload": "segments",
+            "continue_version_id": "sub_示例3",
+            "domain": {
+              "id": "computing"
+            },
+            "source_path": "audio",
+            "target_language": "zh-Hans",
+            "translation_profile_id": "mp_示例2",
+            "video_id": "vid_示例1",
+            "video_meta": {
+              "title": "Demo"
+            }
+          },
+          "状态码": 409,
+          "回答": {
+            "code": "version.not_continuable",
+            "details": {},
+            "message": "version.not_continuable",
+            "request_id": "0249e07e7c9b492e",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "POST /api/v1/jobs/{job_id}/audio-chunks": {
+      "成功": null,
+      "错误": {
+        "audio.not_accepting": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss181_s3_upload.py::test_old_chunk_upload_rejected",
+          "路径": "/api/v1/jobs/job_示例1/audio-chunks",
+          "查询参数": {},
+          "请求": {
+            "anchors": [
+              {
+                "f": 0,
+                "m": 0,
+                "r": 1
+              }
+            ],
+            "epoch": 0,
+            "pcm": "<省略，共 42668 个字符>",
+            "seq": 0,
+            "sha256": "0c92bddb4e96f3ea9ec9f0f64a668255a6c15527ac09f6f119cafde60c7c4a39",
+            "start_frame": 0
+          },
+          "状态码": 409,
+          "回答": {
+            "code": "audio.not_accepting",
+            "details": {
+              "reason": "client_outdated",
+              "status": "created"
+            },
+            "message": "audio.not_accepting",
+            "request_id": "d4dbf1a6f49c4fe0",
+            "retryable": false
+          }
+        },
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_m4_8.py::test_f7_other_account_cannot_touch_audio_job",
+          "路径": "/api/v1/jobs/job_示例1/audio-chunks",
+          "查询参数": {},
+          "请求": {
+            "anchors": [
+              {
+                "f": 48000,
+                "m": 0,
+                "r": 1
+              }
+            ],
+            "epoch": 0,
+            "pcm": "<省略，共 42668 个字符>",
+            "seq": 0,
+            "sha256": "b95fb181f35bc02f71da1e2ff79bcf07da546ff48422f70cb6180c996a6a63ed",
+            "start_frame": 48000
+          },
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "3a01c1d6486944a7",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "POST /api/v1/jobs/{job_id}/audio-segments": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_iss181_s3_upload.py::test_opus_retry_still_duplicate_after_profile_changes",
+        "路径": "/api/v1/jobs/job_示例1/audio-segments",
+        "查询参数": {},
+        "请求": {
+          "anchors": [
+            {
+              "f": 0,
+              "m": 0,
+              "r": 1
+            }
+          ],
+          "audio": "<省略，共 8524 个字符>",
+          "audio_start_frame": 0,
+          "end_frame": 32000,
+          "epoch": 0,
+          "format": "opus",
+          "gap_ms": 0,
+          "idle_ms": 0,
+          "seq": 0,
+          "sha256": "d21845ef7d60906c9343596d34b27b86bf5e675aa8baa05c7249eb0ae2fc9dee",
+          "source": "c",
+          "start_frame": 0
+        },
+        "状态码": 200,
+        "回答": {
+          "accepted": true,
+          "duplicate": true,
+          "format": "wav",
+          "status": "created"
+        }
+      },
+      "错误": {
+        "audio.chunk_conflict": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss181_s3_upload.py::test_duplicate_and_conflict",
+          "路径": "/api/v1/jobs/job_示例1/audio-segments",
+          "查询参数": {},
+          "请求": {
+            "anchors": [
+              {
+                "f": 0,
+                "m": 0,
+                "r": 1
+              }
+            ],
+            "audio": "<省略，共 85392 个字符>",
+            "audio_start_frame": 0,
+            "end_frame": 32000,
+            "epoch": 0,
+            "format": "wav",
+            "gap_ms": 0,
+            "idle_ms": 0,
+            "seq": 0,
+            "sha256": "10f95095046b9f98e825f5eb145a2bd1b79a2f9fe7ded5c87dc5371156e9572f",
+            "source": "c",
+            "start_frame": 0
+          },
+          "状态码": 409,
+          "回答": {
+            "code": "audio.chunk_conflict",
+            "details": {},
+            "message": "audio.chunk_conflict",
+            "request_id": "fc03ea6edf53445e",
+            "retryable": false
+          }
+        },
+        "audio.not_accepting": {
+          "环境": "模拟",
+          "来自测试": "tests/test_audio_path.py::test_asr_bad_response_marks_gap",
+          "路径": "/api/v1/jobs/job_示例1/audio-segments",
+          "查询参数": {},
+          "请求": {
+            "anchors": [
+              {
+                "f": 80000,
+                "m": 2000,
+                "r": 1
+              }
+            ],
+            "audio": null,
+            "audio_start_frame": null,
+            "end_frame": 96000,
+            "epoch": 0,
+            "format": "silent",
+            "gap_ms": 0,
+            "idle_ms": 0,
+            "seq": 1,
+            "sha256": null,
+            "source": "c",
+            "start_frame": 88800
+          },
+          "状态码": 409,
+          "回答": {
+            "code": "audio.not_accepting",
+            "details": {
+              "status": "running"
+            },
+            "message": "audio.not_accepting",
+            "request_id": "de5c71c1cdd84284",
+            "retryable": false
+          }
+        },
+        "audio.rate_limited": {
+          "环境": "模拟",
+          "来自测试": "tests/test_audio_path.py::test_upload_rate_limit_and_human_job",
+          "路径": "/api/v1/jobs/job_示例1/audio-segments",
+          "查询参数": {},
+          "请求": {
+            "anchors": [
+              {
+                "f": 2432000,
+                "m": 149000,
+                "r": 1
+              },
+              {
+                "f": 2448000,
+                "m": 150000,
+                "r": 1
+              }
+            ],
+            "audio": "<省略，共 113128 个字符>",
+            "audio_start_frame": 2446400,
+            "end_frame": 2488800,
+            "epoch": 0,
+            "format": "wav",
+            "gap_ms": 0,
+            "idle_ms": null,
+            "seq": 50,
+            "sha256": "3e3489ebddc4e29c534a0a9fd7e4a11431d88b6f154d83bb7021ef038ad0f8ed",
+            "source": "c",
+            "start_frame": 2440800
+          },
+          "状态码": 429,
+          "回答": {
+            "code": "audio.rate_limited",
+            "details": {
+              "retry_after_s": 5
+            },
+            "message": "audio.rate_limited",
+            "request_id": "6fdc3076283f4418",
+            "retryable": true
+          },
+          "说明": [
+            "请求.anchors 共 4 项，只列 2 项"
+          ]
+        },
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_f10_8.py::test_audio_path_never_drops_edited_lines",
+          "路径": "/api/v1/jobs/job_示例1/audio-segments",
+          "查询参数": {},
+          "请求": {
+            "anchors": [
+              {
+                "f": 128000,
+                "m": 5000,
+                "r": 1
+              }
+            ],
+            "audio": null,
+            "audio_start_frame": null,
+            "end_frame": 144000,
+            "epoch": 0,
+            "format": "silent",
+            "gap_ms": 0,
+            "idle_ms": 0,
+            "seq": 2,
+            "sha256": null,
+            "source": "c",
+            "start_frame": 136800
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "f6975431615a4098",
+            "retryable": false
+          }
+        },
+        "auth.session_expired": {
+          "环境": "模拟",
+          "来自测试": "tests/test_f10_8.py::test_audio_path_never_drops_edited_lines",
+          "路径": "/api/v1/jobs/job_示例1/audio-segments",
+          "查询参数": {},
+          "请求": {
+            "anchors": [
+              {
+                "f": 128000,
+                "m": 5000,
+                "r": 1
+              }
+            ],
+            "audio": null,
+            "audio_start_frame": null,
+            "end_frame": 144000,
+            "epoch": 0,
+            "format": "silent",
+            "gap_ms": 0,
+            "idle_ms": 0,
+            "seq": 2,
+            "sha256": null,
+            "source": "c",
+            "start_frame": 136800
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.session_expired",
+            "details": {},
+            "message": "auth.session_expired",
+            "request_id": "41c252eba8c94fe9",
+            "retryable": false
+          }
+        },
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss181_s3_upload.py::test_other_user_and_ended",
+          "路径": "/api/v1/jobs/job_示例1/audio-segments",
+          "查询参数": {},
+          "请求": {
+            "anchors": [
+              {
+                "f": 0,
+                "m": 0,
+                "r": 1
+              }
+            ],
+            "audio": "<省略，共 8524 个字符>",
+            "audio_start_frame": 0,
+            "end_frame": 32000,
+            "epoch": 0,
+            "format": "opus",
+            "gap_ms": 0,
+            "idle_ms": 0,
+            "seq": 0,
+            "sha256": "d21845ef7d60906c9343596d34b27b86bf5e675aa8baa05c7249eb0ae2fc9dee",
+            "source": "c",
+            "start_frame": 0
+          },
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "9d9cd42754ca4864",
+            "retryable": false
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss181_s3_upload.py::test_audio_size_limit_follows_max_segment_setting",
+          "路径": "/api/v1/jobs/job_示例1/audio-segments",
+          "查询参数": {},
+          "请求": {
+            "anchors": [
+              {
+                "f": 320000,
+                "m": 20000,
+                "r": 1
+              }
+            ],
+            "audio": "<省略，共 600000 个字符>",
+            "audio_start_frame": 320000,
+            "end_frame": 480000,
+            "epoch": 0,
+            "format": "wav",
+            "gap_ms": 0,
+            "idle_ms": 0,
+            "seq": 1,
+            "sha256": "22860c8e1fd172d9f5a965912315ec4ca31089dc914fc99a9aef6a5f43744d5b",
+            "source": "c",
+            "start_frame": 320000
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {},
+            "message": "声音太长",
+            "request_id": "ff4e19c796bc4549",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "POST /api/v1/jobs/{job_id}/cancel": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_jobs.py::test_job_list_pagination",
+        "路径": "/api/v1/jobs/job_示例1/cancel",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "audio": null,
+          "created_at": "2026-11-23T13:44:40.581872+09:00",
+          "domain": {
+            "custom_text": null,
+            "id": "computing"
+          },
+          "error_code": null,
+          "error_purpose": null,
+          "finished_at": "2026-11-23T13:44:40.619218+09:00",
+          "id": "job_示例1",
+          "initiated_by": "extension",
+          "last_event_seq": 3,
+          "mode": "generate",
+          "parent_job_id": null,
+          "progress": null,
+          "rate_limited": false,
+          "source_language": "auto",
+          "source_path": "human_caption",
+          "status": "cancelled",
+          "target_language": "ja",
+          "title": "Demo",
+          "updated_at": "2026-11-23T13:44:40.619218+09:00",
+          "version_id": "sub_示例2",
+          "video": {
+            "canonical_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            "duration_ms": null,
+            "id": "vid_示例3",
+            "platform": "youtube"
+          }
+        }
+      },
+      "错误": {
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_jobs.py::test_cross_user_job_access",
+          "路径": "/api/v1/jobs/job_示例1/cancel",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "27b0e70492ae414c",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "POST /api/v1/jobs/{job_id}/capture-end": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_iss136_139.py::test_t16_after_fix_queued_translation_continues",
+        "路径": "/api/v1/jobs/job_示例1/capture-end",
+        "查询参数": {},
+        "请求": {
+          "reason": "ended"
+        },
+        "状态码": 200,
+        "回答": {
+          "audio": {
+            "ahead_flush_s": 8,
+            "ahead_quiet_flush_s": 0.5,
+            "ahead_stall_s": 5,
+            "ahead_stall_window_s": 30,
+            "bitrate": 32000,
+            "format": "wav",
+            "idle_flush_s": 2.5,
+            "lead_keep_s": 0.1,
+            "max_seg_s": 10,
+            "min_gap_s": 0.2,
+            "min_seg_s": 2,
+            "min_speech_s": 0.3,
+            "target_seg_s": 6,
+            "vad_off": 0.35,
+            "vad_on": 0.5
+          },
+          "created_at": "2026-11-23T13:37:14.130360+09:00",
+          "domain": {
+            "custom_text": null,
+            "id": "general"
+          },
+          "error_code": null,
+          "error_purpose": null,
+          "finished_at": null,
+          "id": "job_示例1",
+          "initiated_by": "extension",
+          "last_event_seq": 9,
+          "mode": "generate",
+          "parent_job_id": null,
+          "progress": {
+            "done": 0,
+            "failed": 0,
+            "prepared_from_ms": 0,
+            "prepared_until_ms": 0,
+            "received_ms": 2550,
+            "refused": 0,
+            "total": 0
+          },
+          "rate_limited": false,
+          "source_language": "auto",
+          "source_path": "audio",
+          "status": "probing",
+          "target_language": "zh-Hans",
+          "title": "Demo",
+          "updated_at": "2026-11-23T13:37:14.375395+09:00",
+          "version_id": "sub_示例2",
+          "video": {
+            "canonical_url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
+            "duration_ms": 3000,
+            "id": "vid_示例3",
+            "platform": "youtube"
+          }
+        }
+      },
+      "错误": {
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_audio_path.py::test_upload_rules",
+          "路径": "/api/v1/jobs/job_示例1/capture-end",
+          "查询参数": {},
+          "请求": {
+            "reason": "user"
+          },
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "b91e78e9ad9e4260",
+            "retryable": false
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_audio_path.py::test_upload_rules",
+          "路径": "/api/v1/jobs/job_示例1/capture-end",
+          "查询参数": {},
+          "请求": {
+            "reason": "bogus"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {
+              "fields": [
+                "reason"
+              ]
+            },
+            "message": "请求格式不正确",
+            "request_id": "fa3f44218b34458e",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "POST /api/v1/jobs/{job_id}/playback": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_engine.py::test_lead_limit_waits_for_playback",
+        "路径": "/api/v1/jobs/job_示例1/playback",
+        "查询参数": {},
+        "请求": {
+          "epoch": 0,
+          "position_ms": 0,
+          "rate": 1
+        },
+        "状态码": 200,
+        "回答": {
+          "accepted": true,
+          "playback": {
+            "epoch": 0,
+            "position_ms": 0,
+            "rate": 1
+          }
+        }
+      },
+      "错误": {
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_m3_9_access.py::test_stranger_cannot_touch_private_version",
+          "路径": "/api/v1/jobs/job_示例1/playback",
+          "查询参数": {},
+          "请求": {
+            "epoch": 0,
+            "position_ms": 0,
+            "rate": 1
+          },
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "0492f9542e4a45c0",
+            "retryable": false
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_jobs.py::test_playback_old_epoch_ignored",
+          "路径": "/api/v1/jobs/job_示例1/playback",
+          "查询参数": {},
+          "请求": {
+            "epoch": 4,
+            "position_ms": 1,
+            "rate": 9
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {
+              "fields": [
+                "rate"
+              ]
+            },
+            "message": "请求格式不正确",
+            "request_id": "958f5089725e4e8a",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "POST /api/v1/jobs/{job_id}/resume": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_f10_7.py::test_resume_blocked_job_from_website",
+        "路径": "/api/v1/jobs/job_示例1/resume",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "audio": null,
+          "created_at": "2026-11-23T13:33:58.482821+09:00",
+          "domain": null,
+          "error_code": null,
+          "error_purpose": null,
+          "finished_at": null,
+          "id": "job_示例1",
+          "initiated_by": "extension",
+          "last_event_seq": 1,
+          "mode": "generate",
+          "parent_job_id": null,
+          "progress": {
+            "done": 0,
+            "failed": 0,
+            "refused": 0,
+            "total": 0
+          },
+          "rate_limited": false,
+          "source_language": null,
+          "source_path": null,
+          "status": "probing",
+          "target_language": null,
+          "title": "Lecture",
+          "updated_at": "2026-11-23T13:33:58.640536+09:00",
+          "version_id": "sub_示例2",
+          "video": {
+            "canonical_url": "https://www.youtube.com/watch?v=ejgp6lnooru",
+            "duration_ms": 600000,
+            "id": "vid_示例3",
+            "platform": "youtube"
+          }
+        }
+      },
+      "错误": {
+        "job.invalid_transition": {
+          "环境": "模拟",
+          "来自测试": "tests/test_f10_7.py::test_resume_finished_job_rejected",
+          "路径": "/api/v1/jobs/job_示例1/resume",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 409,
+          "回答": {
+            "code": "job.invalid_transition",
+            "details": {
+              "from": "cancelled",
+              "to": "probing"
+            },
+            "message": "job.invalid_transition",
+            "request_id": "6b7e5f9483074adb",
+            "retryable": false
+          }
+        },
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_f10_7.py::test_resume_other_users_job_not_found",
+          "路径": "/api/v1/jobs/job_示例1/resume",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "0c09830f9c1e4d91",
+            "retryable": false
+          }
+        }
+      }
+    },
+    "POST /api/v1/jobs/{job_id}/source-track": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_iss085.py::test_continue_platform_auto_changed_captions_not_continued",
+        "路径": "/api/v1/jobs/job_示例1/source-track",
+        "查询参数": {},
+        "请求": {
+          "cues": [
+            {
+              "end_ms": 1900,
+              "start_ms": 0,
+              "text": "Sentence number 0."
+            },
+            {
+              "end_ms": 3900,
+              "start_ms": 2000,
+              "text": "Sentence number 1."
+            }
+          ],
+          "kind": "auto",
+          "label": "ja (auto-generated)",
+          "language": "ja",
+          "platform": "x"
+        },
+        "状态码": 200,
+        "回答": {
+          "accepted": true,
+          "job": {
+            "audio": null,
+            "created_at": "2026-11-23T13:35:21.360641+09:00",
+            "domain": {
+              "custom_text": null,
+              "id": "news"
+            },
+            "error_code": null,
+            "error_purpose": null,
+            "finished_at": null,
+            "id": "job_示例1",
+            "initiated_by": "extension",
+            "last_event_seq": 3,
+            "mode": "generate",
+            "parent_job_id": null,
+            "progress": {
+              "done": 0,
+              "failed": 0,
+              "refused": 0,
+              "total": 45
+            },
+            "rate_limited": false,
+            "source_language": "auto",
+            "source_path": "platform_auto",
+            "status": "created",
+            "target_language": "zh-Hans",
+            "title": "Demo",
+            "updated_at": "2026-11-23T13:35:21.411229+09:00",
+            "version_id": "sub_示例2",
+            "video": {
+              "canonical_url": "https://x.com/i/status/2111142161584628060",
+              "duration_ms": 90000,
+              "id": "vid_示例3",
+              "platform": "x"
+            }
+          }
+        },
+        "说明": [
+          "请求.cues 共 45 项，只列 2 项"
+        ]
+      },
+      "错误": {
+        "job.invalid_transition": {
+          "环境": "模拟",
+          "来自测试": "tests/test_human_path.py::test_upload_rejected_for_audio_job",
+          "路径": "/api/v1/jobs/job_示例1/source-track",
+          "查询参数": {},
+          "请求": {
+            "cues": [
+              {
+                "end_ms": 1900,
+                "start_ms": 0,
+                "text": "Sentence number 0."
+              },
+              {
+                "end_ms": 3900,
+                "start_ms": 2000,
+                "text": "Sentence number 1."
+              }
+            ],
+            "kind": "manual",
+            "label": "English",
+            "language": "en",
+            "platform": "youtube"
+          },
+          "状态码": 409,
+          "回答": {
+            "code": "job.invalid_transition",
+            "details": {
+              "from": "created",
+              "to": "source_track"
+            },
+            "message": "job.invalid_transition",
+            "request_id": "1220c2f4fd324461",
+            "retryable": false
+          },
+          "说明": [
+            "请求.cues 共 5 项，只列 2 项"
+          ]
+        },
+        "job.source_exists": {
+          "环境": "模拟",
+          "来自测试": "tests/test_human_path.py::test_upload_idempotent_and_conflict",
+          "路径": "/api/v1/jobs/job_示例1/source-track",
+          "查询参数": {},
+          "请求": {
+            "cues": [
+              {
+                "end_ms": 1900,
+                "start_ms": 0,
+                "text": "Sentence number 0."
+              },
+              {
+                "end_ms": 3900,
+                "start_ms": 2000,
+                "text": "Sentence number 1."
+              }
+            ],
+            "kind": "manual",
+            "label": "English",
+            "language": "en",
+            "platform": "youtube"
+          },
+          "状态码": 409,
+          "回答": {
+            "code": "job.source_exists",
+            "details": {},
+            "message": "job.source_exists",
+            "request_id": "5079b83cdeae43a4",
+            "retryable": false
+          },
+          "说明": [
+            "请求.cues 共 6 项，只列 2 项"
+          ]
+        },
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_human_path.py::test_upload_validation",
+          "路径": "/api/v1/jobs/job_示例1/source-track",
+          "查询参数": {},
+          "请求": {
+            "cues": [
+              {
+                "end_ms": 1900,
+                "start_ms": 0,
+                "text": "Sentence number 0."
+              },
+              {
+                "end_ms": 3900,
+                "start_ms": 2000,
+                "text": "Sentence number 1."
+              }
+            ],
+            "kind": "manual",
+            "label": "English",
+            "language": "en",
+            "platform": "youtube"
+          },
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "3b3c27d393ad4b46",
+            "retryable": false
+          },
+          "说明": [
+            "请求.cues 共 5 项，只列 2 项"
+          ]
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_human_path.py::test_upload_validation",
+          "路径": "/api/v1/jobs/job_示例1/source-track",
+          "查询参数": {},
+          "请求": {
+            "cues": [
+              {
+                "end_ms": 1,
+                "start_ms": 0,
+                "text": "x"
+              },
+              {
+                "end_ms": 1,
+                "start_ms": 0,
+                "text": "x"
+              }
+            ],
+            "kind": "manual",
+            "label": "English",
+            "language": "en",
+            "platform": "youtube"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {
+              "fields": [
+                "cues"
+              ]
+            },
+            "message": "请求格式不正确",
+            "request_id": "aaa29adb29624ecc",
+            "retryable": false
+          },
+          "说明": [
+            "请求.cues 共 10001 项，只列 2 项"
+          ]
+        },
+        "request.too_large": {
+          "环境": "模拟",
+          "来自测试": "tests/test_human_path.py::test_body_size_limit",
+          "路径": "/api/v1/jobs/x/source-track",
+          "查询参数": {},
+          "请求": {},
+          "状态码": 413,
+          "回答": {
+            "code": "request.too_large",
+            "details": {},
+            "message": "请求体过大",
+            "request_id": "ba626e2873944013",
+            "retryable": false
+          }
+        }
+      }
+    }
+  }
+}

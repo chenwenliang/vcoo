@@ -1,0 +1,111 @@
+VCO
+Copyright (c) 2026 chenwenliang
+
+VCO's own source code is released under the MIT License (see LICENSE).
+This file lists third-party software and materials that are included in,
+or used by, this repository. They remain under their own licenses and
+terms, and the items in section 3 are NOT covered by VCO's MIT License.
+
+
+1. Third-party files included in this repository
+-------------------------------------------------
+
+apps/extension/assets/silero_vad.onnx
+    Silero VAD model - https://github.com/snakers4/silero-vad
+    Copyright (c) 2020-present Silero Team
+    MIT License; full text in apps/extension/assets/silero_vad.LICENSE.txt
+
+apps/extension/assets/onnxruntime-web.LICENSE.txt
+    License of onnxruntime-web 1.31.1 (https://github.com/microsoft/onnxruntime),
+    Copyright (c) Microsoft Corporation, MIT License. The runtime files are
+    copied from npm into the extension package at build time.
+
+apps/web/public/site/bg/KSC-20191031-PH-GEB01_0003.jpg
+apps/web/public/site/bg/iss073e0982261.jpg
+apps/web/public/site/bg/iss073e0982679.jpg
+    Photographs by NASA (https://images.nasa.gov). NASA still images are
+    generally not subject to copyright in the United States. Use of these
+    images does not imply endorsement by NASA.
+
+
+2. Third-party packages bundled into the built applications
+-----------------------------------------------------------
+
+The extension packages in infra/releases/ and the built website and admin
+console include the following npm packages. Each keeps its own copyright
+notice and license, which you can find in the package's folder under
+node_modules/ after `npm ci`.
+
+Chrome extension (apps/extension)
+    react, react-dom, scheduler ............................ MIT
+    onnxruntime-web, onnxruntime-common, platform ........... MIT
+    guid-typescript ......................................... ISC
+    flatbuffers, long ....................................... Apache-2.0
+    protobufjs and @protobufjs/* ............................ BSD-3-Clause
+
+Website (apps/web)
+    react, react-dom, scheduler, react-router,
+    react-router-dom, cookie, set-cookie-parser ............. MIT
+
+Admin console (apps/admin)
+    The website's packages above, plus:
+    recharts, react-is, @reduxjs/toolkit, redux, redux-thunk,
+    react-redux, reselect, immer, clsx, decimal.js-light, es-toolkit,
+    eventemitter3, tiny-invariant, use-sync-external-store,
+    @standard-schema/spec, @standard-schema/utils ........... MIT
+    victory-vendor .......................................... MIT AND ISC
+    d3-array, d3-color, d3-format, d3-interpolate, d3-path,
+    d3-scale, d3-shape, d3-time, d3-time-format, d3-timer,
+    internmap ............................................... ISC
+    d3-ease ................................................. BSD-3-Clause
+
+Note: the extension packages currently in infra/releases/ are local test
+builds. They include the license texts of onnxruntime-web and Silero VAD,
+but not yet those of the other bundled packages; this will be added to
+the official release packages.
+
+Backend (services/backend)
+    The Python dependencies pinned in services/backend/requirements.lock
+    are installed separately and are not included in this repository.
+    Most use permissive licenses (MIT, BSD, Apache-2.0, ISC and similar).
+    Notable exceptions:
+      psycopg, psycopg-binary .... LGPL-3.0-only (used unmodified as a library)
+      certifi .................... MPL-2.0
+
+
+3. Materials not covered by VCO's MIT License
+---------------------------------------------
+
+apps/web/public/site/shots/
+    Screenshots of the product showing third-party videos and posts on
+    YouTube and X. They are included with permission to illustrate VCO.
+    The videos and posts shown belong to their respective owners.
+
+services/backend/tests/fixtures/price_pages/
+    Copies of the public pricing pages of Anthropic, Google, Groq and
+    OpenAI, kept only as test fixtures for reading model prices. Copyright
+    belongs to the respective companies.
+
+services/backend/vco/assets/asr_probe.wav
+services/backend/vco/assets/asr_probe.ogg
+    A short synthesized English speech sample sent to speech-recognition
+    services by the "test connection" check.
+
+
+4. Data downloaded at runtime
+-----------------------------
+
+IP Geolocation by DB-IP (https://db-ip.com)
+    scripts/update-geoip.sh downloads the free "IP to Country Lite"
+    database, which is licensed under the Creative Commons Attribution 4.0
+    International License. The attribution is shown in the admin
+    console's dashboard; keep it if you use this database. The database
+    file is not included in this repository.
+
+
+5. Trademarks
+-------------
+
+YouTube, X, Chrome, OpenAI, Anthropic, Claude, Google, Gemini, Groq and
+NASA are trademarks of their respective owners. VCO is not affiliated
+with or endorsed by them.

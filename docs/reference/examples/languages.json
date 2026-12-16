@@ -1,0 +1,32 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "GET /api/v1/languages": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_account.py::test_catalogs_and_extension_latest",
+        "路径": "/api/v1/languages",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "allow_custom": true,
+          "items": [
+            {
+              "rtl": false,
+              "tag": "en"
+            },
+            {
+              "rtl": false,
+              "tag": "zh-Hans"
+            }
+          ]
+        },
+        "说明": [
+          "回答.items 共 25 项，只列 2 项"
+        ]
+      },
+      "错误": {}
+    }
+  }
+}

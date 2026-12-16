@@ -1,0 +1,72 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "GET /api/v1/dev/captcha-answer": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_account.py::test_delete_account",
+        "路径": "/api/v1/dev/captcha-answer",
+        "查询参数": {
+          "captcha_id": "cap_示例1"
+        },
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "answer": "<占位>"
+        }
+      },
+      "错误": {
+        "HTTP 404": {
+          "环境": "模拟",
+          "来自测试": "tests/test_auth_password.py::test_production_has_no_dev_endpoints",
+          "路径": "/api/v1/dev/captcha-answer",
+          "查询参数": {
+            "captcha_id": "x"
+          },
+          "请求": null,
+          "状态码": 404,
+          "回答": {
+            "detail": "Not Found"
+          }
+        }
+      }
+    },
+    "GET /api/v1/dev/outbox": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_auth_password.py::test_dev_outbox_shows_only_latest",
+        "路径": "/api/v1/dev/outbox",
+        "查询参数": {
+          "email": "user1@example.com"
+        },
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "items": [
+            {
+              "body": "second",
+              "created_at": "2026-11-23T13:23:45.928740+09:00",
+              "subject": "2"
+            }
+          ],
+          "notice": "仅开发环境：代替真实发信"
+        }
+      },
+      "错误": {
+        "HTTP 404": {
+          "环境": "模拟",
+          "来自测试": "tests/test_auth_password.py::test_production_has_no_dev_endpoints",
+          "路径": "/api/v1/dev/outbox",
+          "查询参数": {
+            "email": "a@b.c"
+          },
+          "请求": null,
+          "状态码": 404,
+          "回答": {
+            "detail": "Not Found"
+          }
+        }
+      }
+    }
+  }
+}

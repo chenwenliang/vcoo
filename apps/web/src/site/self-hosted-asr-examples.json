@@ -1,0 +1,8 @@
+{
+  "_说明": "说明页“自建语音识别服务的格式”的例子（ISS-126，PROTO-001-v23）。页面原样显示；后端测试 tests/test_iss126.py 把 responses 交给真正的检查程序，必须通过——改了规则或例子时两边一起改。",
+  "request": "curl -X POST \"https://asr.example.com/asr\" \\\n  -H \"Authorization: Bearer YOUR_API_KEY\" \\\n  -F \"file=@audio.wav;type=audio/wav\"",
+  "responses": [
+    "{\n  \"language\": \"en\",\n  \"segments\": [\n    { \"start\": 0.0, \"end\": 2.4, \"text\": \"Thanks for joining us today.\",\n      \"no_speech_prob\": 0.01, \"avg_logprob\": -0.21 },\n    { \"start\": 2.6, \"end\": 5.1, \"text\": \"Let's get started.\" }\n  ]\n}",
+    "{ \"segments\": [ { \"start\": 0.0, \"end\": 2.4, \"text\": \"Thanks for joining us today.\" } ] }"
+  ]
+}

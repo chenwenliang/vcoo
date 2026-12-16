@@ -1,0 +1,131 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "POST /api/v1/videos/resolve": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_iss085.py::test_upload_kind_must_match_job_source",
+        "路径": "/api/v1/videos/resolve",
+        "查询参数": {},
+        "请求": {
+          "duration_ms": 90000,
+          "platform": "x",
+          "platform_video_id": "2111141984752779264",
+          "post_id": "2111142161584628060",
+          "probe": {
+            "caption_tracks": [
+              {
+                "kind": "auto",
+                "lang": "ja"
+              },
+              {
+                "kind": "manual",
+                "lang": "en"
+              }
+            ],
+            "captions_known": true,
+            "playable": "ok"
+          }
+        },
+        "状态码": 200,
+        "回答": {
+          "probe": {
+            "human_caption": "available",
+            "human_caption_languages": [
+              "en"
+            ],
+            "max_duration_ms": 7200000,
+            "platform_auto_languages": [
+              "ja"
+            ],
+            "source_path": "human_caption",
+            "status": "probed",
+            "unavailable_reason": null,
+            "video_audio": "unknown"
+          },
+          "video": {
+            "canonical_url": "https://x.com/i/status/2111142161584628060",
+            "duration_ms": 90000,
+            "id": "vid_示例1",
+            "media_variant": "",
+            "platform": "x",
+            "platform_video_id": "2111141984752779264"
+          }
+        }
+      },
+      "错误": {
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_videos.py::test_requires_login",
+          "路径": "/api/v1/videos/resolve",
+          "查询参数": {},
+          "请求": {
+            "duration_ms": 600000,
+            "platform": "youtube",
+            "platform_video_id": "dQw4w9WgXcQ",
+            "probe": {
+              "playable": "ok"
+            }
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "21de759f52834d03",
+            "retryable": false
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_account.py::test_video_resolve_validation_and_idempotent",
+          "路径": "/api/v1/videos/resolve",
+          "查询参数": {},
+          "请求": {
+            "platform": "vimeo",
+            "platform_video_id": "1"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {
+              "fields": [
+                "platform"
+              ]
+            },
+            "message": "请求格式不正确",
+            "request_id": "e8ed364e73c04b09",
+            "retryable": false
+          }
+        },
+        "video.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_videos.py::test_probe_evidence_is_validated",
+          "路径": "/api/v1/videos/resolve",
+          "查询参数": {},
+          "请求": {
+            "duration_ms": 600000,
+            "platform": "youtube",
+            "platform_video_id": "dQw4w9WgXcQ",
+            "probe": {
+              "caption_tracks": [
+                {
+                  "kind": "manual",
+                  "lang": "<script>"
+                }
+              ]
+            }
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "video.invalid",
+            "details": {},
+            "message": "字幕语言代码无效",
+            "request_id": "3dd0076b8713492a",
+            "retryable": false
+          }
+        }
+      }
+    }
+  }
+}

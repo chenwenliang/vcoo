@@ -1,0 +1,83 @@
+{
+  "_说明": "参考价格表（F10.9，PLAN-005-v4-F10.9 Q1–Q3）。只在这里定义：价格、汇率、官方地址、自建服务、各界面语言的货币。更新价格只改本文件，并改 updated 与各项 source。价格为标准价（美元），不含缓存折扣、批量价、免费额度。periods 按 from（含当天，UTC 日期）分段，没有 from 的为最早一段。",
+  "updated": "2026-10-18",
+  "rates": {
+    "date": "2026-10-14",
+    "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "usd_to": { "USD": 1, "CNY": 6.6927, "JPY": 158.45 }
+  },
+  "currencies": {
+    "zh": { "code": "CNY", "decimals": 2 },
+    "en": { "code": "USD", "decimals": 2 },
+    "ja": { "code": "JPY", "decimals": 0 }
+  },
+  "self_hosted_protocols": ["whisperx"],
+  "providers": [
+    {
+      "name": "OpenAI",
+      "hosts": ["api.openai.com"],
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "translate": {
+        "gpt-4": [{ "in": 30.0, "out": 60.0, "note": "gpt-4-0613" }],
+        "gpt-4-turbo": [{ "in": 10.0, "out": 30.0, "note": "gpt-4-turbo-2024-04-09" }],
+        "gpt-4o": [{ "in": 2.5, "out": 10.0 }],
+        "gpt-4o-mini": [{ "in": 0.15, "out": 0.6 }],
+        "gpt-4.1": [{ "in": 2.0, "out": 8.0 }],
+        "gpt-4.1-mini": [{ "in": 0.4, "out": 1.6 }],
+        "gpt-4.1-nano": [{ "in": 0.1, "out": 0.4 }],
+        "gpt-5": [{ "in": 1.25, "out": 10.0 }],
+        "gpt-5-mini": [{ "in": 0.25, "out": 2.0 }],
+        "gpt-5-nano": [{ "in": 0.05, "out": 0.4 }],
+        "gpt-5.2": [{ "in": 1.75, "out": 14.0 }],
+        "gpt-5.4-mini": [{ "in": 0.75, "out": 4.5 }],
+        "gpt-5.4-nano": [{ "in": 0.2, "out": 1.25 }],
+        "gpt-5.5": [{ "in": 5.0, "out": 30.0, "note": "272K 以内" }]
+      },
+      "asr": {
+        "whisper-1": [{ "per_minute": 0.006 }]
+      }
+    },
+    {
+      "name": "Google",
+      "hosts": ["generativelanguage.googleapis.com"],
+      "source": "https://ai.google.dev/gemini-api/docs/pricing",
+      "translate": {
+        "gemini-3.8-flash": [{ "in": 0.75, "out": 3.75 }, { "from": "2027-01-01", "in": 1.5, "out": 7.5 }],
+        "gemini-3.6-flash": [{ "in": 0.75, "out": 3.75 }, { "from": "2027-01-01", "in": 1.5, "out": 7.5 }],
+        "gemini-3.5-flash-lite": [{ "in": 0.3, "out": 2.5 }],
+        "gemini-2.5-flash": [{ "in": 0.3, "out": 2.5 }]
+      },
+      "asr": {}
+    },
+    {
+      "name": "Anthropic",
+      "hosts": ["api.anthropic.com"],
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "translate": {
+        "claude-sonnet-5-5": [{ "in": 2.0, "out": 10.0 }],
+        "claude-sonnet-5": [{ "in": 2.0, "out": 10.0 }],
+        "claude-sonnet-4-6": [{ "in": 3.0, "out": 15.0 }],
+        "claude-sonnet-4-5": [{ "in": 3.0, "out": 15.0 }],
+        "claude-haiku-5-5": [{ "in": 0.1, "out": 0.5 }],
+        "claude-haiku-4-5": [{ "in": 1.0, "out": 5.0 }],
+        "claude-opus-5-5": [{ "in": 4.0, "out": 20.0 }],
+        "claude-opus-5": [{ "in": 5.0, "out": 25.0 }],
+        "claude-opus-4-8": [{ "in": 5.0, "out": 25.0 }],
+        "claude-opus-4-7": [{ "in": 5.0, "out": 25.0 }],
+        "claude-opus-4-6": [{ "in": 5.0, "out": 25.0 }],
+        "claude-fable-5-1": [{ "in": 10.0, "out": 50.0 }],
+        "claude-fable-5": [{ "in": 10.0, "out": 50.0 }]
+      },
+      "asr": {}
+    },
+    {
+      "name": "Groq",
+      "hosts": ["api.groq.com"],
+      "source": "https://console.groq.com/docs/speech-to-text",
+      "translate": {},
+      "asr": {
+        "whisper-large-v3-turbo": [{ "per_hour": 0.04, "min_seconds": 10 }]
+      }
+    }
+  ]
+}

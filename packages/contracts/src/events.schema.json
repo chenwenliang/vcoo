@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VCO job events v1",
+  "description": "SSE data 负载。event 名称决定使用哪个定义。",
+  "$defs": {
+    "base": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "job_id"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "job_id": {
+          "type": "string"
+        }
+      }
+    },
+    "job.state": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "job_id",
+        "status",
+        "error_code"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "job_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "created",
+            "probing",
+            "awaiting_capture",
+            "running",
+            "waiting_input",
+            "blocked_configuration",
+            "completed",
+            "partial",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "error_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "details": {
+          "type": "object"
+        }
+      }
+    },
+    "cue": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "job_id",
+        "version_id",
+        "cue_id",
+        "revision",
+        "epoch",
+        "start_ms",
+        "end_ms",
+        "source_text",
+        "target_text",
+        "finalized"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "job_id": {
+          "type": "string"
+        },
+        "version_id": {
+          "type": "string"
+        },
+        "cue_id": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "integer"
+        },
+        "epoch": {
+          "type": "integer"
+        },
+        "start_ms": {
+          "type": "integer"
+        },
+        "end_ms": {
+          "type": "integer"
+        },
+        "source_text": {
+          "type": "string"
+        },
+        "target_text": {
+          "type": "string"
+        },
+        "finalized": {
+          "type": "boolean"
+        },
+        "sentence_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "cue.failed": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "job_id",
+        "version_id",
+        "ranges"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "job_id": {
+          "type": "string"
+        },
+        "version_id": {
+          "type": "string"
+        },
+        "ranges": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    "configuration.required": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "job_id",
+        "error_code",
+        "details"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "job_id": {
+          "type": "string"
+        },
+        "error_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "details": {
+          "type": "object"
+        }
+      }
+    },
+    "terminal": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "job_id",
+        "status",
+        "error_code",
+        "version_id"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "job_id": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "partial",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "error_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version_id": {
+          "type": "string"
+        }
+      }
+    },
+    "source.selected": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "job_id",
+        "source_path",
+        "language",
+        "cues"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "job_id": {
+          "type": "string"
+        },
+        "source_path": {
+          "enum": [
+            "human_caption",
+            "platform_auto",
+            "audio"
+          ]
+        },
+        "language": {
+          "type": "string"
+        },
+        "cues": {
+          "type": "integer"
+        }
+      }
+    },
+    "language.detected": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "job_id",
+        "language"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "job_id": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        }
+      }
+    },
+    "progress.updated": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "job_id",
+        "done",
+        "total",
+        "failed"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "job_id": {
+          "type": "string"
+        },
+        "done": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "failed": {
+          "type": "integer"
+        },
+        "refused": {
+          "type": "integer"
+        },
+        "received_ms": {
+          "type": "integer"
+        },
+        "prepared_until_ms": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "prepared_from_ms": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "job.warning": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "job_id",
+        "code"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "job_id": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "retry_after_s": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "x-event-map": {
+    "job.state": "job.state",
+    "cue.finalized": "cue",
+    "cue.failed": "cue.failed",
+    "configuration.required": "configuration.required",
+    "job.completed": "terminal",
+    "job.partial": "terminal",
+    "job.failed": "terminal",
+    "job.cancelled": "terminal",
+    "source.selected": "source.selected",
+    "language.detected": "language.detected",
+    "progress.updated": "progress.updated",
+    "job.warning": "job.warning"
+  }
+}

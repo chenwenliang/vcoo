@@ -1,0 +1,29 @@
+{
+  "note": "PLAN-039 第六节第 2 条：字幕浮窗固定高度的数值表。插件单元测试（apps/extension/src/overlay/model.test.ts）和原型检查脚本（prototypes/PROTO-001-v28/check-v28.mjs）都按这张表核对。frame 是 Chrome 里实测的头尾高度（标题行 42 + 内边距 26 + 上下间距 20 + 底栏一行 17.6），单位像素。held 的 afterEndMs 是上一句结束后过了多久（下一句还没来）。",
+  "constants": { "HOLD_GAP_MS": 1500, "MIN_FONT": 14, "MAX_HEIGHT_RATIO": 0.5, "DEFAULT_LINES": 2, "KEY_STEP_PX": 10 },
+  "frame": 105.6,
+  "default": [
+    { "size": 19, "bilingual": true, "px": 222.9 },
+    { "size": 19, "bilingual": false, "px": 172.1 },
+    { "size": 30, "bilingual": true, "px": 261.4 }
+  ],
+  "min": [
+    { "size": 19, "bilingual": true, "px": 167.25 },
+    { "size": 19, "bilingual": false, "px": 138.85 }
+  ],
+  "max": [
+    { "viewportH": 860, "room": 281, "px": 281 },
+    { "viewportH": 420, "room": 300, "px": 210 }
+  ],
+  "scaled": [
+    { "saved": { "px": 262.9, "size": 19 }, "size": 24, "px": 304.29 },
+    { "saved": { "px": 262.9, "size": 19 }, "size": 19, "px": 262.9 }
+  ],
+  "held": [
+    { "afterEndMs": 0, "held": true },
+    { "afterEndMs": 300, "held": true },
+    { "afterEndMs": 1450, "held": true },
+    { "afterEndMs": 1550, "held": false },
+    { "afterEndMs": 4000, "held": false }
+  ]
+}

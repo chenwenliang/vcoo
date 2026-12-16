@@ -1,0 +1,32 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "GET /api/v1/asr/self-hosted-spec": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_iss126.py::test_spec_numbers_are_the_values_the_code_uses_and_need_no_login",
+        "路径": "/api/v1/asr/self-hosted-spec",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "avg_logprob": -1,
+          "in_flight": 1,
+          "language_max": 35,
+          "max_attempts": 3,
+          "no_speech_prob": 0.6,
+          "ports": [
+            443,
+            8443
+          ],
+          "probe_s": 2.2,
+          "sample_rate": 16000,
+          "test_timeout_s": 20,
+          "time_slack_s": 1,
+          "timeout_s": 60
+        }
+      },
+      "错误": {}
+    }
+  }
+}

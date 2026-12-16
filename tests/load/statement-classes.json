@@ -1,0 +1,125 @@
+{
+  "_说明": "tests/load/breakdown.py 的数据库语句分类（PLAN-025-v4-S2b D3）。按顺序比对，第一条对上的算数；pattern 是正则，比对的是去掉多余空白、转成小写后的语句（语句里的值已被数据库换成 $1 这样的参数）。group：queue_notify =“排队与通知”（任务 / 工作项排队、领取，LISTEN / NOTIFY；用户 2026-11-07 要求量出它占数据库多少 CPU）；events = 任务事件的写与推送补读（与通知配套，报告里另列“排队与通知 + 事件”）；tool = 压测工具自己的导出，不算进总数。对不上任何一类的语句单独列出，不归进“其他”。语句时间含等锁的时间，“读任务并加锁”一类尤其如此。改分类只改这里。",
+  "classes": [
+    {
+      "name": "压测工具导出（不算）",
+      "group": "tool",
+      "pattern": "^copy \\(|pg_stat_statements"
+    },
+    {
+      "name": "通知（pg_notify / LISTEN）",
+      "group": "queue_notify",
+      "pattern": "pg_notify|^listen |^unlisten "
+    },
+    {
+      "name": "领取工作项",
+      "group": "queue_notify",
+      "pattern": "^select w\\.id, w\\.profile_id from work_items w join jobs j"
+    },
+    {
+      "name": "领取任务",
+      "group": "queue_notify",
+      "pattern": "^update jobs set lease_owner = "
+    },
+    {
+      "name": "建工作项（排队）",
+      "group": "queue_notify",
+      "pattern": "^insert into work_items"
+    },
+    {
+      "name": "工作项状态更新",
+      "group": "queue_notify",
+      "pattern": "^update work_items"
+    },
+    {
+      "name": "读工作项（安排）",
+      "group": "queue_notify",
+      "pattern": "^select (distinct )?(count\\(\\*\\) as count_1 from work_items|work_items\\.)"
+    },
+    {
+      "name": "限流与同时数量",
+      "group": "queue_notify",
+      "pattern": "provider_budgets"
+    },
+    {
+      "name": "任务事件（写）",
+      "group": "events",
+      "pattern": "^insert into job_events|^update jobs set last_event_seq"
+    },
+    {
+      "name": "推送补读事件",
+      "group": "events",
+      "pattern": "from job_events where"
+    },
+    {
+      "name": "读任务并加锁",
+      "group": "jobs",
+      "pattern": "^select jobs\\.id( as jobs_id.*)? from jobs where jobs\\.id = \\$1::varchar for (no key )?update"
+    },
+    {
+      "name": "读任务",
+      "group": "jobs",
+      "pattern": "^select jobs\\.id as jobs_id"
+    },
+    {
+      "name": "报播放位置",
+      "group": "playback",
+      "pattern": "^update jobs set playback"
+    },
+    {
+      "name": "其他任务更新",
+      "group": "jobs",
+      "pattern": "^update jobs "
+    },
+    {
+      "name": "收声音段",
+      "group": "audio",
+      "pattern": "job_chunks"
+    },
+    {
+      "name": "识别段",
+      "group": "audio",
+      "pattern": "asr_segments"
+    },
+    {
+      "name": "保存与读取字幕",
+      "group": "results",
+      "pattern": "source_cues|translated_cues|source_tracks|subtitle_versions|processed_intervals|cue_edits|sentence_edits|glossary_terms"
+    },
+    {
+      "name": "用量记录",
+      "group": "results",
+      "pattern": "usage_records"
+    },
+    {
+      "name": "识别 / 翻译配置",
+      "group": "other",
+      "pattern": "model_profiles|provider_credentials"
+    },
+    {
+      "name": "登录与会话",
+      "group": "other",
+      "pattern": "sessions|refresh_tokens|from users |^update users"
+    },
+    {
+      "name": "建任务与资料库",
+      "group": "other",
+      "pattern": "^insert into (jobs|library_items|temporary_assets|videos)|library_items|temporary_assets|from videos|^update videos"
+    },
+    {
+      "name": "看板与定时清理",
+      "group": "other",
+      "pattern": "dashboard_|^delete from"
+    },
+    {
+      "name": "心跳、使用统计与操作记录",
+      "group": "other",
+      "pattern": "worker_heartbeats|daily_usage|audit_log|^select clock_timestamp\\(\\)"
+    },
+    {
+      "name": "事务与连接",
+      "group": "other",
+      "pattern": "^(begin|commit|rollback|set |show |deallocate|select pg_backend_pid|select 1$|select version)"
+    }
+  ]
+}

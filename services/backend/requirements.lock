@@ -1,0 +1,48 @@
+# 后端全部依赖（含它们再依赖的库与测试用的库）的确切版本（PLAN-015-v1-B2，R-P2-27）。
+# 安装：.venv/bin/pip install -e '.[test]' -c requirements.lock
+# 重新生成（只在确实要升级、并已跑过全部测试后）：.venv/bin/pip freeze --exclude-editable > requirements.lock，再补回这几行说明
+# 与 pyproject.toml、本机实际安装的版本是否一致，由 tests/test_b2_env.py 检查。
+aiosmtpd==1.4.6
+alembic==1.20.0
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.15.1
+atpublic==9.0.0
+attrs==26.1.0
+certifi==2026.7.22
+cffi==2.1.1
+click==8.5.0
+cryptography==50.0.1
+dnspython==2.8.0
+email-validator==2.3.0
+execnet==2.1.2
+fastapi==0.141.1
+greenlet==3.5.6
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.20
+iniconfig==2.3.1
+Mako==1.4.3
+MarkupSafe==3.0.4
+maxminddb==3.2.0
+packaging==26.3
+pillow==12.3.0
+pluggy==1.6.0
+psycopg==3.3.6
+psycopg-binary==3.3.6
+pycparser==3.0
+pydantic==2.13.5
+pydantic-settings==2.15.0
+pydantic_core==2.46.5
+Pygments==2.21.0
+PyJWT==2.15.0
+pytest==9.1.1
+pytest-xdist==3.8.0
+python-dotenv==1.2.4
+SQLAlchemy==2.0.54
+srt==3.5.3
+starlette==1.7.0
+typing-inspection==0.4.4
+typing_extensions==4.16.0
+uvicorn==0.53.0

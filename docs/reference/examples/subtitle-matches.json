@@ -1,0 +1,98 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "POST /api/v1/subtitle-matches": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_f11_2.py::test_conditions_must_match",
+        "路径": "/api/v1/subtitle-matches",
+        "查询参数": {},
+        "请求": {
+          "domain": {
+            "id": "general"
+          },
+          "source_language": "auto",
+          "target_language": "ja",
+          "video_id": "vid_示例1"
+        },
+        "状态码": 200,
+        "回答": {
+          "active_job": null,
+          "match": null,
+          "shared": null
+        }
+      },
+      "错误": {
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_saved.py::test_only_own_versions",
+          "路径": "/api/v1/subtitle-matches",
+          "查询参数": {},
+          "请求": {
+            "domain": {
+              "id": "computing"
+            },
+            "target_language": "zh-Hans",
+            "video_id": "vid_示例1"
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "411bf9a899c246a4",
+            "retryable": false
+          }
+        },
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_saved.py::test_invalid_input",
+          "路径": "/api/v1/subtitle-matches",
+          "查询参数": {},
+          "请求": {
+            "domain": {
+              "id": "computing"
+            },
+            "target_language": "zh-Hans",
+            "video_id": "vid_nope"
+          },
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {
+              "field": "video_id"
+            },
+            "message": "not_found",
+            "request_id": "c8a73787466c4650",
+            "retryable": false
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_saved.py::test_invalid_input",
+          "路径": "/api/v1/subtitle-matches",
+          "查询参数": {},
+          "请求": {
+            "domain": {
+              "id": "nope"
+            },
+            "target_language": "zh-Hans",
+            "video_id": "vid_示例1"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {
+              "fields": [
+                "domain.id"
+              ]
+            },
+            "message": "请求格式不正确",
+            "request_id": "38add8657d4a4950",
+            "retryable": false
+          }
+        }
+      }
+    }
+  }
+}

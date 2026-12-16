@@ -1,0 +1,401 @@
+/* 网站公共页面（首页、功能、费用与隐私、常见问题、安装、使用说明）样式，来自已确认原型 PROTO-001-v21 assets/site.css（PLAN-008-v1）。
+   只用于公共外框（body[data-surface=public]）；用 :where() 限定范围、不增加优先级，与原型“现有样式在前、本文件在后”的叠加结果相同。
+   颜色只用现有四色（白、墨黑、灰、字幕黄）及其透明度。原型的 .wrap 在这里叫 .site-wrap（现有样式里 .wrap 表示换行）。 */
+body:where([data-surface=public]){--white:#fff;--ink:#141414;--gray:#707070;--yellow:#FFD400;
+  --line:rgba(20,20,20,.12);--soft:rgba(20,20,20,.04);
+  --on-ink:rgba(255,255,255,.78);--on-ink-dim:rgba(255,255,255,.6);--on-ink-line:rgba(255,255,255,.16);
+  --display:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  --sans:"SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --r-s:8px;--r-m:14px;--r-l:24px;--r-xl:32px;
+  --wrap:1240px;--gutter:32px}
+html[lang=ja] body:where([data-surface=public]){--display:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;--sans:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+/* 新页面（首页、功能、费用与隐私、常见问题）在原型里没有加载现有共用样式 vco.css，这里把会漏进来的几条还原成浏览器默认；
+   安装、使用说明在原型里加载了 vco.css（只换外观），所以不还原（PublicShell legacy → body[data-legacy]）。放在最前，后面的原型样式照常覆盖。 */
+:where(body[data-surface=public]:not([data-legacy])) h1{font-size:2em}
+:where(body[data-surface=public]:not([data-legacy])) h2{font-size:1.5em}
+:where(body[data-surface=public]:not([data-legacy])) h3{font-size:1.17em}
+:where(body[data-surface=public]:not([data-legacy])) :is(h1,h2,h3,p){line-height:inherit}
+:where(body[data-surface=public]:not([data-legacy])) svg{width:auto;height:auto;flex-shrink:1;vertical-align:baseline}
+:where(body[data-surface=public]:not([data-legacy])) a{text-underline-offset:auto;text-decoration-thickness:auto}
+:where(body[data-surface=public]:not([data-legacy])) a:hover{background:transparent}
+:where(body[data-surface=public]:not([data-legacy])) select{width:auto;min-width:auto}
+:where(body[data-surface=public]:not([data-legacy])) .section-head{display:block;justify-content:normal;align-items:normal;gap:normal;margin-top:0}
+:where(body[data-surface=public]:not([data-legacy])) .panel{margin-bottom:0}
+:where(body[data-surface=public]:not([data-legacy])) .tabs{margin-bottom:0}
+/* 主区域在换页时获得焦点（读屏从正文开始），不显示焦点框 */
+:where(body[data-surface=public]) .site-main:focus{outline:none}
+:where(body[data-surface=public]) *{box-sizing:border-box}
+:where(body[data-surface=public]) [hidden]{display:none!important}
+html:where(:has(> body[data-surface=public])){scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html:where(:has(> body[data-surface=public])){scroll-behavior:auto}:where(body[data-surface=public]) *{transition:none!important;animation:none!important}}
+body:where([data-surface=public]){margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;font-synthesis:none}
+:where(body[data-surface=public]) h1,:where(body[data-surface=public]) h2,:where(body[data-surface=public]) h3,:where(body[data-surface=public]) p,:where(body[data-surface=public]) ul,:where(body[data-surface=public]) ol,:where(body[data-surface=public]) dl,:where(body[data-surface=public]) dd,:where(body[data-surface=public]) figure{margin:0}
+:where(body[data-surface=public]) ul,:where(body[data-surface=public]) ol{padding:0;list-style:none}
+:where(body[data-surface=public]) h1,:where(body[data-surface=public]) h2,:where(body[data-surface=public]) h3{font-family:var(--display);letter-spacing:-.02em;font-weight:700}
+:where(body[data-surface=public]) a{color:inherit}
+:where(body[data-surface=public]) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:where(body[data-surface=public]) svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:where(body[data-surface=public]) :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+:where(body[data-surface=public]) .dark :focus-visible{outline-color:var(--yellow)}
+:where(body[data-surface=public]) .site-wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+:where(body[data-surface=public]) .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 原型说明条（不属于产品界面） */
+
+/* 按钮（与现有 .btn 相同的样子） */
+:where(body[data-surface=public]) .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border:1px solid var(--ink);border-radius:999px;background:var(--white);color:var(--ink);font-weight:500;white-space:nowrap;text-decoration:none;font-size:15px}
+:where(body[data-surface=public]) .btn:hover{background:var(--yellow)}
+:where(body[data-surface=public]) .btn.primary{background:var(--yellow);border-color:var(--yellow);font-weight:600}
+:where(body[data-surface=public]) .btn.primary:hover{border-color:var(--ink)}
+:where(body[data-surface=public]) .btn.large{min-height:52px;padding:12px 28px;font-size:16px}
+:where(body[data-surface=public]) .btn.small{min-height:36px;padding:6px 16px;font-size:14px}
+:where(body[data-surface=public]) .dark .btn:not(.primary){background:transparent;color:var(--white);border-color:rgba(255,255,255,.55)}
+:where(body[data-surface=public]) .dark .btn:not(.primary):hover{background:var(--white);color:var(--ink)}
+:where(body[data-surface=public]) .dark .btn.primary:hover{border-color:var(--white)}
+:where(body[data-surface=public]) .link{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+:where(body[data-surface=public]) .link:hover{background:var(--yellow);text-decoration:none}
+:where(body[data-surface=public]) .dark .link:hover{background:none;color:var(--yellow)}
+
+/* 页头 */
+:where(body[data-surface=public]) .site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+:where(body[data-surface=public]) .site-header .bar{display:flex;align-items:center;gap:24px;height:72px}
+:where(body[data-surface=public]) .logo{display:inline-flex;align-items:center;gap:8px;font-size:20px;font-weight:700;letter-spacing:.5px;text-decoration:none}
+:where(body[data-surface=public]) .logo-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--yellow);color:var(--ink)}
+:where(body[data-surface=public]) .logo-mark svg{width:16px;height:16px}
+:where(body[data-surface=public]) .site-nav{display:flex;align-items:center;gap:4px;margin-right:auto}
+:where(body[data-surface=public]) .site-nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-size:15px;white-space:nowrap}
+:where(body[data-surface=public]) .site-nav a:hover{background:var(--soft)}
+:where(body[data-surface=public]) .site-nav a[aria-current=page]{font-weight:600;background:var(--yellow)}
+:where(body[data-surface=public]) .head-actions{display:flex;align-items:center;gap:14px}
+:where(body[data-surface=public]) .lang-select{height:36px;padding:0 30px 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center;appearance:none;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+:where(body[data-surface=public]) .head-login{font-size:15px;text-decoration:none;white-space:nowrap}
+:where(body[data-surface=public]) .head-login:hover{text-decoration:underline;text-underline-offset:4px}
+:where(body[data-surface=public]) .menu-btn{display:none;width:44px;height:44px;border-radius:999px;place-items:center}
+:where(body[data-surface=public]) .menu-btn:hover{background:var(--soft)}
+:where(body[data-surface=public]) .mobile-nav{display:none}
+
+/* 区块通用 */
+:where(body[data-surface=public]) main{display:block}
+:where(body[data-surface=public]) .section{padding:96px 0}
+:where(body[data-surface=public]) .section.tight{padding:64px 0}
+:where(body[data-surface=public]) .eyebrow{display:inline-block;margin-bottom:14px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gray)}
+:where(body[data-surface=public]) .dark .eyebrow{color:var(--on-ink-dim)}
+:where(body[data-surface=public]) .section-head{max-width:760px;margin-bottom:48px}
+:where(body[data-surface=public]) .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+:where(body[data-surface=public]) .section-head h2{font-size:44px;line-height:1.12;text-wrap:balance}
+:where(body[data-surface=public]) .section-head p{margin-top:16px;font-size:18px;color:var(--gray)}
+:where(body[data-surface=public]) .dark .section-head p{color:var(--on-ink)}
+
+/* 黑色大卡片 + NASA 星空照片（照片上加墨黑半透明遮罩，保证文字对比度） */
+:where(body[data-surface=public]) .card-dark{position:relative;overflow:hidden;border-radius:var(--r-xl);background:var(--ink);color:var(--white);isolation:isolate}
+:where(body[data-surface=public]) .card-dark::before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--bg);background-size:cover;background-position:var(--bg-pos,center)}
+:where(body[data-surface=public]) .card-dark::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--veil,linear-gradient(90deg,rgba(20,20,20,.92) 0%,rgba(20,20,20,.74) 48%,rgba(20,20,20,.45) 100%))}
+:where(body[data-surface=public]) .dark{color:var(--white)}
+:where(body[data-surface=public]) .bg-credit{position:absolute;right:18px;bottom:12px;font-size:11px;color:var(--on-ink-dim)}
+
+/* 首屏 */
+:where(body[data-surface=public]) .hero{margin-top:24px}
+:where(body[data-surface=public]) .hero .card-dark{--bg:url(/site/bg/iss073e0982679.jpg);--bg-pos:center 30%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px;align-items:center;padding:80px 0 80px 72px;min-height:640px}
+:where(body[data-surface=public]) .hero-icons{display:flex;gap:14px;margin-bottom:36px}
+:where(body[data-surface=public]) .icon-tile{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid var(--on-ink-line);color:var(--white)}
+:where(body[data-surface=public]) .icon-tile svg.i{width:28px;height:28px}
+:where(body[data-surface=public]) .hero h1{font-size:56px;line-height:1.1;text-wrap:balance}
+html[lang=en] :where(body[data-surface=public]) .hero h1{font-size:52px}
+:where(body[data-surface=public]) .hero .lead{margin-top:28px;font-size:19px;line-height:1.65;color:var(--on-ink);max-width:34em}
+:where(body[data-surface=public]) .hero .lead + .lead{margin-top:10px}
+:where(body[data-surface=public]) .hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+:where(body[data-surface=public]) .trust{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--on-ink-dim)}
+:where(body[data-surface=public]) .trust::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow)}
+:where(body[data-surface=public]) .hero-shot{align-self:stretch;display:flex;align-items:center;margin-right:-2px}
+:where(body[data-surface=public]) .hero-shot .frame{width:100%;border-top-right-radius:0;border-bottom-right-radius:0;border-right:0;transform:none}
+
+/* 浏览器框 + 截图 */
+:where(body[data-surface=public]) .frame{position:relative;overflow:hidden;border-radius:16px;background:var(--white);border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(20,20,20,.45)}
+:where(body[data-surface=public]) .dark .frame{border-color:var(--on-ink-line);box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
+:where(body[data-surface=public]) .frame-bar{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--white)}
+:where(body[data-surface=public]) .frame-bar i{width:10px;height:10px;border-radius:50%;background:rgba(20,20,20,.16)}
+:where(body[data-surface=public]) .frame-bar span{margin-left:12px;flex:1;max-width:340px;height:20px;border-radius:999px;background:var(--soft);font-size:11px;line-height:20px;padding:0 10px;color:var(--gray);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+:where(body[data-surface=public]) .shot{position:relative;aspect-ratio:16/10;background:var(--soft)}
+:where(body[data-surface=public]) .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+:where(body[data-surface=public]) .shot .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;color:var(--gray);background:repeating-linear-gradient(135deg,var(--soft) 0 14px,rgba(20,20,20,.06) 14px 28px)}
+:where(body[data-surface=public]) .shot .ph b{font-size:14px;color:var(--ink);font-weight:600}
+:where(body[data-surface=public]) .shot .ph small{font-family:var(--mono);font-size:12px}
+:where(body[data-surface=public]) .shot .ph .tag{padding:3px 10px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:12px;font-weight:600}
+:where(body[data-surface=public]) .shot-cap{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:12px;color:var(--gray)}
+:where(body[data-surface=public]) .dark .shot-cap{color:var(--on-ink-dim)}
+
+/* 产品截图轮播 */
+:where(body[data-surface=public]) .showcase .stage{position:relative;max-width:1080px;margin:0 auto}
+:where(body[data-surface=public]) .showcase .frame{transition:opacity .25s}
+:where(body[data-surface=public]) .arrow{position:absolute;top:50%;z-index:2;display:grid;place-items:center;width:56px;height:56px;margin-top:-28px;border-radius:50%;background:var(--ink);color:var(--white);box-shadow:0 10px 30px -10px rgba(20,20,20,.6)}
+:where(body[data-surface=public]) .arrow:hover{background:var(--yellow);color:var(--ink)}
+:where(body[data-surface=public]) .arrow.prev{left:-84px}:where(body[data-surface=public]) .arrow.next{right:-84px}
+:where(body[data-surface=public]) .arrow svg.i{width:22px;height:22px}
+:where(body[data-surface=public]) .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
+:where(body[data-surface=public]) .tabs [role=tab]{min-height:48px;padding:10px 22px;border-radius:14px;border:1px solid var(--line);background:var(--white);font-size:16px;font-weight:500;color:var(--gray)}
+:where(body[data-surface=public]) .tabs [role=tab]:hover{color:var(--ink);border-color:var(--ink)}
+:where(body[data-surface=public]) .tabs [role=tab][aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--white);box-shadow:inset 0 -3px 0 var(--yellow)}
+:where(body[data-surface=public]) .show-cap{max-width:640px;margin:22px auto 0;text-align:center;font-size:16px;color:var(--gray);min-height:3.2em}
+
+/* 三步用法 */
+:where(body[data-surface=public]) .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+:where(body[data-surface=public]) .step{position:relative;padding:32px 30px 30px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--white)}
+:where(body[data-surface=public]) .step .num{display:grid;place-items:center;width:40px;height:40px;margin-bottom:22px;border-radius:12px;background:var(--yellow);font-family:var(--display);font-weight:700;font-size:18px}
+:where(body[data-surface=public]) .step h3{font-size:22px;line-height:1.3}
+:where(body[data-surface=public]) .step p{margin:12px 0 18px;color:var(--gray)}
+
+/* 功能大卡片（两列黑卡，星空作底） */
+:where(body[data-surface=public]) .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+:where(body[data-surface=public]) .feature-grid .card-dark{--bg:url(/site/bg/KSC-20191031-PH-GEB01_0003.jpg);--veil:linear-gradient(180deg,rgba(20,20,20,.86) 0%,rgba(20,20,20,.62) 55%,rgba(20,20,20,.5) 100%);display:flex;flex-direction:column;min-height:400px;padding:56px 56px 48px}
+:where(body[data-surface=public]) .feature-grid .card-dark:nth-child(1){--bg-pos:10% 20%}
+:where(body[data-surface=public]) .feature-grid .card-dark:nth-child(2){--bg-pos:90% 30%}
+:where(body[data-surface=public]) .feature-grid .card-dark:nth-child(3){--bg-pos:20% 80%}
+:where(body[data-surface=public]) .feature-grid .card-dark:nth-child(4){--bg-pos:70% 90%}
+:where(body[data-surface=public]) .feature-grid .card-dark:nth-child(5){--bg-pos:40% 50%}
+:where(body[data-surface=public]) .feature-grid .card-dark:nth-child(6){--bg-pos:100% 60%}
+:where(body[data-surface=public]) .feature-grid .icon-tile{width:88px;height:88px;border-radius:22px;margin-bottom:auto}
+:where(body[data-surface=public]) .feature-grid .icon-tile svg.i{width:38px;height:38px}
+:where(body[data-surface=public]) .feature-grid h3{margin-top:56px;font-size:34px;line-height:1.15}
+:where(body[data-surface=public]) .feature-grid p{margin-top:16px;font-size:17px;line-height:1.7;color:var(--on-ink)}
+:where(body[data-surface=public]) .feature-grid .link{margin-top:22px;align-self:flex-start}
+
+/* 模型服务 */
+:where(body[data-surface=public]) .model-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+:where(body[data-surface=public]) .model{display:flex;flex-direction:column;gap:12px;padding:26px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--white)}
+:where(body[data-surface=public]) .model h3{font-size:19px}
+:where(body[data-surface=public]) .model p{font-size:14px;color:var(--gray)}
+:where(body[data-surface=public]) .chips{display:flex;flex-wrap:wrap;gap:6px}
+:where(body[data-surface=public]) .chip{padding:3px 11px;border-radius:999px;border:1px solid var(--ink);font-size:12px;font-weight:600}
+:where(body[data-surface=public]) .chip.y{background:var(--yellow);border-color:var(--yellow)}
+:where(body[data-surface=public]) .note{margin-top:22px;padding:16px 20px;border-radius:var(--r-m);background:var(--soft);font-size:14px;color:var(--ink)}
+
+/* 支持的网站 + 费用与隐私 */
+:where(body[data-surface=public]) .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px}
+:where(body[data-surface=public]) .panel{padding:40px;border:1px solid var(--line);border-radius:var(--r-l)}
+:where(body[data-surface=public]) .panel h2{font-size:30px;line-height:1.2;margin-bottom:24px}
+:where(body[data-surface=public]) .site-row{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+:where(body[data-surface=public]) .site-row:first-of-type{border-top:0}
+:where(body[data-surface=public]) .site-logo{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--ink);color:var(--white);font-weight:700;font-size:18px;font-family:var(--display)}
+:where(body[data-surface=public]) .site-row b{display:block;font-size:17px}
+:where(body[data-surface=public]) .site-row span{color:var(--gray);font-size:14px}
+:where(body[data-surface=public]) .panel .small-note{margin-top:16px;font-size:13px;color:var(--gray)}
+:where(body[data-surface=public]) .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+:where(body[data-surface=public]) .fact h3{font-size:17px;margin-bottom:8px}
+:where(body[data-surface=public]) .fact p{font-size:14px;color:var(--gray)}
+:where(body[data-surface=public]) .panel .link{margin-top:24px}
+
+/* 常见问题 */
+:where(body[data-surface=public]) .faq-list{border-top:1px solid var(--line)}
+:where(body[data-surface=public]) .faq-item{border-bottom:1px solid var(--line)}
+:where(body[data-surface=public]) .faq-item h3{font-size:inherit;letter-spacing:0;font-family:var(--sans)}
+:where(body[data-surface=public]) .faq-q{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:22px 4px;text-align:left;font-size:18px;font-weight:600}
+:where(body[data-surface=public]) .faq-q:hover{text-decoration:underline;text-underline-offset:4px}
+:where(body[data-surface=public]) .faq-q .pm{display:grid;place-items:center;width:32px;height:32px;flex-shrink:0;border-radius:50%;border:1px solid var(--line);transition:transform .2s}
+:where(body[data-surface=public]) .faq-q[aria-expanded=true] .pm{background:var(--yellow);border-color:var(--yellow);transform:rotate(45deg)}
+:where(body[data-surface=public]) .faq-a{padding:0 56px 24px 4px;color:var(--gray);font-size:16px;line-height:1.75}
+:where(body[data-surface=public]) .faq-a[hidden]{display:none}
+:where(body[data-surface=public]) .faq-more{margin-top:28px}
+
+/* 结尾行动区 */
+:where(body[data-surface=public]) .cta-card{--bg:url(/site/bg/iss073e0982261.jpg);--bg-pos:center 40%;--veil:linear-gradient(180deg,rgba(20,20,20,.55) 0%,rgba(20,20,20,.86) 100%);padding:112px 48px;text-align:center}
+:where(body[data-surface=public]) .cta-card h2{font-size:48px;line-height:1.12;max-width:15em;margin:0 auto}
+:where(body[data-surface=public]) .cta-card p{text-wrap:balance;max-width:40em;margin:20px auto 0;font-size:18px;color:var(--on-ink)}
+:where(body[data-surface=public]) .cta-card .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:36px}
+
+/* 页脚 */
+:where(body[data-surface=public]) .site-footer{margin-top:96px;padding:56px 0 40px;border-top:1px solid var(--line)}
+:where(body[data-surface=public]) .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+:where(body[data-surface=public]) .foot-grid p{margin-top:14px;color:var(--gray);font-size:14px;max-width:24em}
+:where(body[data-surface=public]) .foot-grid h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray);margin-bottom:14px;font-family:var(--sans)}
+:where(body[data-surface=public]) .foot-grid li+li{margin-top:10px}
+:where(body[data-surface=public]) .foot-grid a{text-decoration:none;font-size:15px}
+:where(body[data-surface=public]) .foot-grid a:hover{text-decoration:underline;text-underline-offset:4px}
+:where(body[data-surface=public]) .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--gray)}
+
+/* 二级页面：标题区（黑卡，星空作底） */
+:where(body[data-surface=public]) .page-hero{margin-top:24px}
+:where(body[data-surface=public]) .page-hero .card-dark{--bg:url(/site/bg/iss073e0982261.jpg);--bg-pos:center 35%;padding:72px 72px 64px}
+:where(body[data-surface=public]) .page-hero h1{font-size:52px;line-height:1.1}
+:where(body[data-surface=public]) .page-hero p{margin-top:16px;font-size:19px;color:var(--on-ink);max-width:36em}
+:where(body[data-surface=public]) .page-hero .chips-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+:where(body[data-surface=public]) .page-hero .chips-nav a{padding:7px 16px;border-radius:999px;border:1px solid var(--on-ink-line);text-decoration:none;font-size:14px;color:var(--white)}
+:where(body[data-surface=public]) .page-hero .chips-nav a:hover{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+
+/* 功能页：图文交替 */
+:where(body[data-surface=public]) .fp-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:center;padding:72px 0;border-bottom:1px solid var(--line);scroll-margin-top:96px}
+:where(body[data-surface=public]) .fp-sec:last-child{border-bottom:0}
+:where(body[data-surface=public]) .fp-sec.flip .fp-text{order:2}
+:where(body[data-surface=public]) .fp-text .num{font-family:var(--mono);font-size:13px;color:var(--gray)}
+:where(body[data-surface=public]) .fp-text h2{margin-top:10px;font-size:36px;line-height:1.15}
+:where(body[data-surface=public]) .fp-text p{margin-top:16px;font-size:17px;color:var(--gray)}
+:where(body[data-surface=public]) .ticks{margin-top:22px;display:grid;gap:10px}
+:where(body[data-surface=public]) .ticks li{position:relative;padding-left:30px;font-size:16px}
+:where(body[data-surface=public]) .ticks li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:6px;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+:where(body[data-surface=public]) .fp-text-only{grid-template-columns:1fr}
+:where(body[data-surface=public]) .fp-text-only .fp-text{max-width:760px}
+
+/* 费用与隐私页 */
+:where(body[data-surface=public]) .price-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+:where(body[data-surface=public]) .price-grid .card-dark{--bg:url(/site/bg/iss073e0982679.jpg);--bg-pos:center 20%;--veil:linear-gradient(160deg,rgba(20,20,20,.9) 0%,rgba(20,20,20,.68) 100%);padding:48px;min-height:340px;display:flex;flex-direction:column}
+:where(body[data-surface=public]) .big-zero{font-family:var(--display);font-size:96px;line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--yellow);margin-bottom:auto}
+:where(body[data-surface=public]) .price-grid .card-dark h2{margin-top:32px;font-size:32px}
+:where(body[data-surface=public]) .price-grid .card-dark p{margin-top:12px;font-size:17px;color:var(--on-ink)}
+:where(body[data-surface=public]) .price-list{display:grid;gap:16px}
+:where(body[data-surface=public]) .price-list .panel{padding:30px}
+:where(body[data-surface=public]) .price-list h3{font-size:20px}
+:where(body[data-surface=public]) .price-list p{margin-top:8px;color:var(--gray)}
+:where(body[data-surface=public]) .price-list .ticks{margin-top:14px}
+:where(body[data-surface=public]) .privacy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+:where(body[data-surface=public]) .privacy-grid .panel{padding:32px}
+:where(body[data-surface=public]) .privacy-grid h3{font-size:20px}
+:where(body[data-surface=public]) .privacy-grid p{margin-top:10px;color:var(--gray);line-height:1.75}
+:where(body[data-surface=public]) .privacy-grid .panel.wide{grid-column:1/-1}
+
+/* 常见问题页 */
+:where(body[data-surface=public]) .faq-page{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:start}
+:where(body[data-surface=public]) .faq-toc{position:sticky;top:100px;display:grid;gap:4px}
+:where(body[data-surface=public]) .faq-toc a{padding:8px 14px;border-radius:999px;text-decoration:none;font-size:15px}
+:where(body[data-surface=public]) .faq-toc a:hover{background:var(--soft)}
+:where(body[data-surface=public]) .faq-toc a.on{background:var(--yellow);font-weight:600}
+:where(body[data-surface=public]) .faq-group{scroll-margin-top:96px}
+:where(body[data-surface=public]) .faq-group+.faq-group{margin-top:56px}
+:where(body[data-surface=public]) .faq-group>h2{font-size:28px;margin-bottom:16px}
+:where(body[data-surface=public]) .faq-tools{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px}
+
+/* 安装 / 使用说明：只换外观，正文是现有页面内容 */
+:where(body[data-surface=public]) .legacy-body{padding-top:48px}
+:where(body[data-surface=public]) .legacy-body .install-head{display:none}
+
+/* 弹窗与提示 */
+:where(body[data-surface=public]) .modal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+:where(body[data-surface=public]) .modal-head h2{font-size:22px}
+:where(body[data-surface=public]) .icon-btn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+:where(body[data-surface=public]) .icon-btn:hover{background:var(--soft)}
+:where(body[data-surface=public]) .notice{padding:14px 16px;border-radius:var(--r-m);background:var(--soft)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1240px){
+  :where(body[data-surface=public]) .arrow.prev{left:-24px}:where(body[data-surface=public]) .arrow.next{right:-24px}
+  :where(body[data-surface=public]) .hero h1{font-size:48px}html[lang=en] :where(body[data-surface=public]) .hero h1{font-size:46px}
+  :where(body[data-surface=public]) .model-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:1080px){
+  :where(body[data-surface=public]) .site-nav,:where(body[data-surface=public]) .head-actions .head-login,:where(body[data-surface=public]) .head-actions .lang-select,:where(body[data-surface=public]) .head-actions .btn{display:none}
+  :where(body[data-surface=public]) .menu-btn{display:grid;margin-left:auto}
+  :where(body[data-surface=public]) .mobile-nav:not([hidden]){display:block;position:fixed;inset:72px 0 0;z-index:30;overflow:auto;padding:16px var(--gutter) 32px;background:var(--white)}
+  :where(body[data-surface=public]) .mobile-nav a{display:block;padding:14px 4px;border-bottom:1px solid var(--line);font-size:18px;text-decoration:none}
+  :where(body[data-surface=public]) .mobile-nav a[aria-current=page]{font-weight:700}
+  :where(body[data-surface=public]) .mobile-nav .m-actions{display:grid;gap:12px;margin-top:20px}
+  :where(body[data-surface=public]) .mobile-nav .lang-select{width:100%;height:44px}
+  :where(body[data-surface=public]) .hero .card-dark{grid-template-columns:1fr;padding:56px 40px 0;min-height:0}
+  :where(body[data-surface=public]) .hero-shot{margin:0 -40px 0 0}
+  :where(body[data-surface=public]) .split,:where(body[data-surface=public]) .price-grid{grid-template-columns:1fr}
+  :where(body[data-surface=public]) .fp-sec{grid-template-columns:1fr;gap:32px}
+  :where(body[data-surface=public]) .fp-sec.flip .fp-text{order:0}
+  :where(body[data-surface=public]) .faq-page{grid-template-columns:1fr;gap:24px}
+  :where(body[data-surface=public]) .faq-toc{position:static;display:flex;flex-wrap:wrap}
+  :where(body[data-surface=public]) .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  body:where([data-surface=public]){--gutter:16px}
+  :where(body[data-surface=public]) .section{padding:64px 0}
+  :where(body[data-surface=public]) .section-head h2{font-size:32px}
+  :where(body[data-surface=public]) .section-head p{font-size:16px}
+  :where(body[data-surface=public]) .hero{margin-top:12px}
+  :where(body[data-surface=public]) .hero .card-dark{padding:40px 24px 0;border-radius:24px}
+  :where(body[data-surface=public]) .hero-shot{margin:0 -24px 0 0}
+  :where(body[data-surface=public]) .hero-icons{margin-bottom:24px}
+  :where(body[data-surface=public]) .icon-tile{width:52px;height:52px;border-radius:14px}
+  :where(body[data-surface=public]) .hero h1,html[lang=en] :where(body[data-surface=public]) .hero h1{font-size:38px}
+  :where(body[data-surface=public]) .hero .lead{font-size:16px;margin-top:20px}
+  :where(body[data-surface=public]) .hero .ctas{flex-direction:column;align-items:stretch}
+  :where(body[data-surface=public]) .hero .ctas .btn{white-space:normal;text-align:center}
+  :where(body[data-surface=public]) .card-dark{border-radius:24px}
+  :where(body[data-surface=public]) .arrow{width:44px;height:44px;margin-top:-22px}
+  :where(body[data-surface=public]) .arrow.prev{left:-8px}:where(body[data-surface=public]) .arrow.next{right:-8px}
+  :where(body[data-surface=public]) .tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin-left:calc(-1 * var(--gutter));margin-right:calc(-1 * var(--gutter));padding:0 var(--gutter) 6px;scrollbar-width:none}
+  :where(body[data-surface=public]) .tabs [role=tab]{flex-shrink:0;font-size:15px;min-height:44px;padding:8px 16px}
+  :where(body[data-surface=public]) .steps,:where(body[data-surface=public]) .feature-grid,:where(body[data-surface=public]) .model-grid,:where(body[data-surface=public]) .facts,:where(body[data-surface=public]) .privacy-grid{grid-template-columns:1fr}
+  :where(body[data-surface=public]) .feature-grid .card-dark{min-height:0;padding:36px 28px}
+  :where(body[data-surface=public]) .feature-grid .icon-tile{width:64px;height:64px;border-radius:18px}
+  :where(body[data-surface=public]) .feature-grid .icon-tile svg.i{width:28px;height:28px}
+  :where(body[data-surface=public]) .feature-grid h3{margin-top:32px;font-size:26px}
+  :where(body[data-surface=public]) .feature-grid p{font-size:16px}
+  :where(body[data-surface=public]) .panel{padding:28px 22px}
+  :where(body[data-surface=public]) .faq-q{font-size:16px;padding:18px 2px}
+  :where(body[data-surface=public]) .faq-a{padding-right:8px;font-size:15px}
+  :where(body[data-surface=public]) .cta-card{padding:72px 24px}
+  :where(body[data-surface=public]) .cta-card h2{font-size:32px}
+  :where(body[data-surface=public]) .cta-card .ctas{flex-direction:column;align-items:stretch}
+  :where(body[data-surface=public]) .page-hero .card-dark{padding:44px 24px 40px}
+  :where(body[data-surface=public]) .page-hero h1{font-size:36px}
+  :where(body[data-surface=public]) .page-hero p{font-size:16px}
+  :where(body[data-surface=public]) .fp-sec{padding:48px 0}
+  :where(body[data-surface=public]) .fp-text h2{font-size:28px}
+  :where(body[data-surface=public]) .big-zero{font-size:72px}
+  :where(body[data-surface=public]) .price-grid .card-dark{padding:32px 24px;min-height:0}
+  :where(body[data-surface=public]) .foot-grid{grid-template-columns:1fr}
+  :where(body[data-surface=public]) .site-footer{margin-top:64px}
+}
+:where(body[data-surface=public]) .site-wrap.section{padding-left:var(--gutter);padding-right:var(--gutter)}
+
+/* ---------- 正式实现时的修正（PLAN-008-v1） ---------- */
+/* 原型缺陷：页头有模糊背景（backdrop-filter），里面的 position:fixed 菜单被限制在页头内，只有 48px 高、下面的页面透出来。
+   改为挂在页头下方、占满剩余高度（页头 72px，与上面 .site-header .bar 的高度一致）。 */
+@media (max-width:1080px){
+  :where(body[data-surface=public]) .mobile-nav:not([hidden]){position:absolute;inset:auto;top:100%;left:0;right:0;height:calc(100dvh - 72px)}
+}
+/* 同一原因原型里看不到：菜单里的“安装插件”被菜单链接的样式（整行、左对齐）盖掉，这里恢复成居中的黄色按钮 */
+@media (max-width:1080px){
+  :where(body[data-surface=public]) .mobile-nav .m-actions a.btn{display:flex;justify-content:center;padding:10px 22px;border:1px solid var(--yellow);font-size:15px}
+}
+/* 模拟模式提示条（vco.css body.simulated，高 37px）固定在最上面时，页头停在它下面 */
+:where(body[data-surface=public]).simulated .site-header{top:37px}
+@media (max-width:1080px){
+  :where(body[data-surface=public]).simulated .mobile-nav:not([hidden]){height:calc(100dvh - 109px)}
+}
+/* “如何使用”弹窗里的提示：原型是浅灰底、无边框（新页面不加载 vco.css 时的样子） */
+:where(body[data-surface=public]:not([data-legacy])) .notice{border:0;margin:0;font-size:inherit;line-height:inherit}
+
+/* 注册协议、隐私说明（F04.8，原型 PROTO-001-v22 assets/proto.css 的 .legal-*） */
+:where(body[data-surface=public]) .legal-page{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:start}
+:where(body[data-surface=public]) .legal-toc{position:sticky;top:100px;display:grid;gap:2px}
+:where(body[data-surface=public]) .legal-toc h2{font-size:13px;color:var(--gray);font-family:var(--sans);font-weight:500;margin:0 14px 6px}
+:where(body[data-surface=public]) .legal-toc a{padding:6px 14px;border-radius:999px;text-decoration:none;font-size:14px}
+:where(body[data-surface=public]) .legal-toc a:hover{background:var(--soft)}
+:where(body[data-surface=public]) .legal-body{max-width:760px}
+:where(body[data-surface=public]) .legal-body section{padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:96px}
+:where(body[data-surface=public]) .legal-body section:first-of-type{border-top:0;padding-top:0}
+:where(body[data-surface=public]) .legal-body h2{font-size:24px;line-height:1.3;margin-bottom:12px}
+:where(body[data-surface=public]) .legal-body p{font-size:16px;line-height:1.8;color:var(--ink)}
+:where(body[data-surface=public]) .legal-body p+p{margin-top:10px}
+:where(body[data-surface=public]) .legal-see{margin-top:32px;font-size:15px}
+@media (max-width:1080px){:where(body[data-surface=public]) .legal-page{grid-template-columns:1fr;gap:28px}:where(body[data-surface=public]) .legal-toc{position:static;display:flex;flex-wrap:wrap}:where(body[data-surface=public]) .legal-toc h2{flex-basis:100%}}
+
+/* 说明页“自建语音识别服务的格式”（ISS-126，PROTO-001-v23）：代码框、表格、列表；只作用于这一页的正文 .doc-body */
+/* 说明页正文：代码块在框内横向滚动，页面不横向滚动 */
+:where(body[data-surface=public]) .doc-body code{font-family:var(--mono);font-size:.92em;background:var(--soft);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+:where(body[data-surface=public]) .code-block{margin:10px 0 20px;padding:16px 18px;background:var(--ink);color:var(--white);border-radius:var(--r-m);overflow-x:auto;font-size:13px;line-height:1.6;max-width:100%}
+:where(body[data-surface=public]) .code-block code{background:none;padding:0;color:inherit;white-space:pre;overflow-wrap:normal;font-size:inherit}
+:where(body[data-surface=public]) .code-block:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+:where(body[data-surface=public]) .doc-list{margin:8px 0 16px;padding-left:22px;display:grid;gap:6px;list-style:disc}
+:where(body[data-surface=public]) .table-scroll{overflow-x:auto;margin:10px 0 20px;max-width:100%}
+:where(body[data-surface=public]) .doc-table{border-collapse:collapse;width:100%;font-size:14px}
+:where(body[data-surface=public]) .doc-table th,:where(body[data-surface=public]) .doc-table td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+:where(body[data-surface=public]) .doc-table th{font-weight:600;white-space:nowrap}
+:where(body[data-surface=public]) .doc-table td:first-child code{white-space:nowrap}
+:where(body[data-surface=public]) .doc-table .nowrap{white-space:nowrap}
+
+/* 窄屏时目录与正文变成一列：正文不能被代码块的长行撑宽（只作用于说明页正文，不改注册协议 / 隐私说明的排版） */
+:where(body[data-surface=public]) .doc-body{min-width:0}
+:where(body[data-surface=public]) #spec-down{margin-bottom:24px}
+/* 手机宽：表格每一行改成上下排列的一小块（列名 + 内容），说明文字不被挤成一两个字一行 */
+@media (max-width:640px){
+  :where(body[data-surface=public]) .doc-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  :where(body[data-surface=public]) .doc-table,:where(body[data-surface=public]) .doc-table tbody,:where(body[data-surface=public]) .doc-table tr,:where(body[data-surface=public]) .doc-table td{display:block;width:100%}
+  :where(body[data-surface=public]) .doc-table tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  :where(body[data-surface=public]) .doc-table td{border:0;padding:3px 0;white-space:normal}
+  :where(body[data-surface=public]) .doc-table td::before{content:attr(data-label);display:block;font-size:12px;color:var(--gray)}
+  :where(body[data-surface=public]) .doc-table td:first-child code{white-space:normal}
+}

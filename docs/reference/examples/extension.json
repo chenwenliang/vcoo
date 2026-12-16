@@ -1,0 +1,170 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "GET /api/v1/extension/download": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_admin_release.py::test_download_not_counted_when_current_file_missing",
+        "路径": "/api/v1/extension/download",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 302,
+        "回答": null
+      },
+      "错误": {
+        "service.unavailable": {
+          "环境": "模拟",
+          "来自测试": "tests/test_admin_release.py::test_download_not_counted_when_current_file_missing",
+          "路径": "/api/v1/extension/download",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 503,
+          "回答": {
+            "code": "service.unavailable",
+            "details": {},
+            "message": "安装包不可用",
+            "request_id": "39bac33794a847a6",
+            "retryable": true
+          }
+        }
+      }
+    },
+    "GET /api/v1/extension/files/{name}": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_admin_release.py::test_publish_switches_site_and_plugin",
+        "路径": "/api/v1/extension/files/vco-extension-0.3.0.zip",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "大小": 984,
+          "类型": "application/zip"
+        }
+      },
+      "错误": {
+        "not_found": {
+          "环境": "模拟",
+          "来自测试": "tests/test_admin_release.py::test_files_endpoint_only_published",
+          "路径": "/api/v1/extension/files/nope.zip",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 404,
+          "回答": {
+            "code": "not_found",
+            "details": {},
+            "message": "not_found",
+            "request_id": "55404b8d16c04323",
+            "retryable": false
+          }
+        },
+        "service.unavailable": {
+          "环境": "模拟",
+          "来自测试": "tests/test_admin_release.py::test_current_file_missing_or_changed",
+          "路径": "/api/v1/extension/files/vco-extension-0.2.0.zip",
+          "查询参数": {},
+          "请求": null,
+          "状态码": 503,
+          "回答": {
+            "code": "service.unavailable",
+            "details": {},
+            "message": "安装包不可用",
+            "request_id": "9f0f8b68467c4b8d",
+            "retryable": true
+          }
+        }
+      }
+    },
+    "GET /api/v1/extension/latest": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_admin_release.py::test_publish_switches_site_and_plugin",
+        "路径": "/api/v1/extension/latest",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "date": "2026-11-23",
+          "dev_build": "60084419",
+          "download_url": "/api/v1/extension/files/vco-extension-0.3.0.zip",
+          "notes": {
+            "en": "English",
+            "zh": "中文说明"
+          },
+          "sha256": "9fab8cbb756540e1a9560bc30bfd102150082a0c85978bc7602d6b3e83ff5ca6",
+          "size_bytes": 984,
+          "store_listed": false,
+          "store_url": null,
+          "version": "0.3.0"
+        }
+      },
+      "错误": {}
+    },
+    "POST /api/v1/extension/installs": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_stats_f18_1b.py::test_delete_account_keeps_anonymous_stats",
+        "路径": "/api/v1/extension/installs",
+        "查询参数": {},
+        "请求": {
+          "browser_language": "zh-CN",
+          "install_id": "eb0618f5-cc8a-4076-b57f-9365a31d4f22",
+          "kind": "install",
+          "version": "0.2.0"
+        },
+        "状态码": 200,
+        "回答": {
+          "ok": true
+        }
+      },
+      "错误": {
+        "auth.rate_limited": {
+          "环境": "模拟",
+          "来自测试": "tests/test_stats_f18_1b.py::test_install_rate_limited",
+          "路径": "/api/v1/extension/installs",
+          "查询参数": {},
+          "请求": {
+            "browser_language": "zh-CN",
+            "install_id": "9ae1345e-ed1e-471a-bb21-78b65734ba8a",
+            "kind": "install",
+            "version": "0.2.0"
+          },
+          "状态码": 429,
+          "回答": {
+            "code": "auth.rate_limited",
+            "details": {
+              "retry_after_s": 720
+            },
+            "message": "auth.rate_limited",
+            "request_id": "7d25d9e96b624917",
+            "retryable": true
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_stats_f18_1b.py::test_install_update_kind_and_bad_values",
+          "路径": "/api/v1/extension/installs",
+          "查询参数": {},
+          "请求": {
+            "browser_language": "zh-CN",
+            "install_id": "3c035c7b-4388-4331-b859-1bc4bde22dea",
+            "kind": "other",
+            "version": "0.2.0"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {
+              "fields": [
+                "kind"
+              ]
+            },
+            "message": "请求格式不正确",
+            "request_id": "5458f7bdec254ffd",
+            "retryable": false
+          }
+        }
+      }
+    }
+  }
+}

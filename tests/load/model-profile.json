@@ -1,0 +1,10 @@
+{
+  "_note": "ISS-181 S0 压测用的模拟模型耗时（PLAN-025-v3-S0 D1、S0-Q4 = A）：翻译按开发库相邻两次翻译记录的时间差估计（935 次，中位 4.7 秒、90% 在 8.4 秒内）；补标点按 M4.7 真实测量 3.4–5.6 秒；识别按一级 Plan 1–4 秒；1% 限流、0.2% 超时。固定种子，同样参数可重复。",
+  "seed": 181,
+  "translate": {"dist": "lognormal", "median_s": 4.7, "p90_s": 8.4, "max_s": 30},
+  "punct": {"dist": "uniform", "min_s": 3.4, "max_s": 5.6},
+  "asr": {"dist": "uniform", "min_s": 1, "max_s": 4},
+  "rate_limited": 0.01,
+  "retry_after_s": 1,
+  "timeout": 0.002
+}

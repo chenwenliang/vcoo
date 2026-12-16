@@ -1,0 +1,102 @@
+{
+  "_note": "ISS-181 S0 压测工具的设置（PLAN-025-v3-S0 D3 / D5、S0-Q3 = A）。请求节奏按插件实际代码：录音每约 1 秒一包（capture/model.ts Chunker、SAMPLE_RATE 16000）、播放中每 2 秒报位置（capture/session.ts POSITION_MS）；有字幕视频只在浮窗收到任务时报一次位置（overlay/controller.ts reportPlayback，之后只在拖动 / 改倍速时报，模拟用户不拖动）；看字幕时长每 5 分钟与看完时报（watch-report.ts WATCH_REPORT_MS）；没字幕视频按字幕缓冲开着（默认）时 X 的预读规则：每次 30 秒、60 秒以内的短视频一次读完、已预读的不足 10 秒时读下一段、最快 8 倍速（capture/session.ts WINDOW_MS / SHORT_MS / TRIGGER_MS、prefetch.ts SPEED）。端口只在 scripts/load-stack.sh 定义。",
+  "levels": [
+    {
+      "name": "mixed-25",
+      "users": 25,
+      "captions_share": 0.5
+    },
+    {
+      "name": "mixed-50",
+      "users": 50,
+      "captions_share": 0.5
+    },
+    {
+      "name": "mixed-100",
+      "users": 100,
+      "captions_share": 0.5
+    },
+    {
+      "name": "mixed-200",
+      "users": 200,
+      "captions_share": 0.5
+    },
+    {
+      "name": "mixed-300",
+      "users": 300,
+      "captions_share": 0.5
+    },
+    {
+      "name": "audio-300",
+      "users": 300,
+      "captions_share": 0.0
+    }
+  ],
+  "level_minutes": 15,
+  "start_spread_s": 60,
+  "seed": 181,
+  "video_minutes": {
+    "short": [
+      2,
+      15
+    ],
+    "long": [
+      30,
+      60
+    ],
+    "long_share": 0.1
+  },
+  "source_language": "en",
+  "target_language": "zh",
+  "domain": "general",
+  "audio_position_s": 2,
+  "watch_report_s": 300,
+  "prefetch_s": 30,
+  "prefetch_trigger_s": 10,
+  "short_video_s": 60,
+  "prefetch_speed": 8,
+  "chunk_s": 1,
+  "upload_retry_s": 1,
+  "upload_max_attempts": 5,
+  "connections_per_user": 6,
+  "guard": {
+    "audio_stop_ratio": 0.9,
+    "disk_min_bytes": 1000000000,
+    "error_ratio": 0.5,
+    "error_window_s": 60,
+    "error_min_requests": 20,
+    "check_s": 5
+  },
+  "samples": {
+    "captions": "~/.vco-test-samples/captions/2026-10-09-yt-stanford/cues.json",
+    "audio": [
+      "spikes/m0/data/ref/AW8aWI3W8o8.wav",
+      "spikes/m0/data/ref/RcGyVTAoXEU.wav",
+      "spikes/m0/data/ref/fin.wav",
+      "spikes/m0/data/ref/naqvV_6F0ZM.wav",
+      "spikes/m0/data/ref/xnasa16.wav"
+    ],
+    "segments": "~/.vco-test-samples/s3-segments"
+  },
+  "cpu_cost": {
+    "seconds": 60,
+    "rate_per_s": 100,
+    "users": 100,
+    "create_rate_per_s": 10,
+    "sse_connections": 300,
+    "vad_seconds": 600,
+    "audio_users": 20,
+    "drain_margin_pct": 5,
+    "drain_audio_bytes": 2000000,
+    "drain_max_s": 900,
+    "idle_quiet_s": 20,
+    "pending_users": 8
+  },
+  "targets": {
+    "_note": "一级 Plan PLAN-025-v3 的目标（排队等待 p95 ≤ 0.5 秒、p99 ≤ 2 秒；接口 p95 ≤ 0.3 秒；推送 p95 ≤ 0.5 秒）",
+    "queue_p95_s": 0.5,
+    "queue_p99_s": 2.0,
+    "api_p95_s": 0.3,
+    "push_p95_s": 0.5
+  }
+}

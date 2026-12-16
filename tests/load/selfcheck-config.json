@@ -1,0 +1,14 @@
+{
+  "_说明": "selfcheck.py 的判断界线（PLAN-026-v2；Q2 用户 2026-11-08 确认）。改界线只改这里。",
+  "tool_lag_p95_max_s": 0.1,
+  "disconnect_ratio_max": 0.001,
+  "_disconnect_errors": "K3 只算这些错误种类：连接被断开（压测工具发晚撞上后端关闭空闲连接，S3 slowtool；修订 1）、压测工具自己的连接用完（修订 2），用户 2026-11-08 决定",
+  "disconnect_errors": ["RemoteProtocolError", "PoolTimeout"],
+  "duration_tolerance_s": 60,
+  "span_slack_s": 120,
+  "cpu_tolerance_ratio": 0.1,
+  "_seconds_fields": "K5 按秒数查上限（不超过这一轮时长）的分布字段（按前缀认）；名单外的分布写“未检查”提醒（审查低-4）",
+  "seconds_fields": ["queue_wait", "pending_wait_", "first_cue_", "captions_full_s", "audio_late_cues.late_s", "api_all", "api_by_endpoint.", "push_delay", "cut_latency_s", "uncut_audio_s.per_user", "translate_call_s", "timing."],
+  "level_files": ["meta.json", "summary.json", "clock.json", "users.json", "users.jsonl", "requests.jsonl", "events.jsonl", "calls.jsonl", "samples.jsonl", "db_jobs.csv", "db_events.csv", "db_items.csv", "db_segments.csv"],
+  "cpu_cost_files": ["meta.json", "cpu_cost.json", "samples.jsonl", "requests.jsonl"]
+}

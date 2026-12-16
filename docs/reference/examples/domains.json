@@ -1,0 +1,28 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "GET /api/v1/domains": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_account.py::test_catalogs_and_extension_latest",
+        "路径": "/api/v1/domains",
+        "查询参数": {},
+        "请求": null,
+        "状态码": 200,
+        "回答": {
+          "custom": {
+            "max_length": 200
+          },
+          "items": [
+            "general",
+            "finance"
+          ]
+        },
+        "说明": [
+          "回答.items 共 8 项，只列 2 项"
+        ]
+      },
+      "错误": {}
+    }
+  }
+}

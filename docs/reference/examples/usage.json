@@ -1,0 +1,83 @@
+{
+  "说明": "脚本生成，不手改；见 coverage.md",
+  "示例": {
+    "POST /api/v1/usage/watch": {
+      "成功": {
+        "环境": "模拟",
+        "来自测试": "tests/test_stats_f18_1b.py::test_watch_caps",
+        "路径": "/api/v1/usage/watch",
+        "查询参数": {},
+        "请求": {
+          "items": [
+            {
+              "seconds": 80,
+              "version_id": "sub_示例1"
+            }
+          ],
+          "report_id": "55e318b7-ec91-468f-b6f8-7dc31de0016f"
+        },
+        "状态码": 200,
+        "回答": {
+          "recorded_s": 0
+        }
+      },
+      "错误": {
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_stats_f18_1b.py::test_watch_requires_login_and_valid_body",
+          "路径": "/api/v1/usage/watch",
+          "查询参数": {},
+          "请求": {
+            "items": [
+              {
+                "seconds": 10,
+                "version_id": "sub_x"
+              }
+            ],
+            "report_id": "4caf9024-8af0-4003-ab15-dc140bb740b8"
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "3d333f46a85246ae",
+            "retryable": false
+          }
+        },
+        "request.invalid": {
+          "环境": "模拟",
+          "来自测试": "tests/test_stats_f18_1b.py::test_items_over_config_rejected",
+          "路径": "/api/v1/usage/watch",
+          "查询参数": {},
+          "请求": {
+            "items": [
+              {
+                "seconds": 1,
+                "version_id": "sub_a"
+              },
+              {
+                "seconds": 1,
+                "version_id": "sub_b"
+              }
+            ],
+            "report_id": "d4844ada-8aff-4756-aefd-a887ac6e1ba3"
+          },
+          "状态码": 422,
+          "回答": {
+            "code": "request.invalid",
+            "details": {
+              "field": "items"
+            },
+            "message": "一份汇总的项数太多",
+            "request_id": "d30be2b625aa4672",
+            "retryable": false
+          },
+          "说明": [
+            "请求.items 共 3 项，只列 2 项"
+          ]
+        }
+      }
+    }
+  }
+}

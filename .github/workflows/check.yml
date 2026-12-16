@@ -1,0 +1,106 @@
+# GitHub 自动检查（PLAN-015-v1-B5，R-P2-24）：在一台干净的 Linux 机器上按锁定文件从零安装再测。
+# 快速部分：每次推送（任何分支）、合并请求与手动运行。后端全部：每天一次（main 还是上一次通过的定时检查测过的版本就跳过）、合并请求与手动运行。
+# 合并请求（PLAN-014-v2 Q10）：公开仓库“自动检查通过才能合并”要用；只用 pull_request（外人的代码只有只读权限、拿不到密钥），不用 pull_request_target。
+# 不跑浏览器测试与真实测试，不用任何密钥。为什么后端每天一次（免费分钟数）见 docs/plans/PLAN-015-v1-B5.md 第二节第 2 条。
+name: 检查
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 18 * * *' # UTC 18:00，北京时间 02:00
+
+permissions:
+  contents: read
+
+jobs:
+  quick:
+    name: 快速部分（Node 版本、类型检查、单元测试）
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: package.json # 读 engines.node，不另写一份
+          package-manager-cache: false
+      - run: npm ci
+      - name: 安装 ffmpeg（插件录音的单元测试用它造声音文件，README“环境要求”）
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - name: Node 版本
+        run: node scripts/check-node.mjs
+      - name: 类型检查
+        run: npm run -s typecheck
+      - name: 单元测试
+        run: npx vitest run
+
+  fresh:
+    name: 有没有新提交
+    if: github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read # 读这个检查以前的运行记录
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      # 定时运行：main 还是上一次通过的定时检查测过的版本就跳过，否则跑（按版本比，不按时间：定时晚了、被丢掉、提交很久才推送都不会漏，审查中 1）。
+      # 手动运行、合并请求一律跑；读不到运行记录时也跑。
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != schedule ]; then
+            echo run=true >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if ! last=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow check.yml --event schedule --branch "$GITHUB_REF_NAME" --status success --limit 1 --json headSha --jq '.[0].headSha // ""'); then
+            echo "读不到以前的运行记录，照常跑后端全部"
+            echo run=true >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ "$last" = "$GITHUB_SHA" ]; then
+            echo "main 仍是上一次通过的定时检查测过的版本 ${GITHUB_SHA}，跳过后端全部"
+            echo run=false >> "$GITHUB_OUTPUT"
+          else
+            echo "main 现在是 ${GITHUB_SHA}，上一次通过的定时检查测的是 ${last:-（还没有）}，跑后端全部"
+            echo run=true >> "$GITHUB_OUTPUT"
+          fi
+
+  backend:
+    name: 后端全部
+    needs: fresh
+    if: needs.fresh.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    services:
+      postgres:
+        image: postgres:17.10
+        env: # 与 services/backend/tests/conftest.py 的测试库一致，只用于测试
+          POSTGRES_USER: vco
+          POSTGRES_PASSWORD: vco-dev-only
+          POSTGRES_DB: vco_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U vco -d vco_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env: # 迁移测试用 dropdb / createdb 建临时库，按这里连上面的测试数据库
+      PGHOST: 127.0.0.1
+      PGUSER: vco
+      PGPASSWORD: vco-dev-only
+    defaults:
+      run:
+        working-directory: services/backend
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: '3.11'
+      - name: 按锁定文件安装
+        run: python -m pip install -e '.[test]' -c requirements.lock
+      - name: 后端测试
+        # 看板速度测试的 5 秒上限按本机定，GitHub 的机器约 8 秒，这里不跑；交付前本机照跑（ISS-170，2026-11-01 用户决定）
+        run: python -m pytest -q -rf --deselect tests/test_dashboard.py::test_performance_detail_2000_users_365_days

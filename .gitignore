@@ -1,0 +1,70 @@
+# 本地仓库忽略清单（2026-10-12 用户选“不放录屏与声音”）
+
+# 密钥与本机配置（只在本机，不提交）
+.env
+.env.*
+!.env.example
+# 开源导出的本机配置：个人邮箱、文件夹位置（PLAN-014-v2）
+.public-export.local.json
+
+# 安装包、虚拟环境、构建产物、缓存
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+apps/extension/dist/
+apps/extension/dist-e2e/
+dist/
+.vite/
+
+# 运行时与临时文件
+.dev-logs/
+.dev-logs-start.txt
+test-results/
+playwright-report/
+services/backend/var/
+.claude/hook-state/
+.claude/settings.local.json
+.DS_Store
+# 本机临时文件（审查、排查留下的；PLAN-015-v1-C6）
+/tmp/
+
+# 录屏、声音样本与验证中间文件（含第三方内容，留在本机磁盘，不进仓库）
+*.webm
+*.mp4
+*.m4a
+*.wav
+# 例外：语音识别“测试连接”用的固定测试声音，产品代码要用（ISS-168，2026-11-01 用户决定提交）
+!services/backend/vco/assets/asr_probe.wav
+*.mp3
+*.ogg
+*.opus
+# 例外：识别“测试连接”的 Opus 版（同一句话，浏览器编码，PLAN-025-v4-S3 D7）与 S3 测试用的合成音调（不含第三方内容）
+!services/backend/vco/assets/asr_probe.ogg
+!services/backend/tests/assets/s3_tone_3s.ogg
+*.aac
+*.flac
+*.s16
+*.pcm
+*.f32
+spikes/*/out/
+spikes/m0/data/audio/
+spikes/m0/data/ref/
+spikes/s1/local/media/
+
+# 测试报告与测试截图（2026-10-12 用户要求不纳入仓库、不提交到 GitHub；文件留在本机磁盘）
+docs/m0/
+docs/m1/
+docs/m2/
+docs/m3/
+docs/m4/
+docs/m5/
+prototypes/*/evidence/
+
+# 2026-10-19 起 M6（PLAN-009-v1）测试报告与证据同样只留本机
+docs/m6/
+
+# 2026-10-21 起 M7（PLAN-010-v1）测试报告与证据同样只留本机
+docs/m7/
+docs/m8/

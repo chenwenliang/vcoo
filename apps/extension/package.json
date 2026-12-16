@@ -1,0 +1,1 @@
+{"name":"@vco/extension","version":"0.2.0","private":true,"type":"module","scripts":{"build":"vite build && node scripts/build-page.mjs && node scripts/finalize.mjs","package":"node scripts/package.mjs"},"dependencies":{"onnxruntime-web":"1.31.1"}}
