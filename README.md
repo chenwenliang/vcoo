@@ -182,7 +182,7 @@ Translation and speech recognition each connect to your own service:
 | Keys | Stored encrypted in the backend; pages only show the last four characters; used only for the service you configured |
 | Audio | Only speech segments are uploaded (cut in your browser). Nothing is kept long-term: uploaded audio is a temporary file deleted after processing, and deletion is logged |
 | Subtitles | Visible only to you by default; sharing does not reveal who you are and can be withdrawn at any time |
-| Deletion | A deleted subtitle leaves your library; its content is anonymized into a public subtitle that stays available to everyone |
+| Deletion | A deleted subtitle leaves your library; its content is anonymized into a public subtitle that other users can keep using |
 | Account | Email + password with a verification code and consent to the Terms and Privacy Policy; repeated wrong passwords lock the account temporarily; passwords can be reset by email (needs email delivery configured in the backend) |
 | Platforms | No video downloads on the server, no extra requests to the platform, no interference with ads. At the first sign of platform limits, preparing ahead stops, subtitles are produced as you watch, and you are told |
 
@@ -233,7 +233,7 @@ npm run -w @vco/extension build
 sh scripts/dev.sh
 ```
 
-On first start the admin console creates a super admin `admin` with the initial password `admin` (set `VCO_ADMIN_INITIAL_PASSWORD` in `.env` to choose another); you must change it at first sign-in.
+On first start the admin console creates a super admin `admin` with the initial password `admin`. To use a different initial password, set `VCO_ADMIN_INITIAL_PASSWORD` in `.env` before the first start (it is only used while no admin exists yet). You must change the password at first sign-in.
 
 Without email delivery configured, sign-up notifications and password-reset emails go to a local outbox; the sign-in and password-reset pages link to it.
 
