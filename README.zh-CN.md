@@ -20,7 +20,7 @@
   </p>
 </div>
 
-[English](README.md) · **中文**
+[English](README.md) · **中文** · [日本語](README.ja.md)
 
 VCO 是一个 Chrome 插件。它在原网站的视频下方显示双语字幕，并把字幕存进你的资料库，方便以后阅读、修改和导出。
 

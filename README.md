@@ -20,7 +20,7 @@
   </p>
 </div>
 
-**English** · [中文](README.zh-CN.md)
+**English** · [中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 VCO is a Chrome extension that shows bilingual subtitles right below videos on the original site, and saves every subtitle to your library so you can read, edit and export it later.
 
