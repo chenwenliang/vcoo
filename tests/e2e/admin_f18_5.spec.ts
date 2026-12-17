@@ -5,6 +5,7 @@
  * 独立测试服务（scripts/e2e.sh：管理后台 8820、用户网站 8810、API 8800、数据库 vco_e2e，模拟模型）。
  * “获取最新价格”读的是本文件在 8830 上提供的本机页面（内容是 2026-10-22 保存的官网样本 services/backend/tests/fixtures/price_pages），不访问真实官网；
  * 用量记录直接写入测试数据库（模拟数据）。测试库的价格表在开始前存一份、结束后原样放回（f10_9.spec.ts 等按价格表算费用）。
+ * 已排定新价格的日期在数据库和本机页面上都挪到 NEXT_START（2099-01-01），跑完随价格表放回（ISS-252）。
  */
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
@@ -30,6 +31,14 @@ const PRICED = `e2e-p${RUN}`; // 本次新增价格的模型（走 OpenAI 官方
 const FREE = `e2e-f${RUN}`; // 没有价格的模型（非官方地址）
 const PRICE_TABLES = ['price_providers', 'prices', 'price_periods', 'pricing_settings'];
 const TODAY = new Date().toISOString().slice(0, 10); // 后端按 UTC 日期
+// 已排定的新价格（ISS-252）：测试库原样导入的价格表里，下面两个模型各有一段 IMPORTED_NEXT 起的新价格，本机 Google 页面也写着
+// “starting January 1, 2027”。后端只把开始日期晚于今天（UTC）的算新价格，测试服务没有办法固定今天，所以 beforeAll 把这两段在数据库里、
+// serve() 在页面上一起挪到 NEXT_START（只挪日期，价格不动），跑完 afterAll 随价格表放回。两边必须一起挪：2027-01-01 前只挪一边，“获取最新价格”的
+// “一致”会失败；之后只挪数据库、页面不挪就发现不了（后端只比较晚于今天的新价格，“一致”看不出页面上的新价格有没有读到，原有弱点）
+const IMPORTED_NEXT = '2027-01-01';
+const NEXT_START = '2099-01-01';
+const NEXT_MODELS = "'gemini-3.8-flash', 'gemini-3.6-flash'";
+const longDate = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); // January 1, 2027
 
 // ---------------- 本机官网页面（8830） ----------------
 
@@ -44,6 +53,12 @@ function serve() {
     if (!['openai', 'google', 'anthropic', 'groq'].includes(name)) return void res.writeHead(404).end();
     if (fake.status[name]) return void res.writeHead(fake.status[name]).end();
     let body = page0(name);
+    if (name === 'google') {
+      // 已排定新价格的日期跟数据库一起挪（ISS-252）：全部替换；换完不能再有读法认得出的 IMPORTED_NEXT 那一年的日期
+      if (!body.includes(longDate(IMPORTED_NEXT))) throw new Error(`样本里没有：${longDate(IMPORTED_NEXT)}`);
+      body = body.replaceAll(longDate(IMPORTED_NEXT), longDate(NEXT_START));
+      if (new RegExp(`[A-Z][a-z]+ \\d{1,2}, ${IMPORTED_NEXT.slice(0, 4)}`).test(body)) throw new Error(`样本里还有 ${IMPORTED_NEXT.slice(0, 4)} 年的日期`);
+    }
     for (const [a, b] of fake.edits[name] ?? []) {
       const [x, y] = body.includes(a) ? [a, b] : [a.replaceAll('"', '&quot;'), b.replaceAll('"', '&quot;')]; // OpenAI 组件数据里的引号是 &quot;
       if (!body.includes(x)) throw new Error(`样本里没有：${a}`);
@@ -138,6 +153,17 @@ test.describe.serial('F18.5 用量与费用', () => {
     expect(JSON.parse(snapshot.prices), '测试库价格表不是原样的 33 个（见上方注释的恢复办法）').toHaveLength(33);
     expect(JSON.parse(snapshot.price_periods).every((x: { source: string }) => x.source === 'official')).toBe(true);
     await serve();
+    // 已排定的新价格挪到 NEXT_START（ISS-252，见文件开头）。先核对这两段仍是导入的日期
+    const starts = sql(`select string_agg(pp.start::text, ',' order by pp.start) from price_periods pp join prices pr on pr.id = pp.price_id where pr.model in (${NEXT_MODELS}) and pp.start is not null`);
+    // 原样导入的价格表里有开始日期的只有这 2 段；多出来的 = 中断前“获取最新价格”或“编辑价格”已保存过，只改 2 行不够（独立审查低-3）
+    const dated = sql('select count(*) from price_periods where start is not null');
+    if (starts === `${NEXT_START},${NEXT_START}` && dated === '2')
+      throw new Error(
+        `测试库里这两段已排定新价格的开始日期是 ${NEXT_START}：上次运行挪完日期后被中断、没有放回。恢复办法（只改这 2 行，一定要带上测试库 vco_e2e 的地址）：\n` +
+          `  psql ${DB} -c "update price_periods pp set start = '${IMPORTED_NEXT}' from prices pr where pr.id = pp.price_id and pr.model in (${NEXT_MODELS}) and pp.start = '${NEXT_START}'"`,
+      );
+    if (starts !== `${IMPORTED_NEXT},${IMPORTED_NEXT}`) throw new Error(`测试库里这两段已排定新价格的开始日期不是导入的 ${IMPORTED_NEXT}，或者价格表还有别的残留（实际：${starts}；有开始日期的价格段 ${dated} 段，原样导入的是 2 段）。上方注释的恢复办法会大面积回退测试库（ISS-253），用之前先问用户`);
+    expect(sql(`with u as (update price_periods pp set start = '${NEXT_START}' from prices pr where pr.id = pp.price_id and pr.model in (${NEXT_MODELS}) and pp.start = '${IMPORTED_NEXT}' returning 1) select count(*) from u`)).toBe('2');
   });
 
   test.afterAll(async () => {
@@ -169,7 +195,10 @@ test.describe.serial('F18.5 用量与费用', () => {
     await expect(p.locator('#usage-table tbody tr')).toHaveCount(8);
     await p.click('[data-urange="90"]');
     await expect(p.locator('#usage-table tbody tr')).toHaveCount(91);
-    // 按用户：按调用次数排、每页 15 人；测试库里还有别的测试留下的用户，给这个用户补成调用最多的人，排第一页第一行
+    // 按用户：按调用次数排、每页 15 人（后端 admin_usage.py USER_PAGE_SIZE）。测试库里不管有没有以前留下的用户（全新库上只有这一项建的 1 人），
+    // 先补 15 个有用量的人（每人 1 条今天的已收费翻译记录），保证最近 90 天有用量的人超过一页（ISS-250）；再给这个用户补成调用最多的人，排第一页第一行
+    const padIds = Array.from({ length: 15 }, (_, k) => `usr_f185pad${RUN}_${k + 1}`);
+    sql(`begin; ${padIds.map((id, k) => `insert into users (id, email) values ('${id}', 'e2e-f185pad${k + 1}-${RUN}@example.com'); insert into usage_records (owner_id, protocol, model, endpoint_host, operation, tokens_in, tokens_out, outcome) values ('${id}', 'openai_compatible', 'gpt-5.4-mini', 'api.openai.com', 'translate', 1, 1, 'ok')`).join('; ')}; commit;`);
     const top = Number(sql("select coalesce(max(c), 0) from (select count(*) c from usage_records where created_at > now() - interval '90 days' and operation in ('translate', 'asr') and outcome = 'ok' group by owner_id) x"));
     sql(`insert into usage_records (owner_id, protocol, model, endpoint_host, operation, tokens_in, tokens_out, outcome) select id, 'openai_compatible', 'gpt-5.4-mini', 'api.openai.com', 'translate', 1, 1, 'ok' from users, generate_series(1, ${top + 1}) where email = '${email}'`);
     await p.click('[data-uby="day"]');
@@ -178,6 +207,17 @@ test.describe.serial('F18.5 用量与费用', () => {
     await expect(p.locator('#usage-table tbody tr').nth(1)).toHaveAttribute('data-row', email);
     await expect(p.locator('#usage-table tbody tr')).toHaveCount(16); // 合计 + 15 人
     await expect(urow.nth(1)).toHaveText(String(4 + top + 1));
+    // 三方核对（测试规范第 3 节，ISS-250）：接口——超过一页、这一页正好 15 人、第一个是这个用户；数据库——最近 90 天有用量的人至少 16 个，补的 15 人各 1 条
+    const byUser = await report(p, 'days=90&by=user');
+    expect(byUser.pages).toBeGreaterThanOrEqual(2);
+    expect(byUser.rows).toHaveLength(15);
+    expect(byUser.rows[0].label).toBe(email);
+    expect(byUser.rows[0].calls).toBe(4 + top + 1);
+    const people = Number(sql("select count(distinct owner_id) from usage_records where created_at > now() - interval '90 days' and operation in ('translate', 'asr') and outcome = 'ok'"));
+    expect(people).toBeGreaterThanOrEqual(16);
+    const padded = sql(`select count(*) || '/' || count(distinct owner_id) from usage_records where owner_id in (${padIds.map((id) => `'${id}'`).join(', ')})`);
+    expect(padded).toBe('15/15');
+    fs.writeFileSync(path.join(EVIDENCE, 'a8-by-user.json'), JSON.stringify({ run: RUN, top, api: { pages: byUser.pages, row_count: byUser.row_count, rows: byUser.rows.length, first: byUser.rows[0].label, first_calls: byUser.rows[0].calls }, db: { people_90d: people, padded } }, null, 2));
     // 按模型：没有价格的模型显示“没有价格”，有价格的写服务商
     await p.click('[data-uby="model"]');
     const free = p.locator(`tr[data-row="${FREE}"] td`);
@@ -267,7 +307,7 @@ test.describe.serial('F18.5 用量与费用', () => {
     await expect(mini.nth(2)).toHaveText('$4.5');
     await expect(mini.nth(4)).toHaveText(T('usage.src.official'));
     await expect(mini.nth(5)).toHaveText('2026-10-18');
-    await expect(prow(p, 'gemini-3.8-flash').locator('.sub-note')).toHaveText(T('usage.next', { d: '2027-01-01', i: '$1.5', o: '$7.5' }));
+    await expect(prow(p, 'gemini-3.8-flash').locator('.sub-note')).toHaveText(T('usage.next', { d: NEXT_START, i: '$1.5', o: '$7.5' }));
     await expect(prow(p, 'whisper-large-v3-turbo').locator('td').nth(3)).toHaveText('$0.000666667');
     await expect(p.locator('[data-provider="OpenAI"] h2 a')).toHaveAttribute('href', 'https://developers.openai.com/api/docs/pricing');
     await p.screenshot({ path: path.join(EVIDENCE, '02-prices.png'), fullPage: true });
@@ -357,10 +397,10 @@ test.describe.serial('F18.5 用量与费用', () => {
     expect(audits('price_save', 'OpenAI / gpt-4-turbo')).toBe(1);
     // 已排定的新价格一起改（日期不改）
     await prow(p, 'gemini-3.6-flash').locator('[data-pedit]').click();
-    await expect(p.locator('#dlg h3')).toHaveText(T('usage.fNextHead', { d: '2027-01-01' }));
+    await expect(p.locator('#dlg h3')).toHaveText(T('usage.fNextHead', { d: NEXT_START }));
     await p.fill('#nx-usd_in', '1.6');
     await p.click('#dlg-ok');
-    await expect(prow(p, 'gemini-3.6-flash').locator('.sub-note')).toHaveText(T('usage.next', { d: '2027-01-01', i: '$1.6', o: '$7.5' }));
+    await expect(prow(p, 'gemini-3.6-flash').locator('.sub-note')).toHaveText(T('usage.next', { d: NEXT_START, i: '$1.6', o: '$7.5' }));
     // 识别价格：每次最少按几秒（审查低-8），预填现在的 10 秒；填错提示
     await prow(p, 'whisper-large-v3-turbo').locator('[data-pedit]').click();
     await expect(p.locator('#pr-usd_minute')).toHaveValue('0.000666667');

@@ -618,7 +618,7 @@ describe.skipIf(!HAS_BACKEND)('真起后端（需要本机后端环境）', () =
     expect(code.events.filter((e) => e.via.startsWith('gone_events')).map((e) => e.name).sort()).toEqual(['job.cancelled', 'job.state']);
     expect([...code.events, ...code.problems].some((e) => e.file === 'domain/translation.py')).toBe(false);
     expect(code.stream_names.map((s) => s.name)).toContain('stream.closed');
-  });
+  }, 60_000); // 刚新装的后端环境第一次启动慢（实测最慢 14.5 秒，ISS-251），和 loadCode 自带的 60 秒上限一致
 
   it('在复制出来的代码里加一个没写说明书的接口、一个没登记的任务错误码、一种新的发事件写法：都判不合格', () => {
     const d = tmpDir('复制的代码');
