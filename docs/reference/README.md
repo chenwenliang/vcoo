@@ -160,6 +160,7 @@
 | 2026-12-13 | PLAN-039-v1 独立审查（记录 `reviews/PLAN-039.md`） | `api.md` `GET /dev/captcha-answer` 至 `POST /admin/admins`（12 个接口，本段没有本次改动的接口），12 个一致 | `api.md` 的 `PUT /admin/admins/{admin_id}/roles` |
 | 2026-12-14 | PLAN-041-v1 独立审查（记录 `reviews/PLAN-041.md`） | `api.md` `PUT /admin/admins/{admin_id}/roles` 至 `POST /admin/users/{user_id}/enable`（12 个接口，跳过本次改动的 `GET /admin/audit`），11 个一致；`POST /admin/admins/{admin_id}/reset-password` 的“错误”漏写 `request.invalid`（ISS-244） | `api.md` 的 `POST /admin/users/{user_id}/reset-password` |
 | 2026-12-16 | PLAN-043-v1 独立审查（记录 `reviews/PLAN-043.md`） | `api.md` `POST /admin/users/{user_id}/reset-password` 至 `api-admin-ops.md` `POST /admin/models/{option_id}/move`（12 个接口，本段没有本次改动的接口），12 个一致；`POST /admin/models`、`PUT /admin/models/{option_id}` 的接口上限漏写 `protocol` 32 字（ISS-247，低） | `api-admin-ops.md` 的 `GET /admin/usage/report` |
+| 2026-12-20 | PLAN-051-v1 独立审查（记录 `reviews/PLAN-051.md`） | `api-admin-ops.md` `GET /admin/usage/report` 至 `POST /admin/config/mail/test`（12 个接口，本段没有本次改动的接口），7 个一致；发信设置初始版本号写成 0（ISS-259，中），价格获取、格式错误回答、用量报表与发信几处小出入（ISS-260，低） | `api-admin-ops.md` 的 `GET /admin/ops` |
 
 ## 当前状态
 

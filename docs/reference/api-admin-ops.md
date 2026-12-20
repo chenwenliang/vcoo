@@ -69,7 +69,7 @@
 | 用量报表按用户时每页（`USER_PAGE_SIZE`） | 15 | 用量报表（7.5） |
 | 一个价格最多（`PRICE_MAX`，`vco/domain/pricing.py`） | 100000 美元 | 价格、汇率（7.6） |
 | 识别“每次最少按几秒”最多（`MIN_SECONDS_MAX`） | 3600 秒 | 价格（7.6） |
-| 官网价格“变化异常”（`ODD_RATIO`） | 为 0，或与现在相比变化超过 10 倍 | 从官网获取（7.6） |
+| 官网价格“变化异常”（`ODD_RATIO`） | 官网为 0、现在的价格为 0，或两者相差超过 10 倍（现在没有这一项时只看官网） | 从官网获取（7.6） |
 | 价格比较的位数（`SIG_DIGITS`，`vco/app/prices.py`） | 6 位有效数字 | 从官网获取、编辑已排定的新价格时判断“有没有变化”（与后台网站 `rules.ts` 显示的位数相同） |
 | `price_fetch_timeout_s`（设置） | 15 秒 | 读一家官网页面（含跳转）总共最多等多久 |
 | `price_fetch_max_bytes`（设置） | 5000000 字节 | 一家官网页面最大多少，超过算没读到 |
@@ -336,7 +336,7 @@
 #### `GET /admin/usage/report` 用量与参考费用
 
 - **调用方与权限**：用量与费用页的“用量”部分（选 7 / 30 / 90 天和按天 / 按用户 / 按模型；按用户时翻页）。菜单 `usage`。
-- **输入**（查询参数，都可不填）：`days`（只能是 7、30、90，默认 30；其他数回答 `request.invalid`，`details.field` 为 `days`）、`by`（`day` 默认 / `user` / `model`）、`page`（从 1 起，默认 1；只在按用户时起作用，超过总页数时按最后一页回答）。
+- **输入**（查询参数，都可不填）：`days`（只能是 7、30、90，默认 30；其他数回答 `request.invalid`，`details.field` 为 `days`）、`by`（`day` 默认 / `user` / `model`）、`page`（从 1 起，默认 1；小于 1 的不论按什么汇总都回答 `request.invalid`，`details.fields`；只在按用户时翻页，超过总页数时按最后一页回答）。
 - **范围**：统计时区（`stats_timezone`）里最近 `days` 天，含今天：从第一天 0 点起的全部调用。
 - **输出**：
   - `days`、`by`：原样带回；`first_day`、`last_day`：范围的第一天、今天（统计时区的日期）；`stats_timezone`。
@@ -345,14 +345,14 @@
   - `rows`：每一行的字段同 `total`，再加：`key`、`label`、`purpose`、`model`、`provider`、`host`、`self_hosted`。
     - 按天：范围内每一天一行，新的在前，没有调用的天也列出（全是 0）；`key`、`label` 都是日期；后几项为 `null` / `false`。
     - 按用户：每个有调用的用户一行；`key` 是用户编号，`label` 是邮箱（找不到用编号）；每页 15 行。
-    - 按模型：按“用途 + 地址域名 + 模型名（不分大小写）+ 是不是自建”分行；`label` 和 `model` 是记下的模型名（没记下为空），`purpose`（`translate` / `asr`）、`host`（调用的地址域名，同名模型走不同地址时能分清）、`provider`（有参考价格时是服务商名称，否则 `null`）、`self_hosted`。全部列出，不分页。
+    - 按模型：按“用途 + 地址域名 + 模型名（不分大小写）+ 是不是自建”分行；`label` 和 `model` 是记下的模型名（没记下时 `label` 为 `""`、`model` 为 `null`），`purpose`（`translate` / `asr`）、`host`（调用的地址域名，同名模型走不同地址时能分清）、`provider`（有参考价格时是服务商名称，否则 `null`）、`self_hosted`。全部列出，不分页。
     - 按用户、按模型的排序：已确认收费的次数多的在前；都是 0 的（只有可能收费或未收费的）排后面，按这两类次数合计多的在前；再按 `key`（A3b 用户决定）。
   - `page`、`pages`：实际回答的页和总页数（按天、按模型总是 1、1）；`row_count`：一共几行（按天是天数）。
 - **影响**：无。不调用模型，不联网。
 - **错误**：`request.invalid`、后台登录类。
 - **规则出处**：F18.5（PLAN-010-v1-F18.5，原型 A8）；PLAN-015-v1-A3b（三类费用）；F18.2 T1（统计时区）。
 - **示例**（模拟环境，`tests/test_admin_usage.py::test_c3_self_hosted_costs_zero_not_unpriced`）：查询 `?by=user&days=30&page=1` → 200 `{"by": "user", "days": 30, "first_day": "2026-09-23", "last_day": "2026-10-22", "page": 1, "pages": 1, "rates_date": "2026-10-14", "row_count": 1, "rows": [{"audio_ms": 60000, "calls": 1, "free": 0, "has_unpriced": false, "host": null, "key": "usr_示例1", "label": "user1@example.com", "maybe": {"calls": 0, "no_price": 0, "no_usage": 0, "usd": null}, "model": null, "provider": null, "purpose": null, "self_hosted": false, "tokens_in": 0, "tokens_out": 0, "usd": 0}], "stats_timezone": "Asia/Shanghai", "total": {…同一行的合计…}, "usd_to_cny": 6.6927}`（自建服务的识别算 0 元）；错误示例（`admin.forbidden`、`admin.session_expired`、`request.csrf_failed`、`request.invalid`）见 `examples/admin.json`。
-- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）。
+- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）；2026-12-20 按代码改准：`page` 小于 1 时不论按什么汇总都回答 `request.invalid`；按模型没记下模型名时 `label` 为 `""`、`model` 为 `null`（ISS-260，PLAN-052-v1）。
 
 ### 7.6 价格表
 
@@ -408,15 +408,15 @@
 - **输入**：无（请求体为空）。
 - **做什么**：先读出价格表，结束数据库事务（读官网的过程中不占着数据库连接），再同时读每个有读法、有价格的服务商的官网价格页（`price_pages.fetch`：从开始到读完含跳转最多 `price_fetch_timeout_s` 秒；只跟随同一网站、同样协议的跳转，最多 3 次；超过 `price_fetch_max_bytes` 不读完；开发和测试可改读本机假页面，见 7.2），按各家固定的读法（不用模型猜）找出每个模型的价格，和现在的比较（6 位有效数字）。
 - **输出**：
-  - `rows`：**只列有变化的**模型。每项 `price_id`、`provider`、`purpose`、`model`、`now`（现在这一段的 `usd_in`、`usd_out`、`usd_minute`）、`official`（官网上的）、`next_now`（已排定的一段，没有为 `null`）、`next_official`（翻译价格：官网写了“某日起”的新价格、日期在今天以后，并且和已排定的那段不一样时才有）、`odd`（为 0，或与现在相比变化超过 10 倍：不能勾选，要到官网核对后手动编辑）。
-  - `unchanged`：没变化的模型数；`not_found`：页面读到了、但上面找不到的模型（`provider`、`model`，Q4）；`failed`：没读到的服务商名称（打不开、超时、太大、跳到别的网站，或页面上一个价格都没读到，多半是改版了）；`all_failed`：要读的服务商全部没读到。
+  - `rows`：**只列有变化的**模型。每项 `price_id`、`provider`、`purpose`、`model`、`now`（现在这一段的 `usd_in`、`usd_out`、`usd_minute`）、`official`（官网上的）、`next_now`（已排定的一段，没有为 `null`）、`next_official`（翻译价格：官网写了“某日起”的新价格、日期在今天以后，并且和已排定的那段不一样时才有）、`odd`（官网为 0、现在的价格为 0，或两者相差超过 10 倍：不能勾选，要到官网核对后手动编辑）。
+  - `unchanged`：没变化的模型数；`not_found`：这一家读到了、要找的模型找到了一部分时，没找到的那几个（`provider`、`model`，Q4）；`failed`：没读到的服务商名称（打不开、超时、太大、跳到别的网站，或要找的模型一个都没找到，多半是改版了；这时那些模型不列进 `not_found`）；`all_failed`：要读的服务商全部没读到。
   - `version`：读出时的价格表版本号；`token`：保存所选时原样带回的凭证（对比结果加签名，`price_fetch_token_ttl_s` 内有效；内容只是编码没有加密，里面是版本号、到期时间和每个有变化的模型的官网价格）。
 - **影响**：不改数据库、不记操作记录。会访问外部网站（各家官网价格页，带 `user-agent: Mozilla/5.0 (compatible; VCO-price-check/1.0)`）。读官网期间这个请求一直占着一个数据库名额（api.md 1.1，每个后端进程 `api_db_slots` 个），最长约 `price_fetch_timeout_s`（不像测试连接那样暂时还回，7.11 第 1 条）。
 - **重复调用**：每次重新读官网；以前拿到的 `token` 到期前仍能用。
 - **错误**：后台登录类。读官网失败不报错，记在 `failed`（例外：页面里的数据结构变得读法认不出时可能回答 `internal`，7.11 第 10 条）。
 - **规则出处**：F18.5（D6：读出的只是“官网上写的”，存不存由管理员勾选；Q4、Q5；PLAN-010-v1 第四节：变化过大不能直接保存）。
 - **示例**（模拟环境，`tests/test_admin_usage.py::test_partial_failure_and_not_found`）：→ 200 `{"all_failed": false, "failed": ["Groq"], "not_found": [{"model": "claude-opus-4-7", "provider": "Anthropic"}], "rows": [], "token": "<占位>", "unchanged": 31, "version": 1}`；错误示例（`admin.forbidden`、`admin.session_expired`）见 `examples/admin.json`。
-- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）。
+- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）；2026-12-20 按代码改准：现在的价格为 0 也算 `odd`（连同 7.2 表）；要找的模型一个都没找到时整家进 `failed`、不进 `not_found`（ISS-260，PLAN-052-v1）。
 
 #### `POST /admin/prices/apply` 保存勾选的官网价格
 
@@ -433,14 +433,14 @@
 #### `POST /admin/prices` 新增一个模型的价格
 
 - **调用方与权限**：价格表某个服务商下的“新增”。菜单 `usage`。
-- **输入**：`provider_id`（服务商编号）、`purpose`（`translate` / `asr`）、`model`（与模型管理同一规则：去掉首尾空白后 1–80 个字，英文字母、数字和 `.`、`_`、`:`、`-`；不对时 `details.field` 为 `model`）、价格（见 7.6 开头）、`min_seconds`（识别，可不填，默认 0）、`version`。
+- **输入**：`provider_id`（服务商编号，最多 40 字）、`purpose`（`translate` / `asr`）、`model`（与模型管理同一规则：去掉首尾空白后 1–80 个字，英文字母、数字和 `.`、`_`、`:`、`-`；不对时 `details.field` 为 `model`；超过 200 字时接口定义先挡，回答 `details.fields`）、价格（见 7.6 开头）、`min_seconds`（识别，可不填，默认 0）、`version`。`provider_id` 超过 40 字、`purpose` 不是这两个值时，接口定义先挡，回答 `details.fields`。
 - **输出**：改后的价格表。
 - **影响**：在这个服务商下加一个价格，排在最后；只有一段，没有起始日期，来源 `manual`。所以**这个模型以前的调用也按这个价格算**。版本号 +1；记 `price_add`。
 - **检查先后**：输入格式 → 模型名、价格、最少秒数 → 排队、版本号 → 服务商存在（否则 `request.invalid`，`details.field` 为 `provider_id`）→ 这个服务商下同一用途已有这个模型名（不分大小写）→ `admin.price_taken`。
 - **错误**：`request.invalid`、`admin.conflict`、`admin.price_taken`、后台登录类。
 - **规则出处**：F18.5 Q3（新增、删除）、Q6（只能在已有服务商下）。
 - **示例**（模拟环境，`tests/test_admin_usage.py::test_add_price_prices_that_model_including_earlier_calls`）：请求 `{"model": " deepseek-chat ", "provider_id": "ppr_openai", "purpose": "translate", "usd_in": 0.5, "usd_out": 1, "version": 1}` → 200 改后的价格表（OpenAI 下多了 `deepseek-chat`）；错误示例（`admin.conflict`、`admin.price_taken`：已有 `gpt-5.4-mini` 时加 `GPT-5.4-MINI`、`request.invalid`：`model` 为空，等）见 `examples/admin.json`。
-- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）。
+- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）；2026-12-20 补上 `provider_id`、`model` 的长度上限，以及这两项超长和 `purpose` 不对时由接口定义先挡、回答 `details.fields`（ISS-260，PLAN-052-v1）。
 
 #### `PUT /admin/prices/{price_id}` 编辑一个价格
 
@@ -478,7 +478,7 @@
 - **能不能发信**（`ready`，F04.9、F04.10、F18.6 共用）：方式是 `smtp`，并且服务器地址、端口、发件人都填了；后台保存的密码解不开（主密钥换了）也算不能发。服务器配置文件还可以是 `dev_outbox`（开发、测试用的本机收件箱，信写进数据库 `dev_outbox` 表；正式环境不允许，按 `off`）。
 - **密码**：只存加密内容和掩码，接口从不返回原文；服务器配置文件里的密码不显示、不复制到后台。**改了服务器地址（不分大小写）、端口、加密方式或账号，就必须重新填密码**（Q2），保存和测试信都是。
 - **告警邮件收件人**（`alert_to`，ISS-181 S4 修订 3）：只在后台设置（服务器配置文件里没有）；改回用服务器配置文件时保留。
-- **排队与版本号**：保存、改回先拿同一把数据库锁，再核对版本号 `version`（还没在后台保存过为 0），不一样 → `admin.conflict`；成功后 +1。发测试信只记“上次测试”，不改版本号。
+- **排队与版本号**：保存、改回先拿同一把数据库锁，再核对版本号 `version`（新装后为 1：建表时就有这一行；只有这一行不存在时——测试清空数据后——按 0，保存时补建），不一样 → `admin.conflict`；成功后 +1。发测试信只记“上次测试”，不改版本号。
 - **公共实例上的发信服务器检查**（PLAN-015-v1-C2 Q8）：设置 `public_instance` 为 `true` 时，后台填的服务器地址（保存、发测试信时）解析出的地址只要有一个是内网或本机（与模型服务地址同一判断），就回答 `admin.mail_host_blocked`，不连接；放行名单 `mail_host_allowlist` 里的服务器名、服务器配置文件里的设置不检查。**这一步会在请求里查域名**；域名现在查不到时不拦（发信时还会再查，查不到按“找不到服务器”）。
 
 **发信设置的回答**（`MailSettingsOut`；查看、保存、改回都回答它）：
@@ -503,7 +503,7 @@
 - `password`：可不填（不改，沿用已保存的）；填了最多 255 字，只能是英文字母、数字、键盘符号和空格。
 - `from_addr`：去掉首尾空白，最多 320 字；选 SMTP 或填了时，要能读出一个合法的邮箱地址（`VCO <no-reply@example.com>` 或直接写地址），不能有换行等控制字符。
 - `alert_to`（只有保存时起作用；不带 = 不改）：最多 100 项、每项最多 1024 字（接口定义）；去掉首尾空白、改成小写，空的跳过，重复的只留一个（保持先后）；每个都要是合法的邮箱地址（最多 320 字），不对时 `details` 另带 `value`（是哪一个）；超过 `ops_alert_to_max`（10）个时 `details` 为 `{"field": "alert_to", "reason": "too_many", "max": 10}`。
-- 接口定义本身的上限（各项文字 1024 字）先于上面检查，超了回答 `details.fields`。
+- 接口定义先挡、回答 `details.fields`（列表）的：`mode`、`security` 不是列出的值，`port` 不是整数，各项文字超过 1024 字，`alert_to` 超过 100 项。所以上面 `mode`、`security` 两项从接口走不到（7.11 第 7 条）；`port` 不在 1–65535 时是 `details.field` 为 `port`。
 
 **用哪个密码**（`_password_for`）：填了就用填的；没填时，只有后台已经保存过密码，并且服务器地址、端口、加密方式、账号都和已保存的一样（地址不分大小写），而且能解开，才沿用。拿不到而又需要（方式 `smtp` 并且填了账号）→ `admin.mail_password_required`，`details` 为 `{"field": "password", "reason": "changed"}`（改了上面几项）或 `"missing"`（还没保存过密码，或已保存的密码解不开）。
 
@@ -526,7 +526,7 @@
 - **错误**：后台登录类。
 - **规则出处**：F18.6（Q4：本机测试收件箱时两种方式都不选中）；ISS-181 S4 修订 3（告警邮件收件人）。
 - **示例**（模拟环境，`tests/test_iss181_s4_ops.py::test_mail_alert_to_rules`）：→ 200 `{"alert_to": ["user1@example.com", "user2@example.com"], "from_addr": "", "host": "", "last_test": null, "mode": "off", "password_mask": null, "port": 587, "register_notice": true, "rules": {"alert_to_max": 10, "from_max": 320, "host_max": 255, "modes": ["smtp", "off"], "password_max": 255, "port_max": 65535, "port_min": 1, "securities": ["starttls", "ssl", …], "user_max": 255}, "security": "starttls", "source": "admin", "status": "off", "username": "", "version": 1}`；错误示例（`admin.forbidden`、`admin.session_expired`）见 `examples/admin.json`。
-- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）。
+- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）；2026-12-20 7.7 开头改准版本号：新装后为 1，不是 0（ISS-259，PLAN-052-v1）。
 
 #### `PUT /admin/config/mail` 保存发信设置
 
@@ -535,14 +535,14 @@
 - **输出**：保存后的发信设置。
 - **影响**：
   - 以后发信都用后台的这一份（`source` 变为 `admin`）。
-  - 密码：沿用的不动；这次填了的加密保存并更新掩码；方式 `smtp` 而账号为空（不登录）时清掉已保存的密码；方式 `off`、没填密码、上面几项改过时也清掉。
+  - 密码：这次填了的，加密保存并更新掩码，方式 `off` 时也保存；但方式 `smtp` 而账号为空（不登录）时，填了的不保存，并清掉已保存的。没填时：服务器地址（不分大小写）、端口、加密方式、账号都和已保存的一样，并且已保存的能解开，就沿用、不动（方式 `smtp` 而账号为空时也一样）；否则，需要密码的（方式 `smtp` 并填了账号）回答 `admin.mail_password_required`（见上面“用哪个密码”），不需要的就清掉已保存的密码（改过这几项，或已保存的解不开）。
   - 带了 `alert_to` 就换成整理后的那几个。
   - 版本号 +1，记下改的时间和管理员账号；记 `config_save`。
 - **检查先后**：输入格式 → 7.7 开头的各项检查 → 告警邮件收件人 → 公共实例上的发信服务器检查（会查域名）→ 排队、版本号 → 用哪个密码（`admin.mail_password_required`）。
 - **错误**：`request.invalid`、`admin.mail_host_blocked`、`admin.conflict`、`admin.mail_password_required`、后台登录类。
 - **规则出处**：F18.6（Q2 重新填密码）；PLAN-015-v1-C2 Q8（内网地址）；ISS-181 S4 修订 3。
-- **示例**（模拟环境，`tests/test_iss181_s4_ops.py::test_mail_alert_to_rules`）：请求 `{"alert_to": ["user1@example.com", " user1@example.com ", …], "mode": "off", "register_notice": true, "version": 0}`（`alert_to` 共 4 项）→ 200 `{"alert_to": ["user1@example.com", "user2@example.com"], "mode": "off", "source": "admin", "status": "off", "version": 1, …}`；错误示例（`admin.conflict`、`admin.mail_host_blocked`：`10.1.2.3`、`admin.mail_password_required`：`reason` 为 `missing`、`request.invalid`：选 SMTP 而服务器地址为空，等）见 `examples/admin.json`。
-- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）。
+- **示例**（模拟环境，`tests/test_iss181_s4_ops.py::test_mail_alert_to_rules`）：请求 `{"alert_to": ["user1@example.com", " user1@example.com ", …], "mode": "off", "register_notice": true, "version": 0}`（`alert_to` 共 4 项）→ 200 `{"alert_to": ["user1@example.com", "user2@example.com"], "mode": "off", "source": "admin", "status": "off", "version": 1, …}`（测试清空了数据、还没有这一行，所以带 0；新装的实例第一次保存要带 `GET` 读出的版本号，一般是 1）；错误示例（`admin.conflict`、`admin.mail_host_blocked`：`10.1.2.3`、`admin.mail_password_required`：`reason` 为 `missing`、`request.invalid`：选 SMTP 而服务器地址为空，等）见 `examples/admin.json`。
+- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）；2026-12-20 按代码改准：版本号新装后为 1，示例里的 0 加了说明（ISS-259）；`mode`、`security`、`port` 格式不对由接口定义先挡、回答 `details.fields`；密码什么时候保存、沿用、清掉（ISS-260）（PLAN-052-v1）。
 
 #### `DELETE /admin/config/mail` 改回用服务器配置文件
 
@@ -554,22 +554,22 @@
 - **错误**：`request.invalid`（没带 `version`）、`admin.conflict`、后台登录类。
 - **规则出处**：F18.6 Q3。
 - **示例**（模拟环境，`tests/test_iss181_s4_ops.py::test_mail_alert_to_rules`）：查询 `?version=2` → 200 `{"alert_to": ["user1@example.com", "user2@example.com"], "from_addr": "", "host": "", "last_test": null, "mode": null, "password_mask": null, "port": 587, "source": "env", "status": "dev_outbox", "version": 3, …}`（测试环境的服务器配置文件是本机测试收件箱）；错误示例（`admin.conflict`、`admin.forbidden`、`admin.session_expired`、`request.invalid`：没带 `version`）见 `examples/admin.json`。
-- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）。
+- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）；2026-12-20 7.7 开头改准版本号：新装后为 1，不是 0（ISS-259，PLAN-052-v1）。
 
 #### `POST /admin/config/mail/test` 发一封测试信
 
 - **调用方与权限**：配置管理页“发测试信”。用页面上填的设置，没保存的也算；设置本身不保存。菜单 `config`。
-- **输入**：同保存（不要 `version`；`alert_to` 不起作用），另加 `to`（收件邮箱，最多 320 字，要是合法的邮箱地址，否则 `details.field` 为 `to`）、`lang`（测试信的语言 `zh` 默认 / `en`，后台网站按管理员的界面语言）。方式必须是 `smtp`（否则 `details.field` 为 `mode`）。
+- **输入**：同保存（不要 `version`；`alert_to` 不起作用），另加 `to`（收件邮箱，要是合法的邮箱地址，否则 `details.field` 为 `to`；超过 320 字时接口定义先挡，回答 `details.fields`）、`lang`（测试信的语言 `zh` 默认 / `en`，后台网站按管理员的界面语言）。方式必须是 `smtp`（否则 `details.field` 为 `mode`）。
 - **输出**：`ok`（发出去了）；`reason`（没发出去的分类，`vco/domain/mail.py` 的 `REASONS`：`host_not_found` 找不到服务器、`refused` 拒绝连接、`timeout` 超时、`tls_failed` 加密连接失败（含证书无法验证）、`tls_unsupported` 服务器不支持 STARTTLS、`tls_required` 选了不加密而服务器要求先加密、`auth_failed` 账号或密码不对、`auth_required` 服务器要求登录、`sender_refused` 发件人被拒、`recipient_refused` 收件人被拒、`server_error` 服务器回答错误、`other` 其他；发出去了为 `null`；不转述服务器原文、不含密码）；`code`（SMTP 状态码，有的话）；`last_test`（这次的结果和时间）。
 - **影响**：
-  - 计一次“每小时测试信”（`rate_limits` 表，键 `mail_test:<管理员编号>`，单独提交，失败的也算）；超过 `mail_test_per_admin_hour`（20）→ `admin.mail_test_limited`，`details.retry_after_s` 是还要等几秒（Q5）。
-  - 发信前先提交数据库事务（不占数据库连接），按填的设置连接发信服务器发一封（检查服务器证书；只连检查过的地址），每一步最多等 `smtp_timeout_s`（15 秒）。这期间这个请求仍占着一个数据库名额（api.md 1.1，7.11 第 1 条）。会访问外部的发信服务器。
+  - 计一次测试信（按 UTC 整点分段：每个整点小时重新计，不是“过去 60 分钟”；`rate_limits` 表，键 `mail_test:<管理员编号>`，单独提交，失败的也算）；超过 `mail_test_per_admin_hour`（20）→ `admin.mail_test_limited`，`details.retry_after_s` 是离下一个整点还有几秒（Q5）。
+  - 发信前先提交数据库事务（不占数据库连接），按填的设置连接发信服务器发一封（检查服务器证书；公共实例上、服务器名不在放行名单时，只连检查过的地址），每一步最多等 `smtp_timeout_s`（15 秒）。这期间这个请求仍占着一个数据库名额（api.md 1.1，7.11 第 1 条）。会访问外部的发信服务器。
   - 发完（不管成不成）再排队写“上次测试”（不改版本号），记一条 `config_test`（结果 `ok` / `failed`，名称是收件邮箱），随请求一起提交。
 - **检查先后**：输入格式 → `to` → 7.7 开头的各项检查 → 方式必须是 `smtp` → 公共实例上的发信服务器检查（会查域名）→ 用哪个密码（`admin.mail_password_required`）→ 每小时次数。
 - **错误**：`request.invalid`、`admin.mail_host_blocked`、`admin.mail_password_required`、`admin.mail_test_limited`、后台登录类。没发出去不算错误，回答 200、`ok` 为 `false`。
 - **规则出处**：F18.6（Q1 检查证书、Q5 测试信上限）；PLAN-015-v1-C2 Q8；审查低-4（`tls_required`，用户 2026-10-23 选“加一种”）。
 - **示例**（模拟环境，`tests/test_admin_config.py::test_certificate_checked_q1`）：请求 `{"from_addr": "VCO <user1@example.com>", "host": "localhost", "lang": "zh", "mode": "smtp", "password": "<占位>", "port": 18901, "register_notice": true, "security": "starttls", "to": "user2@example.com", "username": "vco-test"}` → 200 `{"code": null, "last_test": {"at": "2026-11-14T16:40:57.716039Z", "ok": true}, "ok": true, "reason": null}`；错误示例（`admin.mail_host_blocked`、`admin.mail_password_required`：`reason` 为 `changed`、`admin.mail_test_limited`：`retry_after_s` 1140、`request.invalid`：`to` 不对，等）见 `examples/admin.json`。
-- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）。
+- **变更记录**：2026-11-16 按当时代码补写（PLAN-028-v2 R8）；2026-12-20 按代码改准：`to` 超过 320 字、`mode` / `security` 格式不对由接口定义先挡、回答 `details.fields`；测试信按 UTC 整点计数；只在公共实例、服务器名不在放行名单时固定连检查过的地址（ISS-260，PLAN-052-v1）。
 
 ### 7.8 运行状态
 
@@ -782,7 +782,7 @@
 | 4 | 文字参数、请求体文字或地址里的编号带空字符（`%00`、`\u0000`）时回答 `internal`（数据库文本不能含空字符）。R8 审查在模拟环境逐个验证过：内容管理的 `q`、`owner`、`/content/videos/{video_id}`、`/content/versions/{version_id}`、删除的 `ids`；模型管理的提示文字 `hint_*`、`PUT /models/{option_id}`；`PUT /prices/{price_id}`、新增价格的 `provider_id`；发信设置的服务器地址 `host`（选 SMTP、选不发信都会）；`/release/versions/{target}/rollback`、`DELETE /release/uploads/{upload_id}`。看板的筛选、发信设置的账号、密码、发件人、告警收件人会先被格式检查拦下（`request.invalid`） | 正常的网站不会发空字符 | 同 ISS-217 ① 一类（用户 2026-11-15 选 A 不改），只记在这里 |
 | 5 | `POST /admin/content/delete` 不像用户删除（api.md 4.9）那样遇到数据库互等自动重做一次，互等时回答 `internal`，什么都没删。会碰上：和处理程序准备识别、要把一段记为缺口时同时进行（api.md 4.9）——ISS-233（PLAN-035-v1）在本机后端测试库用模拟模型、用停点让两边恰好碰上实测过，撤回的是先开始等的那一边：删除先等时撤回删除（回答 `internal`），处理程序先等时撤回处理程序（删除照常完成）；一次删几份又赶上维护清理时按代码推断也可能互等（未实测） | 再点一次就行；数据不乱 | 用户决定不改（2026-12-12，ISS-233） |
 | 6 | `PUT /admin/prices/rates` 不对时 `details.field` 是 `rate_CNY`、`rate_JPY`、`rates_date`，和输入的名字 `cny`、`jpy`、`date` 不同 | 没有影响（后台网站按这三个名字对应输入框） | 只记在这里 |
-| 7 | 走不到的检查：`admin_models.create_option` 的“用途不对”、`_clean` 的“标签不对”，`prices.add_price` 的“用途不对”——接口定义已经只允许那几个值，先回答 `details.fields` | 没有影响 | 只记在这里 |
+| 7 | 走不到的检查：`admin_models.create_option` 的“用途不对”、`_clean` 的“标签不对”，`prices.add_price` 的“用途不对”、`mail_settings._check` 的“方式不对”“加密方式不对”（保存、测试信）——接口定义已经只允许那几个值，先回答 `details.fields` | 没有影响 | 只记在这里 |
 | 8 | `GET /admin/release` 每次都把当前版本的安装包整个读出来算校验码（最大 20 MB） | 只在打开发布管理页时；页面不自动刷新 | 只记在这里 |
 | 9 | `POST /admin/prices/apply` 跨 UTC 零点：23 点多获取的对比结果里有“明天起”的新价格，过了零点（凭证 15 分钟内）才保存，而现价也有变化时，同一个价格会被加两段“今天起”，撞上唯一索引，回答 `internal`，什么都没保存（按代码推断，未运行验证；R8 审查建议-2） | 机会很小；重新获取一次就好 | 只记在这里 |
 | 10 | `POST /admin/prices/fetch`：官网页面里的数据结构变了（如该是列表的地方是数字），读法可能抛出别的错误，不是“没读到”，整次回答 `internal`，而不是把这一家记进 `failed`（`price_pages.read_openai` 等；按代码推断，未运行验证；R8 审查建议-4） | 只在官网改版时；这次什么都不保存 | 只记在这里 |

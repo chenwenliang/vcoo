@@ -543,6 +543,27 @@ body.simulated .sidebar{top:37px}
 /* PLAN-005-v4-F11.2：插件面板别人共享的字幕（PROTO-001-v8 watch.html）：覆盖条、“另有更完整的共享字幕”一行 */
 .w-cov{margin-top:8px}
 .alt-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border:1px solid var(--ink);border-radius:var(--r-s);padding:8px 10px;font-size:12px}
+/* 面板“这个视频已有你的字幕，但设置和现在选的不同”（ISS-258，PROTO-001-v29 others.css） */
+.o-box{display:flex;flex-direction:column;gap:6px;border:1px solid var(--gray);border-radius:var(--r-s);padding:8px 10px;font-size:12px}
+.o-box.o-strong{border-color:var(--ink)}
+.o-box.o-busy{opacity:.55}
+.o-box.o-inline{margin-top:-4px}
+.o-title{margin:0;font-weight:500;line-height:1.5}
+.o-list{display:flex;flex-direction:column;gap:6px}
+.o-group{display:flex;flex-direction:column;gap:4px}
+.o-lang{margin:2px 0 0;font-size:11px;font-weight:600;color:var(--gray)}
+.o-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.o-row .btn{flex-shrink:0}
+.o-what{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:4px;line-height:1.45}
+.o-dom{font-weight:500}
+.o-custom{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o-state{color:var(--gray)}
+.o-state:before{content:"· "}
+.o-running{color:var(--ink)}
+.o-src{flex-basis:100%;color:var(--gray)}
+.o-more{align-self:flex-start;padding-left:0;padding-right:0}
+.o-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border:1px solid var(--gray);border-radius:var(--r-s);padding:6px 10px;font-size:12px}
+.o-start-note{margin:0;font-size:12px}
 .card-open{text-decoration:none;color:var(--ink)}
 .card-open:hover{background:none}
 .card-hit{display:flex;gap:8px;margin-top:8px;font-size:13px;text-decoration:none;border-left:2px solid var(--yellow);padding-left:8px}

@@ -23,6 +23,7 @@ CONTEXT_SENTENCES = 5
 PROMPT_VERSION = 4  # 2：多行句子同时要求按行返回（DEC-009）；4：每条抄回原文开头结尾（ISS-132）
 PROMPT_VERSION_GLOSSARY = 5  # 3：流式字幕引擎（S2a）附带术语表并请模型顺带列出术语；5：同时抄回原文开头结尾（ISS-132）
 ECHO_MIN_SIMILARITY = 0.8  # 容许抄错一两个字
+ECHO_WORDS, ECHO_CHARS = 3, 6  # 与 SYSTEM_PROMPT 要求抄回的 “3 words” / “6 characters” 一致（ISS-257，有测试核对）
 RETRY_BATCH = 10  # ISS-132：错开后小批重请求
 LINES_MIN_SIMILARITY = 0.9
 
@@ -565,17 +566,40 @@ def _echo_part_ok(part: str, region: str) -> bool:
     return covered >= ECHO_MIN_SIMILARITY and all(n in region for n in re.findall(r"\d+", part))
 
 
+def _echo_region(src: str, n: int, first: bool) -> str:
+    pad = n + max(2, n // 4)
+    return src[:pad] if first else src[-pad:]
+
+
+def _echo_asked(source: str, echo: str, first: bool) -> str | None:
+    """抄回超过要求时只取要求的那一部分（ISS-257）；按词还是按字看原文有没有空格，纯符号不算词。没超过返回 None"""
+    if any(ch.isspace() for ch in source.strip()):
+        words = [w for w in unicodedata.normalize("NFKC", echo).split() if _squash(w)]
+        if len(words) <= ECHO_WORDS:
+            return None
+        return _echo_norm(" ".join(words[:ECHO_WORDS] if first else words[-ECHO_WORDS:]))
+    e = _echo_norm(echo)
+    return (e[:ECHO_CHARS] if first else e[-ECHO_CHARS:]) if len(e) > ECHO_CHARS else None
+
+
+def _echo_side_ok(source: str, src: str, echo: str, first: bool) -> bool:
+    part = _echo_norm(echo)
+    if not part:
+        return True  # 抄回的一段全是符号（如“！！！！！！”“♪ ♪ ♪”）：这一段无从比对，只看另一段
+    if _echo_part_ok(part, _echo_region(src, len(part), first)):
+        return True
+    # 在要求的部分之外夹进原文别处的词（ISS-257）：只拿要求的部分按同一规则再比一次
+    asked = _echo_asked(source, echo, first)
+    return bool(asked) and _echo_part_ok(asked, _echo_region(src, len(asked), first))
+
+
 def echo_matches(source: str, head: str, tail: str) -> bool:
     src = _echo_norm(source)
     if not src:
         return True  # 原文没有文字（如只有标点）：无从比对
     if not head.strip() or not tail.strip():
         return False  # 没抄
-    h, t = _echo_norm(head), _echo_norm(tail)
-    # 抄回的一段全是符号（如“！！！！！！”“♪ ♪ ♪”）：这一段无从比对，只看另一段
-    ok_h = not h or _echo_part_ok(h, src[: len(h) + max(2, len(h) // 4)])
-    ok_t = not t or _echo_part_ok(t, src[-(len(t) + max(2, len(t) // 4)) :])
-    return ok_h and ok_t
+    return _echo_side_ok(source, src, head, True) and _echo_side_ok(source, src, tail, False)
 
 
 def first_misaligned(batch: list[Sentence], good: dict[str, str], echoes: dict[str, tuple[str, str]]) -> int | None:

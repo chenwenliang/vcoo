@@ -1,12 +1,12 @@
 /** 面板“当前视频”区域（结构与原型 popupBody 一致；F07.1–F07.3、F08.1、F09.1、F09.3、F11.2、F11.3）。发给插件后台的消息见 docs/reference/modules.md 3.2、3.7。 */
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { isJobEnded, type Job, type SavedVersion } from '@vco/contracts';
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { isJobEnded, type Job, type OtherVersion, type SavedVersion } from '@vco/contracts';
 import { languageName, type UiLang } from '@vco/i18n';
 import { Badge, Button, Icon, Notice, useI18n } from '@vco/ui';
 import { startOutcome } from './start-outcome';
 import { send, type LoadResult, type LookupResult, type ReplayNotice, type StartResult, type VideoView } from './shared';
 import type { FeedPost } from './detect/types';
-import { askedSource, captionLanguages, continueSource, continueState, currentSource, partialKey, savedMeta, sourceName } from './saved-text';
+import { askedSource, captionLanguages, continueSource, continueState, currentSource, orderOthers, otherDomain, otherSource, otherState, otherWhat, OTHERS_SHOW, othersLine, partialKey, sameSetting, savedMeta, sourceName } from './saved-text';
 
 const RETRIES = 6;
 const RETRY_MS = 700;
@@ -45,6 +45,17 @@ function defaultTarget(pref: string | null, ui: UiLang): string {
 function LanguageSelect({ id, label, hint, value, onChange, languages, auto }: { id: string; label: string; hint?: string; value: string; onChange: (v: string) => void; languages: string[]; auto?: boolean }) {
   const { t, lang } = useI18n();
   const [other, setOther] = useState(!!value && value !== 'auto' && !languages.includes(value));
+  // 值被外面改了（面板“改用这个设置”，ISS-258）：按新值重新判断“其他语言…”，两个方向都要对；自己改的（含手输时）不动
+  const mine = useRef(value);
+  useEffect(() => {
+    if (value === mine.current) return;
+    mine.current = value;
+    setOther(!!value && value !== 'auto' && !languages.includes(value));
+  }, [value, languages]);
+  const change = (v: string) => {
+    mine.current = v;
+    onChange(v);
+  };
   return (
     <label className="field">
       {label}
@@ -54,7 +65,7 @@ function LanguageSelect({ id, label, hint, value, onChange, languages, auto }: {
         onChange={(e) => {
           const v = e.target.value;
           setOther(v === OTHER);
-          onChange(v === OTHER ? '' : v);
+          change(v === OTHER ? '' : v);
         }}
       >
         {auto && <option value="auto">{t('popup.sourceAuto')}</option>}
@@ -65,7 +76,7 @@ function LanguageSelect({ id, label, hint, value, onChange, languages, auto }: {
         ))}
         <option value={OTHER}>{t('settings.prefs.targetOther')}</option>
       </select>
-      {other && <input id={`${id}-custom`} aria-label={t('settings.prefs.targetCustom')} value={value} onChange={(e) => onChange(e.target.value)} placeholder="pt-BR" translate="no" />}
+      {other && <input id={`${id}-custom`} aria-label={t('settings.prefs.targetCustom')} value={value} onChange={(e) => change(e.target.value)} placeholder="pt-BR" translate="no" />}
       <small>{other ? t('settings.prefs.targetCustomHint') : hint}</small>
     </label>
   );
@@ -491,7 +502,86 @@ function JobStatus({ job: initial, view, copied, onStopped, onChange, onStarted 
   );
 }
 
-type Lookup = { state: 'pending' | 'none' | 'error' } | { state: 'found'; match: SavedVersion | null; shared: SavedVersion | null };
+// others：这个视频你自己其他设置的字幕（ISS-258）；asked 是查找时的选择（哪几行写源语言、哪一组在前按它算）
+type Found = { state: 'found'; match: SavedVersion | null; shared: SavedVersion | null; others: OtherVersion[]; total: number; asked: { target: string; domain: string; custom: string } };
+// 查找中保留上次展开显示的列表（情况 A / C），按钮暂不可点，面板不跳动；情况 B 是收起的一行，不保留（PROTO-001-v29）
+type Lookup = { state: 'pending'; prev?: Found | null } | { state: 'none' | 'error' } | Found;
+type OtherRow = { v: OtherVersion; showSrc: boolean };
+
+function otherRows(f: Found | null | undefined, lang: UiLang): OtherRow[] {
+  if (!f) return [];
+  const { target, domain, custom } = f.asked;
+  return orderOthers(f.others, target, lang).map((v) => ({ v, showSrc: sameSetting(v, target, domain, custom) }));
+}
+
+/** 查找完成后焦点落到结果提示上，读屏软件会读出来（PROTO-001-v29） */
+function focusEl(el: Element | null) {
+  if (!(el instanceof HTMLElement)) return;
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+  el.focus();
+}
+/** 同设置的任务正在进行：面板换成任务进度，等它画出来再落焦点 */
+function focusSoon(selector: string, tries = 10) {
+  requestAnimationFrame(() => {
+    const el = document.querySelector(selector);
+    if (el) focusEl(el);
+    else if (tries > 1) focusSoon(selector, tries - 1);
+  });
+}
+
+function ResultNotice({ children }: { children: ReactNode }) {
+  return (
+    <div className="notice" role="status" id="o-result">
+      {children}
+    </div>
+  );
+}
+
+/** 列表：按目标语言分组（小标题），先显示 OTHERS_SHOW 行；primary = 主按钮那一行（Q5）；disabled = 查找中 */
+function OthersList({ rows, total, primary, disabled, more, onMore, onUse }: { rows: OtherRow[]; total: number; primary: OtherRow | null; disabled: boolean; more: boolean; onMore: () => void; onUse: (v: OtherVersion) => void }) {
+  const { t, lang } = useI18n();
+  const shown = more ? rows : rows.slice(0, OTHERS_SHOW);
+  const groups: { target: string; rows: OtherRow[] }[] = [];
+  for (const r of shown) {
+    const last = groups[groups.length - 1];
+    if (last && last.target === r.v.target_language) last.rows.push(r);
+    else groups.push({ target: r.v.target_language, rows: [r] });
+  }
+  return (
+    <>
+      <div className="o-list" id="o-list">
+        {groups.map((g) => (
+          <div key={g.target} className="o-group" role="group" aria-label={languageName(lang, g.target)}>
+            <p className="o-lang">{languageName(lang, g.target)}</p>
+            {g.rows.map(({ v, showSrc }) => {
+              const isPrimary = primary?.v.id === v.id;
+              const isCustom = v.domain.id === 'custom';
+              return (
+                <div key={v.id} className={`o-row${isPrimary ? ' o-primary' : ''}`} data-row={v.id}>
+                  <span className="o-what">
+                    <span className={`o-dom${isCustom ? ' o-custom' : ''}`} title={isCustom ? (v.domain.custom_text ?? '') : undefined}>
+                      {otherDomain(t, v)}
+                    </span>
+                    <span className={`o-state${v.status === 'in_progress' ? ' o-running' : ''}`}>{otherState(t, v)}</span>
+                    {showSrc && <span className="o-src">{otherSource(t, lang, v)}</span>}
+                  </span>
+                  <Button variant={isPrimary ? 'small primary' : 'small'} data-o-use={v.id} aria-label={t('popup.others.useLabel', { what: otherWhat(t, lang, v, showSrc) })} disabled={disabled} onClick={() => onUse(v)}>
+                    {t('popup.others.use')}
+                  </Button>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      {rows.length > OTHERS_SHOW && (
+        <Button variant="small ghost" className="o-more" id="o-more" aria-expanded={more} aria-controls="o-list" disabled={disabled} onClick={onMore}>
+          {more ? t('popup.others.less') : t('popup.others.more', { n: total })}
+        </Button>
+      )}
+    </>
+  );
+}
 
 function Ready({ view, onSelect, onStarted, onLoaded, onActive, onAuthLost, changing, onBack }: { view: VideoView; onSelect: (key: string) => void; onStarted: OnStarted; onLoaded: (v: SavedVersion) => void; onActive: (job: Job) => void; onAuthLost: () => void; changing: boolean; onBack: () => void }) {
   const { t, lang } = useI18n();
@@ -515,6 +605,10 @@ function Ready({ view, onSelect, onStarted, onLoaded, onActive, onAuthLost, chan
   const [useShared, setUseShared] = useState(false);
   /** 刚点加载时共享字幕已不可用（F11.2）：说明没有加载、没有花钱；换选择后去掉 */
   const [gone, setGone] = useState(false);
+  /** 你自己其他设置的字幕（ISS-258）：“显示全部”展开、情况 B 那一行点开；点了“改用这个设置”后查完落焦点 */
+  const [more, setMore] = useState(false);
+  const [open, setOpen] = useState(false);
+  const focusResult = useRef(false);
   const seq = useRef(0);
   const videoId = view.resolved?.video.id ?? null;
   // 每次换选择就查找一次（Q1）；自定义领域输入停顿后再查
@@ -527,14 +621,20 @@ function Ready({ view, onSelect, onStarted, onLoaded, onActive, onAuthLost, chan
       setLookup({ state: 'none' });
       return;
     }
-    setLookup({ state: 'pending' });
+    setLookup((p) => ({ state: 'pending', prev: p.state === 'found' ? (p.others.length && !p.match ? p : null) : p.state === 'pending' ? p.prev : null }));
     const timer = setTimeout(
       () => {
         void send<LookupResult>({ type: 'lookup', videoId, source: asked, target, domain, customText: custom }).then(
           (r) => {
             if (my !== seq.current) return;
-            if (r.result === 'found') setLookup({ state: 'found', match: r.match, shared: r.shared });
-            else if (r.result === 'active') onActive(r.job);
+            if (r.result === 'found') setLookup({ state: 'found', match: r.match, shared: r.shared, others: r.others, total: r.othersTotal, asked: { target, domain, custom } });
+            else if (r.result === 'active') {
+              onActive(r.job);
+              if (focusResult.current) {
+                focusResult.current = false;
+                focusSoon('.ext-status');
+              }
+            }
             else if (r.result === 'auth') onAuthLost();
             else setLookup({ state: r.result === 'error' ? 'error' : 'none' });
           },
@@ -547,6 +647,24 @@ function Ready({ view, onSelect, onStarted, onLoaded, onActive, onAuthLost, chan
   }, [videoId, source, target, domain, custom, lookupRun, onActive, onAuthLost]);
   // 换了选择：去掉“已不可用”的说明（重新查找时保留，原型 v8 shared-gone）
   useEffect(() => setGone(false), [videoId, source, target, domain, custom]);
+  // 点了“改用这个设置”：查完后焦点落到结果提示上（查找失败时等重试查完）
+  useEffect(() => {
+    if (!focusResult.current || lookup.state === 'pending' || lookup.state === 'error') return;
+    focusResult.current = false;
+    focusEl(document.getElementById('o-result') ?? document.getElementById('o-none-step'));
+  }, [lookup]);
+  /** 改用列表里那一行的设置：只改这一次面板上的选择，不改设置里的默认值；再照常查一次（PROTO-001-v29） */
+  const switchTo = (v: OtherVersion) => {
+    movedCtx.clear();
+    setSource(v.switch_source);
+    setTarget(v.target_language);
+    setDomain(v.domain.id);
+    if (v.domain.id === 'custom') setCustom(v.domain.custom_text ?? '');
+    setMore(false);
+    setOpen(false);
+    focusResult.current = true;
+    setLookupRun((n) => n + 1);
+  };
   const loadVersion = async (v: SavedVersion) => {
     const shared = v.origin === 'shared';
     setLoading(true);
@@ -616,6 +734,18 @@ function Ready({ view, onSelect, onStarted, onLoaded, onActive, onAuthLost, chan
   // 显示别人共享的那一份：自己没有，或自己有部分时点了“改用这份”
   const showShared = !!sharedFound && (!own || useShared);
   const found = showShared ? null : own;
+  // 你自己其他设置的字幕（ISS-258，PROTO-001-v29）：情况 A 列表在领域下面、同目标语言那一行是主按钮；B 最下面收起的一行；C 在共享那一块下面展开
+  const res = lookup.state === 'found' ? lookup : lookup.state === 'pending' ? (lookup.prev ?? null) : null;
+  const rows = otherRows(res, lang);
+  const primaryRow = lookup.state === 'found' ? (rows.find((r) => r.v.target_language.toLowerCase() === lookup.asked.target.toLowerCase()) ?? null) : null;
+  const othersBox = (primary: OtherRow | null, disabled: boolean) => (
+    <section className={`o-box${primary ? ' o-strong' : ''}${disabled ? ' o-busy' : ''}`} id="o-box" aria-labelledby="o-title" aria-busy={disabled || undefined}>
+      <p className="o-title" id="o-title">
+        {t('popup.others.title')}
+      </p>
+      <OthersList rows={rows} total={res?.total ?? 0} primary={primary} disabled={disabled} more={more} onMore={() => setMore((m) => !m)} onUse={switchTo} />
+    </section>
+  );
   const cont = found ? continueState(found, current, !!reason) : 'no';
   // 共享者还在生成的那份也可以补（F11.3 第四节“复制时共享者正在接着做”；独立审查低 4）：按部分字幕判断
   const contShared = sharedFound ? continueState(asPartial(sharedFound), current, !!reason) : 'no';
@@ -674,6 +804,7 @@ function Ready({ view, onSelect, onStarted, onLoaded, onActive, onAuthLost, chan
       )}
       {lookup.state === 'pending' ? (
         <>
+          {rows.length > 0 && othersBox(null, true)}
           <Notice role="status">{t('popup.saved.lookup')}</Notice>
           <Notice>{t('popup.cost')}</Notice>
           <Button variant="primary fullwidth" disabled>
@@ -702,13 +833,13 @@ function Ready({ view, onSelect, onStarted, onLoaded, onActive, onAuthLost, chan
             </Notice>
           )}
           {isComplete(sharedFound) ? (
-            <Notice role="status">{t('popup.shared.foundComplete', { meta: savedMeta(t, lang, sharedFound) })}</Notice>
+            <ResultNotice>{t('popup.shared.foundComplete', { meta: savedMeta(t, lang, sharedFound) })}</ResultNotice>
           ) : (
-            <Notice role="status">
+            <ResultNotice>
               {t('popup.shared.foundPartial', { meta: savedMeta(t, lang, sharedFound) })}
               <CovLine v={sharedFound} />
               {contShared === 'ok' && <span className="small muted">{t('popup.shared.continueNote')}</span>}
-            </Notice>
+            </ResultNotice>
           )}
           {contShared === 'diff' && <Notice role="status">{t('popup.saved.continueSourceDiff', { source: kindName(sharedFound.source_kind), other: kindName(current) })}</Notice>}
           {loading && <Notice role="status">{t('popup.saved.loading')}</Notice>}
@@ -755,6 +886,8 @@ function Ready({ view, onSelect, onStarted, onLoaded, onActive, onAuthLost, chan
             </Button>
           )}
           {startNotes}
+          {/* 情况 C：你自己其他设置的字幕直接展开（从情况 B 点了“改用这份”时只有“返回”，不列） */}
+          {!own && rows.length > 0 && othersBox(null, false)}
         </>
       ) : found ? (
         <>
@@ -764,9 +897,9 @@ function Ready({ view, onSelect, onStarted, onLoaded, onActive, onAuthLost, chan
             </Notice>
           )}
           {isComplete(found) ? (
-            <Notice role="status">{t('popup.saved.foundComplete', { meta: savedMeta(t, lang, found) })}</Notice>
+            <ResultNotice>{t('popup.saved.foundComplete', { meta: savedMeta(t, lang, found) })}</ResultNotice>
           ) : (
-            <Notice role="status">
+            <ResultNotice>
               {t(partialKey('popup.saved.found', found.stopped, found.untranslated_cues), { meta: savedMeta(t, lang, found), m: found.total_cues, k: found.untranslated_cues })}
               {found.untranslated_cues > 0 && <RefusedNote n={found.refused_cues} />}
               {cont === 'ok' && (
@@ -775,7 +908,7 @@ function Ready({ view, onSelect, onStarted, onLoaded, onActive, onAuthLost, chan
                   <span className="small muted">{t('popup.saved.continueNote')}</span>
                 </>
               )}
-            </Notice>
+            </ResultNotice>
           )}
           {cont === 'diff' && <Notice role="status">{t('popup.saved.continueSourceDiff', { source: kindName(found.source_kind), other: kindName(current) })}</Notice>}
           {loading && <Notice role="status">{t('popup.saved.loading')}</Notice>}
@@ -826,12 +959,30 @@ function Ready({ view, onSelect, onStarted, onLoaded, onActive, onAuthLost, chan
             </div>
           )}
           {startNotes}
+          {/* 情况 B：最下面多一行，点“查看”是同样的列表 */}
+          {rows.length > 0 && (
+            <>
+              <div className="o-line" id="o-line">
+                <span>{othersLine(t, lang, res?.total ?? 0)}</span>
+                <Button variant="small" id="o-toggle" aria-expanded={open} aria-controls="o-list" onClick={() => setOpen((o) => !o)}>
+                  {open ? t('popup.others.less') : t('popup.others.view')}
+                </Button>
+              </div>
+              {open && (
+                <div className="o-box o-inline">
+                  <OthersList rows={rows} total={res?.total ?? 0} primary={null} disabled={false} more={more} onMore={() => setMore((m) => !m)} onUse={switchTo} />
+                </div>
+              )}
+            </>
+          )}
         </>
       ) : (
         <>
+          {/* 情况 A：列表在领域（和描述框）下面、来源一行上面；同目标语言的那一行是主按钮，“开始翻译”降为次按钮（Q5） */}
+          {rows.length > 0 && othersBox(primaryRow, false)}
           {noLang && (
             <>
-              <div className="source-step">
+              <div className="source-step" id="o-none-step">
                 <Icon name="close" /> {t('popup.pathNoLang')}
               </div>
               <Notice tone="warn" role="status">
@@ -841,7 +992,7 @@ function Ready({ view, onSelect, onStarted, onLoaded, onActive, onAuthLost, chan
           )}
           {probe && !reason && !noLang && (
             <>
-              <div className="source-step active">
+              <div className="source-step active" id="o-none-step">
                 <Icon name="check" /> {human ? t('popup.pathHuman') : xauto ? t('popup.pathXAuto') : t('popup.pathAudio')}
               </div>
               {human ? (
@@ -865,7 +1016,13 @@ function Ready({ view, onSelect, onStarted, onLoaded, onActive, onAuthLost, chan
           )}
           {startNotes}
           <Notice>{t('popup.cost')}</Notice>
-          <Button variant="primary fullwidth" disabled={!canStart || !!activeJob} onClick={() => void start()}>
+          {/* 开始不了时不提醒（README 第五节 3） */}
+          {rows.length > 0 && canStart && !activeJob && (
+            <p className="small o-start-note" id="o-start-note">
+              {t('popup.others.startNote')}
+            </p>
+          )}
+          <Button variant={primaryRow ? 'fullwidth' : 'primary fullwidth'} disabled={!canStart || !!activeJob} onClick={() => void start()}>
             {t('popup.start')}
           </Button>
         </>

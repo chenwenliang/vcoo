@@ -64,7 +64,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "dc6d79864c03471e",
+            "request_id": "df8c96f83b93433d",
             "retryable": false
           }
         },
@@ -83,7 +83,7 @@
               "menu": "config"
             },
             "message": "admin.forbidden",
-            "request_id": "f88d3e06e0c04476",
+            "request_id": "28030a2085f74293",
             "retryable": false
           }
         },
@@ -98,7 +98,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "f7ae501e25dd49fa",
+            "request_id": "57aa580f06524702",
             "retryable": false
           }
         },
@@ -117,7 +117,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "2a1a9b99be4248be",
+            "request_id": "164e360acb554d15",
             "retryable": false
           }
         }
@@ -252,7 +252,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "7e480b23d77047a1",
+            "request_id": "9e31f1e3be3a4ee4",
             "retryable": false
           }
         },
@@ -269,7 +269,7 @@
               "menu": "usage"
             },
             "message": "admin.forbidden",
-            "request_id": "1a225d43b10b4dd6",
+            "request_id": "453194696ab64fe4",
             "retryable": false
           }
         },
@@ -284,7 +284,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "f0ea210cf83f4acb",
+            "request_id": "51dc77ddc268484b",
             "retryable": false
           }
         },
@@ -301,7 +301,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "3338c92b79ab4ea1",
+            "request_id": "7d6e9814f4874525",
             "retryable": false
           }
         },
@@ -320,7 +320,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "53020358de124b50",
+            "request_id": "7d9f08b6ad974e1d",
             "retryable": false
           }
         }
@@ -352,7 +352,7 @@
               "menu": "release"
             },
             "message": "admin.forbidden",
-            "request_id": "71bf20dc78be423b",
+            "request_id": "c1556720de2943b5",
             "retryable": false
           }
         },
@@ -367,7 +367,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "4d340e63b0484231",
+            "request_id": "338e2c44a2894675",
             "retryable": false
           }
         },
@@ -382,7 +382,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "08015bc8637a4e7d",
+            "request_id": "0a1108db90b84f08",
             "retryable": false
           }
         }
@@ -391,7 +391,7 @@
     "DELETE /api/v1/admin/roles/{role_id}": {
       "成功": {
         "环境": "模拟",
-        "来自测试": "tests/test_admin_perm.py::test_roles_rules",
+        "来自测试": "tests/test_admin_perm.py::test_delete_role_while_assigning",
         "路径": "/api/v1/admin/roles/rol_示例1",
         "查询参数": {
           "version": "1"
@@ -416,7 +416,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "e277199ed1784169",
+            "request_id": "fa709122531948e0",
             "retryable": false
           }
         },
@@ -433,7 +433,7 @@
               "menu": "perm"
             },
             "message": "admin.forbidden",
-            "request_id": "74f9a5b07d3746cd",
+            "request_id": "1dcfdee715ba42d4",
             "retryable": false
           }
         },
@@ -450,13 +450,13 @@
             "code": "admin.out_of_scope",
             "details": {},
             "message": "admin.out_of_scope",
-            "request_id": "1a84e81924154f9f",
+            "request_id": "4f0d12ae58ff4a7e",
             "retryable": false
           }
         },
         "admin.role_in_use": {
           "环境": "模拟",
-          "来自测试": "tests/test_admin_perm.py::test_delete_role_while_assigning",
+          "来自测试": "tests/test_admin_perm.py::test_roles_rules",
           "路径": "/api/v1/admin/roles/rol_示例1",
           "查询参数": {
             "version": "1"
@@ -471,7 +471,7 @@
               ]
             },
             "message": "admin.role_in_use",
-            "request_id": "baa2741d024d4f7c",
+            "request_id": "8fb53296991249fe",
             "retryable": false
           }
         },
@@ -488,7 +488,7 @@
             "code": "admin.role_locked",
             "details": {},
             "message": "admin.role_locked",
-            "request_id": "c80ed25d0757466a",
+            "request_id": "39a22131450c4a52",
             "retryable": false
           }
         },
@@ -503,7 +503,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "0a33b2eb2a974e81",
+            "request_id": "c56dd4d0916243f8",
             "retryable": false
           }
         },
@@ -520,7 +520,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "744afcdbed264056",
+            "request_id": "ef86de5f417a4900",
             "retryable": false
           }
         },
@@ -539,7 +539,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "b10b27211eb9419d",
+            "request_id": "fe376557366344cc",
             "retryable": false
           }
         }
@@ -557,11 +557,11 @@
           "items": [
             {
               "account": "admin",
-              "created_at": "2026-11-23T13:18:22.393183+09:00",
+              "created_at": "2026-12-20T15:15:20.628253+09:00",
               "disabled": false,
               "display_name": "",
               "id": "adm_示例1",
-              "last_login_at": "2026-11-23T13:18:22.572203+09:00",
+              "last_login_at": "2026-12-20T15:15:20.792443+09:00",
               "must_change_password": false,
               "roles": [
                 {
@@ -589,7 +589,7 @@
               "menu": "perm"
             },
             "message": "admin.forbidden",
-            "request_id": "0b6e643e674c47dc",
+            "request_id": "7e65a33c4c4640f8",
             "retryable": false
           }
         },
@@ -604,7 +604,7 @@
             "code": "admin.password_change_required",
             "details": {},
             "message": "admin.password_change_required",
-            "request_id": "1278c678876d4b1a",
+            "request_id": "01b73b523375454f",
             "retryable": false
           }
         },
@@ -619,7 +619,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "c86b68a290344460",
+            "request_id": "ce8ef065a6b44b6b",
             "retryable": false
           }
         }
@@ -651,7 +651,7 @@
               "account": "admin",
               "action": "role_save",
               "admin_id": "adm_示例1",
-              "created_at": "2026-11-23T13:20:11.774188+09:00",
+              "created_at": "2026-12-20T15:17:19.138222+09:00",
               "id": 3,
               "result": "ok",
               "target_id": "rol_示例2",
@@ -681,7 +681,7 @@
               "menu": "audit"
             },
             "message": "admin.forbidden",
-            "request_id": "5e086b198b0a4e41",
+            "request_id": "106f472a2637485d",
             "retryable": false
           }
         },
@@ -696,7 +696,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "a44bc1ef7e454ae4",
+            "request_id": "6fc940067b004c2f",
             "retryable": false
           }
         },
@@ -717,7 +717,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "882598baf24846b0",
+            "request_id": "020334ee80cc4693",
             "retryable": false
           }
         }
@@ -733,7 +733,7 @@
         "状态码": 200,
         "回答": {
           "captcha_id": "cap_示例1",
-          "image": "<省略，共 5374 个字符>"
+          "image": "<省略，共 4774 个字符>"
         }
       },
       "错误": {}
@@ -799,7 +799,7 @@
               "menu": "config"
             },
             "message": "admin.forbidden",
-            "request_id": "5142617a658645ed",
+            "request_id": "5f27b8a6b1a946c3",
             "retryable": false
           }
         },
@@ -814,7 +814,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "1b512c5638ba4529",
+            "request_id": "d8ca79e3e263439a",
             "retryable": false
           }
         }
@@ -852,7 +852,7 @@
               "menu": "content"
             },
             "message": "admin.forbidden",
-            "request_id": "d0e638adf2ac4c00",
+            "request_id": "f3ad8e4d79f44ac2",
             "retryable": false
           }
         },
@@ -867,7 +867,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "4f665f466d6f4ff3",
+            "request_id": "b87904bdf94249d3",
             "retryable": false
           }
         }
@@ -885,7 +885,7 @@
           "lines": 3,
           "loads_since": null,
           "version": {
-            "created_at": "2026-11-23T13:19:13.581738+09:00",
+            "created_at": "2026-12-20T15:16:23.050854+09:00",
             "detected_source_language": null,
             "id": "sub_示例1",
             "kind": "private",
@@ -897,11 +897,11 @@
             "source_language": "en",
             "status": "partial",
             "target_language": "zh-Hans",
-            "updated_at": "2026-11-23T13:19:13.581738+09:00",
+            "updated_at": "2026-12-20T15:16:23.050854+09:00",
             "video_id": "vid_示例2"
           },
           "video": {
-            "canonical_url": "https://www.youtube.com/watch?v=la5kljytyl4",
+            "canonical_url": "https://www.youtube.com/watch?v=7nr4acr2yep",
             "cover_url": null,
             "duration_ms": 600000,
             "id": "vid_示例2",
@@ -924,7 +924,7 @@
               "menu": "content"
             },
             "message": "admin.forbidden",
-            "request_id": "536be179e75646cb",
+            "request_id": "f9db3a349b7c4a60",
             "retryable": false
           }
         },
@@ -939,7 +939,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "8d07abd887534cbb",
+            "request_id": "128455640ebd4e72",
             "retryable": false
           }
         },
@@ -954,7 +954,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "79aa943b61594a76",
+            "request_id": "60ab8509853f4c3f",
             "retryable": false
           }
         }
@@ -997,7 +997,7 @@
               "menu": "content"
             },
             "message": "admin.forbidden",
-            "request_id": "1b75e98e67cf4fcf",
+            "request_id": "2cf4a69ebb954200",
             "retryable": false
           }
         },
@@ -1012,7 +1012,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "b708be8318c34a9b",
+            "request_id": "58bbcffd0c0341e3",
             "retryable": false
           }
         },
@@ -1027,7 +1027,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "06133cf40dd349c3",
+            "request_id": "08bec0aa73184a11",
             "retryable": false
           }
         }
@@ -1050,13 +1050,13 @@
             {
               "complete": false,
               "public_at": null,
-              "updated_at": "2026-11-23T13:19:10.969031+09:00",
+              "updated_at": "2026-12-20T15:16:20.141835+09:00",
               "version_ids": [
                 "sub_示例2"
               ],
               "versions": 1,
               "video": {
-                "canonical_url": "https://www.youtube.com/watch?v=guoiupdkusj",
+                "canonical_url": "https://www.youtube.com/watch?v=acgnoh537ao",
                 "cover_url": null,
                 "duration_ms": 600000,
                 "id": "vid_示例1",
@@ -1085,7 +1085,7 @@
               "menu": "content"
             },
             "message": "admin.forbidden",
-            "request_id": "efb7759eef0941bc",
+            "request_id": "be0cfb83ef6e467f",
             "retryable": false
           }
         },
@@ -1100,7 +1100,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "bc50ce2cfbac4760",
+            "request_id": "4f3483eef1e54794",
             "retryable": false
           }
         },
@@ -1121,7 +1121,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "098aa0b070fc457d",
+            "request_id": "114b922539274cd3",
             "retryable": false
           }
         }
@@ -1142,7 +1142,7 @@
           "total": 1,
           "versions": [
             {
-              "created_at": "2026-11-23T13:38:33.832166+09:00",
+              "created_at": "2026-12-20T15:31:40.095748+09:00",
               "detected_source_language": null,
               "id": "sub_示例2",
               "kind": "public",
@@ -1150,16 +1150,16 @@
               "owner_email": null,
               "owner_id": null,
               "percent": 100,
-              "public_at": "2026-11-23T13:38:33.902235+09:00",
+              "public_at": "2026-12-20T15:31:40.166695+09:00",
               "source_language": "en",
               "status": "complete",
               "target_language": "zh-Hans",
-              "updated_at": "2026-11-23T13:38:33.864589+09:00",
+              "updated_at": "2026-12-20T15:31:40.133525+09:00",
               "video_id": "vid_示例1"
             }
           ],
           "video": {
-            "canonical_url": "https://www.youtube.com/watch?v=2vp6nrlnbuj",
+            "canonical_url": "https://www.youtube.com/watch?v=yi5b4mwwlik",
             "cover_url": null,
             "duration_ms": 600000,
             "id": "vid_示例1",
@@ -1182,7 +1182,7 @@
               "menu": "content"
             },
             "message": "admin.forbidden",
-            "request_id": "5575d1800e904aaa",
+            "request_id": "0fbd155ac4834700",
             "retryable": false
           }
         },
@@ -1197,7 +1197,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "55601bbb353248a6",
+            "request_id": "c5ddd84bd72a4ab4",
             "retryable": false
           }
         },
@@ -1212,7 +1212,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "9ae5e7a044684f9a",
+            "request_id": "5d504b507eb9469a",
             "retryable": false
           }
         }
@@ -1238,7 +1238,7 @@
                 }
               ],
               "size": 0,
-              "start": "2026-09-21"
+              "start": "2026-10-18"
             },
             {
               "cells": [
@@ -1250,18 +1250,18 @@
                 }
               ],
               "size": 0,
-              "start": "2026-09-28"
+              "start": "2026-10-25"
             }
           ],
           "cover_cur": "none",
           "cover_prev": "none",
           "cur": [
-            "2026-10-24",
-            "2026-11-22"
+            "2026-11-20",
+            "2026-12-19"
           ],
           "dates": [
-            "2026-10-24",
-            "2026-10-25"
+            "2026-11-20",
+            "2026-11-21"
           ],
           "days": 30,
           "dist": {
@@ -2009,12 +2009,12 @@
               30
             ],
             "rec_days": 0,
-            "rec_start": "2026-11-23",
+            "rec_start": "2026-12-20",
             "small_n": 20,
             "timezone": "Asia/Shanghai",
             "top_n": 20,
             "usd_to_cny": 6.6927,
-            "yesterday": "2026-11-22"
+            "yesterday": "2026-12-19"
           },
           "options": {
             "channel": [],
@@ -2032,12 +2032,12 @@
             ]
           },
           "prev": [
-            "2026-09-24",
-            "2026-10-23"
+            "2026-10-21",
+            "2026-11-19"
           ],
           "prev_dates": [
-            "2026-09-24",
-            "2026-09-25"
+            "2026-10-21",
+            "2026-10-22"
           ],
           "series": {
             "dau": [
@@ -2098,7 +2098,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2111,7 +2111,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2124,7 +2124,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2137,7 +2137,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2154,7 +2154,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2171,7 +2171,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2186,7 +2186,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2214,7 +2214,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2227,7 +2227,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2246,7 +2246,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2335,7 +2335,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2465,7 +2465,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2482,7 +2482,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2516,7 +2516,7 @@
               "has_delta": false,
               "notes": [
                 {
-                  "d": "2026-11-23",
+                  "d": "2026-12-20",
                   "k": "rec"
                 }
               ],
@@ -2653,7 +2653,7 @@
               "menu": "dashboard"
             },
             "message": "admin.forbidden",
-            "request_id": "04ab6e472e974eee",
+            "request_id": "1f32983a3c8b4a1c",
             "retryable": false
           }
         },
@@ -2668,7 +2668,7 @@
             "code": "admin.password_change_required",
             "details": {},
             "message": "admin.password_change_required",
-            "request_id": "cc84072f26024b06",
+            "request_id": "af0d1b4dd73e411b",
             "retryable": false
           }
         },
@@ -2683,7 +2683,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "7a0502929ae34b30",
+            "request_id": "c982fa4a3fcd47a1",
             "retryable": false
           }
         },
@@ -2704,7 +2704,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "902ea9ed103f4a2e",
+            "request_id": "a9d0e15869fd405b",
             "retryable": false
           }
         }
@@ -3583,7 +3583,7 @@
               "menu": "dashboard"
             },
             "message": "admin.forbidden",
-            "request_id": "1b7cbc0866db4dd1",
+            "request_id": "a40ee9edcb94458e",
             "retryable": false
           }
         },
@@ -3598,7 +3598,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "e18eb4fe3a4c4a33",
+            "request_id": "0f9c0338f83b4931",
             "retryable": false
           }
         },
@@ -3618,7 +3618,7 @@
               "field": "to"
             },
             "message": "request.invalid",
-            "request_id": "316fab6e93bc4712",
+            "request_id": "8703f34df8b14cd5",
             "retryable": false
           }
         }
@@ -3663,7 +3663,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "1d6534a2075f4306",
+            "request_id": "43d934f75bed4b05",
             "retryable": false
           }
         },
@@ -3678,7 +3678,7 @@
             "code": "request.csrf_failed",
             "details": {},
             "message": "request.csrf_failed",
-            "request_id": "1427a18415ee44f4",
+            "request_id": "069d160011ac47e6",
             "retryable": false
           }
         }
@@ -3724,7 +3724,7 @@
               "protocol": "openai_compatible",
               "purpose": "asr",
               "tag": "usable",
-              "updated_at": "2026-11-23T13:19:58.082948+09:00",
+              "updated_at": "2026-12-20T15:17:06.349032+09:00",
               "version": 1
             },
             {
@@ -3741,7 +3741,7 @@
               "protocol": "openai_compatible",
               "purpose": "asr",
               "tag": "recommended",
-              "updated_at": "2026-11-23T13:19:58.082948+09:00",
+              "updated_at": "2026-12-20T15:17:06.349032+09:00",
               "version": 1
             }
           ],
@@ -3779,7 +3779,7 @@
               "menu": "models"
             },
             "message": "admin.forbidden",
-            "request_id": "5bb8dbdd8811478c",
+            "request_id": "dc9f344b17ed4f7c",
             "retryable": false
           }
         },
@@ -3794,7 +3794,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "b2ab89bec63a4125",
+            "request_id": "4781391caa1f4a30",
             "retryable": false
           }
         },
@@ -3809,7 +3809,7 @@
             "code": "request.csrf_failed",
             "details": {},
             "message": "request.csrf_failed",
-            "request_id": "5f3326bf8917443c",
+            "request_id": "2414129fad1844c7",
             "retryable": false
           }
         }
@@ -3829,17 +3829,17 @@
           "alerts": [],
           "audio_days": [
             {
-              "day": "2026-11-17",
+              "day": "2026-12-14",
               "opus": 0,
               "wav": 0
             },
             {
-              "day": "2026-11-18",
+              "day": "2026-12-15",
               "opus": 0,
               "wav": 0
             }
           ],
-          "end": "2026-11-23T13:43:00+09:00",
+          "end": "2026-12-20T15:37:00+09:00",
           "has_data": true,
           "history": [],
           "inflight": {
@@ -3848,7 +3848,7 @@
             "n": 0
           },
           "levels": {},
-          "now": "2026-11-23T13:43:29.626031+09:00",
+          "now": "2026-12-20T15:37:30.281631+09:00",
           "recipients": 0,
           "rules": {
             "api95": [
@@ -3898,8 +3898,8 @@
               null
             ],
             "labels": [
-              "2026-11-23T12:44:00+09:00",
-              "2026-11-23T12:45:00+09:00"
+              "2026-12-20T14:38:00+09:00",
+              "2026-12-20T14:39:00+09:00"
             ],
             "push": [
               null,
@@ -3964,13 +3964,13 @@
             ]
           },
           "workers": {
-            "ago_s": 1.422857,
+            "ago_s": 1.142511,
             "dead_s": 30,
             "every_s": 5,
             "state": "ok",
             "workers": [
               {
-                "ago_s": 1.422857,
+                "ago_s": 1.142511,
                 "host": "h1",
                 "id": "h1:1:a",
                 "inflight": null,
@@ -4005,7 +4005,7 @@
               "menu": "ops"
             },
             "message": "admin.forbidden",
-            "request_id": "11712282aa08406b",
+            "request_id": "0cdab7540f5c4c5f",
             "retryable": false
           }
         },
@@ -4020,7 +4020,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "797c1903c57e4a58",
+            "request_id": "bd82594529034beb",
             "retryable": false
           }
         },
@@ -4041,7 +4041,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "cffffc2043994230",
+            "request_id": "004cb0a69f9f4bd1",
             "retryable": false
           }
         }
@@ -4065,7 +4065,7 @@
               "mail": {},
               "peak": {},
               "peak_level": "alarm",
-              "started_at": "2026-11-23T13:43:29.695090+09:00",
+              "started_at": "2026-12-20T15:37:30.321008+09:00",
               "value": {
                 "state": "none"
               }
@@ -4080,7 +4080,7 @@
                 "v": 0.2
               },
               "peak_level": "warn",
-              "started_at": "2026-11-23T13:43:29.694012+09:00",
+              "started_at": "2026-12-20T15:37:30.320372+09:00",
               "value": {
                 "th": 0.15,
                 "v": 0.2
@@ -4105,7 +4105,7 @@
               "menu": "ops"
             },
             "message": "admin.forbidden",
-            "request_id": "c71165262a3f48f7",
+            "request_id": "23d5b0074bc7422d",
             "retryable": false
           }
         },
@@ -4120,7 +4120,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "c8be6ef628cf45be",
+            "request_id": "c8bca04270534d2c",
             "retryable": false
           }
         }
@@ -4257,7 +4257,7 @@
               "menu": "usage"
             },
             "message": "admin.forbidden",
-            "request_id": "1d9185866ae44036",
+            "request_id": "00e0d6f991aa44e4",
             "retryable": false
           }
         },
@@ -4272,7 +4272,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "61f66c705ec64b3b",
+            "request_id": "b9fa696dbbdc4641",
             "retryable": false
           }
         }
@@ -4340,7 +4340,7 @@
               "menu": "release"
             },
             "message": "admin.forbidden",
-            "request_id": "8f14eeb53f414fc0",
+            "request_id": "480ab22efe0f4a73",
             "retryable": false
           }
         },
@@ -4355,7 +4355,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "cced98a8323b4bdb",
+            "request_id": "0c44e9d5b0ee4430",
             "retryable": false
           }
         }
@@ -4375,7 +4375,7 @@
               "admins": [
                 "admin"
               ],
-              "created_at": "2026-11-23T13:18:25.207796+09:00",
+              "created_at": "2026-12-20T15:15:23.368061+09:00",
               "id": "rol_示例1",
               "is_super": true,
               "menus": [
@@ -4405,7 +4405,7 @@
               "menu": "perm"
             },
             "message": "admin.forbidden",
-            "request_id": "3377bf3ed8754e3a",
+            "request_id": "34fa4e516661486b",
             "retryable": false
           }
         },
@@ -4420,7 +4420,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "b329000917744d10",
+            "request_id": "1e57bd4098e54eb5",
             "retryable": false
           }
         }
@@ -4466,7 +4466,7 @@
             "code": "request.csrf_failed",
             "details": {},
             "message": "request.csrf_failed",
-            "request_id": "e25b6f0aaecb4cb0",
+            "request_id": "20fd191fbc364116",
             "retryable": false
           }
         }
@@ -4550,7 +4550,7 @@
               "menu": "usage"
             },
             "message": "admin.forbidden",
-            "request_id": "331ffee27e9b4561",
+            "request_id": "628e8cf72d384e8b",
             "retryable": false
           }
         },
@@ -4565,7 +4565,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "ae66087f12944223",
+            "request_id": "7512454d7f1f44f3",
             "retryable": false
           }
         },
@@ -4580,7 +4580,7 @@
             "code": "request.csrf_failed",
             "details": {},
             "message": "request.csrf_failed",
-            "request_id": "65087c0e22184411",
+            "request_id": "a7162c93b2854699",
             "retryable": false
           }
         },
@@ -4601,7 +4601,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "cd93842fcfff4cd7",
+            "request_id": "5d97ef7934cc4d2e",
             "retryable": false
           }
         }
@@ -4618,7 +4618,7 @@
         "回答": {
           "items": [
             {
-              "created_at": "2026-11-23T13:21:20.322793+09:00",
+              "created_at": "2026-12-20T15:18:22.887558+09:00",
               "email": "user1@example.com",
               "id": "usr_示例1",
               "last_used_day": null,
@@ -4659,7 +4659,7 @@
               "menu": "users"
             },
             "message": "admin.forbidden",
-            "request_id": "693c5a0634804dfd",
+            "request_id": "5787652b444b4b24",
             "retryable": false
           }
         },
@@ -4674,7 +4674,7 @@
             "code": "admin.password_change_required",
             "details": {},
             "message": "admin.password_change_required",
-            "request_id": "a4500fbfd65b46ba",
+            "request_id": "429b241b241d451b",
             "retryable": false
           }
         },
@@ -4689,7 +4689,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "c42bf27018684ce6",
+            "request_id": "1f9f20d5ef9d421e",
             "retryable": false
           }
         },
@@ -4710,7 +4710,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "1834626305ec42fb",
+            "request_id": "5b276d33e33e4807",
             "retryable": false
           }
         }
@@ -4734,10 +4734,10 @@
             },
             "browser_language": "fr-FR",
             "country": "JP",
-            "created_at": "2026-11-23T13:21:19.741683+09:00",
+            "created_at": "2026-12-20T15:18:22.300232+09:00",
             "email": "user1@example.com",
             "extension_sessions": 0,
-            "first_generation_at": "2026-11-23T13:21:19.802380+09:00",
+            "first_generation_at": "2026-12-20T15:18:22.356417+09:00",
             "id": "usr_示例1",
             "last_used_day": "2026-10-22",
             "models": [
@@ -4766,7 +4766,7 @@
             "signup_via": null,
             "status": "active",
             "subtitles": 3,
-            "terms_version": "1.1",
+            "terms_version": "1.2",
             "ui_language": "zh",
             "web_sessions": 1
           }
@@ -4786,7 +4786,7 @@
               "menu": "users"
             },
             "message": "admin.forbidden",
-            "request_id": "5e106aef307344b5",
+            "request_id": "69fd100da9e24a1d",
             "retryable": false
           }
         },
@@ -4801,7 +4801,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "ff463ba30c644dc3",
+            "request_id": "fa1430cf81af4a2a",
             "retryable": false
           }
         },
@@ -4816,7 +4816,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "74fcf50c1c4d4d20",
+            "request_id": "37715168610a4acf",
             "retryable": false
           }
         }
@@ -4839,7 +4839,7 @@
         "回答": {
           "admin": {
             "account": "qnew",
-            "created_at": "2026-11-23T13:36:18.595585+09:00",
+            "created_at": "2026-12-20T15:29:41.668446+09:00",
             "disabled": false,
             "display_name": "",
             "id": "adm_示例2",
@@ -4874,7 +4874,7 @@
             "code": "admin.account_taken",
             "details": {},
             "message": "admin.account_taken",
-            "request_id": "5c6c7d93654040f8",
+            "request_id": "491197451c4b4a55",
             "retryable": false
           }
         },
@@ -4891,7 +4891,7 @@
               "menu": "perm"
             },
             "message": "admin.forbidden",
-            "request_id": "32c5ed06893c4c75",
+            "request_id": "74f24efc5ebd42f0",
             "retryable": false
           }
         },
@@ -4913,7 +4913,7 @@
             "code": "admin.out_of_scope",
             "details": {},
             "message": "admin.out_of_scope",
-            "request_id": "7a762725b0144daf",
+            "request_id": "fd6dc7ce01e04aec",
             "retryable": false
           }
         },
@@ -4928,7 +4928,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "62acfa99144b4af6",
+            "request_id": "1f3843cd397f4649",
             "retryable": false
           }
         },
@@ -4950,7 +4950,7 @@
             "code": "admin.super_only",
             "details": {},
             "message": "admin.super_only",
-            "request_id": "55c95ac8a95a433c",
+            "request_id": "166579790c84407b",
             "retryable": false
           }
         },
@@ -4972,7 +4972,7 @@
               "field": "role_ids"
             },
             "message": "角色不存在",
-            "request_id": "eb4481ed0c51470d",
+            "request_id": "3e9492e32eb447bb",
             "retryable": false
           }
         }
@@ -4990,7 +4990,7 @@
         "状态码": 200,
         "回答": {
           "account": "dis1",
-          "created_at": "2026-11-23T13:36:22.912413+09:00",
+          "created_at": "2026-12-20T15:29:45.426778+09:00",
           "disabled": true,
           "display_name": "dis1",
           "id": "adm_示例1",
@@ -5020,7 +5020,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "f92fb9cdedbe4520",
+            "request_id": "62d19d903e6b4c09",
             "retryable": false
           }
         },
@@ -5037,7 +5037,7 @@
               "menu": "perm"
             },
             "message": "admin.forbidden",
-            "request_id": "3be033a97d4349e2",
+            "request_id": "2e672b87004a4276",
             "retryable": false
           }
         },
@@ -5054,7 +5054,7 @@
             "code": "admin.self_disable",
             "details": {},
             "message": "admin.self_disable",
-            "request_id": "bbc7484583184108",
+            "request_id": "d5b65240f2374980",
             "retryable": false
           }
         },
@@ -5069,7 +5069,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "367ee1ac40fb4ac3",
+            "request_id": "bc4ff29e625f45f5",
             "retryable": false
           }
         },
@@ -5086,7 +5086,7 @@
             "code": "admin.super_only",
             "details": {},
             "message": "admin.super_only",
-            "request_id": "3cdb9fd665a34fda",
+            "request_id": "e3293e7893af4504",
             "retryable": false
           }
         },
@@ -5103,7 +5103,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "03544e3dbfd6456c",
+            "request_id": "10cfd6a8036a45f0",
             "retryable": false
           }
         },
@@ -5122,7 +5122,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "008c5a45d74c4106",
+            "request_id": "765167dd95954b97",
             "retryable": false
           }
         }
@@ -5140,7 +5140,7 @@
         "状态码": 200,
         "回答": {
           "account": "dis1",
-          "created_at": "2026-11-23T13:36:18.454860+09:00",
+          "created_at": "2026-12-20T15:29:41.557532+09:00",
           "disabled": false,
           "display_name": "dis1",
           "id": "adm_示例1",
@@ -5170,7 +5170,7 @@
               "menu": "perm"
             },
             "message": "admin.forbidden",
-            "request_id": "63cedb4a424f44df",
+            "request_id": "4180527303f14d69",
             "retryable": false
           }
         },
@@ -5185,7 +5185,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "f03c55cace854181",
+            "request_id": "3d53be47edd14f9a",
             "retryable": false
           }
         },
@@ -5202,7 +5202,7 @@
             "code": "admin.super_only",
             "details": {},
             "message": "admin.super_only",
-            "request_id": "65f83bad9f0f49d1",
+            "request_id": "74571697fded4b42",
             "retryable": false
           }
         },
@@ -5221,7 +5221,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "ff5b4a64b9bb406a",
+            "request_id": "d2993fadc3b64226",
             "retryable": false
           }
         }
@@ -5240,7 +5240,7 @@
         "回答": {
           "admin": {
             "account": "ops01",
-            "created_at": "2026-11-23T13:18:28.870103+09:00",
+            "created_at": "2026-12-20T15:15:26.984817+09:00",
             "disabled": false,
             "display_name": "",
             "id": "adm_示例1",
@@ -5272,7 +5272,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "eb11518e765745f0",
+            "request_id": "6f701110a76f4b18",
             "retryable": false
           }
         },
@@ -5289,7 +5289,7 @@
               "menu": "perm"
             },
             "message": "admin.forbidden",
-            "request_id": "0eb1bbaac42643d4",
+            "request_id": "4c76592041374a0f",
             "retryable": false
           }
         },
@@ -5306,7 +5306,7 @@
             "code": "admin.self_reset",
             "details": {},
             "message": "admin.self_reset",
-            "request_id": "ccfab43f8ab845da",
+            "request_id": "a7c39fb856114343",
             "retryable": false
           }
         },
@@ -5321,7 +5321,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "f656df1f61804f73",
+            "request_id": "6d4f642125464dad",
             "retryable": false
           }
         },
@@ -5338,7 +5338,7 @@
             "code": "admin.super_only",
             "details": {},
             "message": "admin.super_only",
-            "request_id": "78493b496465410f",
+            "request_id": "2387ecf6e6144fde",
             "retryable": false
           }
         },
@@ -5355,7 +5355,7 @@
             "code": "internal",
             "details": {},
             "message": "内部错误",
-            "request_id": "249a7a5560104f34",
+            "request_id": "e95009445bdd493c",
             "retryable": true
           }
         },
@@ -5374,7 +5374,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "3c5dd91e9c4343c7",
+            "request_id": "d601fc3a59fc4daf",
             "retryable": false
           }
         }
@@ -5445,7 +5445,7 @@
             "code": "admin.bad_credentials",
             "details": {},
             "message": "admin.bad_credentials",
-            "request_id": "f59d3ea14b0a4a4a",
+            "request_id": "d58b579bf5b64f40",
             "retryable": false
           }
         },
@@ -5465,7 +5465,7 @@
             "code": "admin.disabled",
             "details": {},
             "message": "admin.disabled",
-            "request_id": "9b2f32b93fcf4c73",
+            "request_id": "e055b1bdd85e4a8e",
             "retryable": false
           }
         },
@@ -5488,7 +5488,7 @@
               "retry_after_s": 899
             },
             "message": "admin.login_locked",
-            "request_id": "916635327baf4300",
+            "request_id": "7c83d3729a3c4776",
             "retryable": true
           }
         },
@@ -5508,7 +5508,7 @@
             "code": "auth.captcha_invalid",
             "details": {},
             "message": "auth.captcha_invalid",
-            "request_id": "023e8c29a102421a",
+            "request_id": "343015ff88c54806",
             "retryable": false
           }
         },
@@ -5527,10 +5527,10 @@
           "回答": {
             "code": "auth.rate_limited",
             "details": {
-              "retry_after_s": 2495
+              "retry_after_s": 2677
             },
             "message": "auth.rate_limited",
-            "request_id": "2e55fe5ff29c475c",
+            "request_id": "e0f8e57d04604d9e",
             "retryable": true
           }
         }
@@ -5572,7 +5572,7 @@
         "回答": {
           "code": null,
           "last_test": {
-            "at": "2026-11-23T04:18:55.693151Z",
+            "at": "2026-12-20T06:16:05.174881Z",
             "ok": true
           },
           "ok": true,
@@ -5603,7 +5603,7 @@
               "menu": "config"
             },
             "message": "admin.forbidden",
-            "request_id": "b4cbaf4e29e04e5b",
+            "request_id": "e424f74f38544eb1",
             "retryable": false
           }
         },
@@ -5629,7 +5629,7 @@
             "code": "admin.mail_host_blocked",
             "details": {},
             "message": "admin.mail_host_blocked",
-            "request_id": "43e7f5b5ca64419f",
+            "request_id": "af70298a615f4797",
             "retryable": false
           }
         },
@@ -5658,7 +5658,7 @@
               "reason": "changed"
             },
             "message": "admin.mail_password_required",
-            "request_id": "ec96ec6300b84054",
+            "request_id": "1958cdbee8d54b50",
             "retryable": false
           }
         },
@@ -5683,10 +5683,10 @@
           "回答": {
             "code": "admin.mail_test_limited",
             "details": {
-              "retry_after_s": 2462
+              "retry_after_s": 2632
             },
             "message": "admin.mail_test_limited",
-            "request_id": "89f47986492c45b9",
+            "request_id": "b879be1783c444bd",
             "retryable": true
           }
         },
@@ -5701,7 +5701,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "420c73f65f7e4ad2",
+            "request_id": "1877fc29f73940a8",
             "retryable": false
           }
         },
@@ -5729,7 +5729,7 @@
               "field": "to"
             },
             "message": "request.invalid",
-            "request_id": "1b876d7a55cb4b8c",
+            "request_id": "31b0050e74db44db",
             "retryable": false
           }
         }
@@ -5770,7 +5770,7 @@
               "menu": "content"
             },
             "message": "admin.forbidden",
-            "request_id": "5bf3ff361bdb4834",
+            "request_id": "154ee2204a67484a",
             "retryable": false
           }
         },
@@ -5785,8 +5785,27 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "7744ad2b50284597",
+            "request_id": "19e035482fed42b6",
             "retryable": false
+          }
+        },
+        "internal": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss233.py::test_r3_delete_while_preparing_gap[参数化]",
+          "路径": "/api/v1/admin/content/delete",
+          "查询参数": {},
+          "请求": {
+            "ids": [
+              "sub_示例1"
+            ]
+          },
+          "状态码": 500,
+          "回答": {
+            "code": "internal",
+            "details": {},
+            "message": "内部错误",
+            "request_id": "87a5ec571a374087",
+            "retryable": true
           }
         },
         "not_found": {
@@ -5805,7 +5824,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "d12e3e53e36e4ada",
+            "request_id": "7ca72995c9db41f4",
             "retryable": false
           },
           "说明": [
@@ -5827,7 +5846,7 @@
             "code": "request.csrf_failed",
             "details": {},
             "message": "request.csrf_failed",
-            "request_id": "52c14e39bf884025",
+            "request_id": "5a677911b8c94f60",
             "retryable": false
           }
         },
@@ -5848,7 +5867,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "f929e15315b747b7",
+            "request_id": "0e76fb9b747c4be1",
             "retryable": false
           }
         }
@@ -5899,7 +5918,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "97b6c15df5724715",
+            "request_id": "78ed29374d424322",
             "retryable": false
           }
         },
@@ -5920,7 +5939,7 @@
               "reason": "mix"
             },
             "message": "新密码不符合要求",
-            "request_id": "5e6a23d1218641c8",
+            "request_id": "2714230a07b64a5c",
             "retryable": false
           }
         }
@@ -5950,7 +5969,7 @@
             "code": "admin.password_change_required",
             "details": {},
             "message": "admin.password_change_required",
-            "request_id": "2eff4a8278b94ed8",
+            "request_id": "751403c350aa4728",
             "retryable": false
           }
         }
@@ -5989,7 +6008,7 @@
           "protocol": "gemini",
           "purpose": "translation",
           "tag": null,
-          "updated_at": "2026-11-23T13:19:43.701619+09:00",
+          "updated_at": "2026-12-20T15:16:52.229788+09:00",
           "version": 1
         }
       },
@@ -6007,7 +6026,7 @@
               "menu": "models"
             },
             "message": "admin.forbidden",
-            "request_id": "b7ec1b55d05b4be7",
+            "request_id": "5e97a88c0a9a4a94",
             "retryable": false
           }
         },
@@ -6033,7 +6052,7 @@
             "code": "admin.model_taken",
             "details": {},
             "message": "admin.model_taken",
-            "request_id": "11107f5f93a74d4a",
+            "request_id": "5e6e5c86597a4541",
             "retryable": false
           }
         },
@@ -6048,7 +6067,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "912c1b0afe4a4c4c",
+            "request_id": "820c696e425c4dac",
             "retryable": false
           }
         },
@@ -6074,7 +6093,7 @@
             "code": "admin.super_only",
             "details": {},
             "message": "admin.super_only",
-            "request_id": "08131a767c894e76",
+            "request_id": "e1f008374d014b17",
             "retryable": false
           }
         },
@@ -6104,7 +6123,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "f028be74662045f0",
+            "request_id": "4138a98fd9b64655",
             "retryable": false
           }
         }
@@ -6135,7 +6154,7 @@
           "protocol": "gemini",
           "purpose": "translation",
           "tag": null,
-          "updated_at": "2026-11-23T04:19:56.084680Z",
+          "updated_at": "2026-12-20T06:17:04.401615Z",
           "version": 2
         }
       },
@@ -6154,7 +6173,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "d786e7df62d74e2f",
+            "request_id": "3b27fd4e79c64d05",
             "retryable": false
           }
         },
@@ -6171,7 +6190,7 @@
               "menu": "models"
             },
             "message": "admin.forbidden",
-            "request_id": "a9fdd87de2724344",
+            "request_id": "fdaa51dacffb4104",
             "retryable": false
           }
         },
@@ -6189,7 +6208,7 @@
             "code": "admin.model_locked",
             "details": {},
             "message": "admin.model_locked",
-            "request_id": "9c41a31f12cd4b13",
+            "request_id": "7bf922d1493b4460",
             "retryable": false
           }
         },
@@ -6204,7 +6223,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "26c02ee849b84665",
+            "request_id": "5b295cb9e24c4957",
             "retryable": false
           }
         },
@@ -6222,7 +6241,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "e95b2b55f3ab4b1a",
+            "request_id": "6d0e01ab055a4596",
             "retryable": false
           }
         },
@@ -6242,7 +6261,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "0964cfd049704bdf",
+            "request_id": "6c4ea45cb6e0449c",
             "retryable": false
           }
         }
@@ -6277,7 +6296,7 @@
               "protocol": "openai_compatible",
               "purpose": "translation",
               "tag": null,
-              "updated_at": "2026-11-23T13:19:56.241778+09:00",
+              "updated_at": "2026-12-20T15:17:04.542566+09:00",
               "version": 1
             },
             {
@@ -6294,7 +6313,7 @@
               "protocol": "openai_compatible",
               "purpose": "translation",
               "tag": null,
-              "updated_at": "2026-11-23T04:19:56.643078Z",
+              "updated_at": "2026-12-20T06:17:04.860728Z",
               "version": 2
             }
           ]
@@ -6320,7 +6339,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "ced1461f5c954477",
+            "request_id": "ca2eb141b9634580",
             "retryable": false
           }
         },
@@ -6337,7 +6356,7 @@
               "menu": "models"
             },
             "message": "admin.forbidden",
-            "request_id": "ef49e79948c04b3f",
+            "request_id": "5c46095436a24ac0",
             "retryable": false
           }
         },
@@ -6352,7 +6371,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "441b2a22bd4c4377",
+            "request_id": "a18809e702964ceb",
             "retryable": false
           }
         },
@@ -6374,7 +6393,7 @@
               "field": "direction"
             },
             "message": "request.invalid",
-            "request_id": "b84a34b5e1464a8d",
+            "request_id": "f461ca1cfad2446d",
             "retryable": false
           }
         }
@@ -6519,7 +6538,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "0e6245760d6b4ddb",
+            "request_id": "cd195a151c6f485d",
             "retryable": false
           }
         },
@@ -6536,7 +6555,7 @@
               "menu": "usage"
             },
             "message": "admin.forbidden",
-            "request_id": "295fa269c44f4d3f",
+            "request_id": "0937c2f7ba294255",
             "retryable": false
           }
         },
@@ -6558,7 +6577,7 @@
             "code": "admin.price_taken",
             "details": {},
             "message": "admin.price_taken",
-            "request_id": "d39feadbb61e4d52",
+            "request_id": "9059cf4462a34737",
             "retryable": false
           }
         },
@@ -6573,7 +6592,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "1c43da1e76e04d24",
+            "request_id": "724b7457f93841fa",
             "retryable": false
           }
         },
@@ -6597,7 +6616,7 @@
               "field": "model"
             },
             "message": "request.invalid",
-            "request_id": "e897488f7c884ff9",
+            "request_id": "8aaa155e79db4cbc",
             "retryable": false
           }
         }
@@ -6741,7 +6760,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "f27af00647db475b",
+            "request_id": "61b12d52eafa46d1",
             "retryable": false
           }
         },
@@ -6758,7 +6777,7 @@
               "menu": "usage"
             },
             "message": "admin.forbidden",
-            "request_id": "06623b310a3e4806",
+            "request_id": "049d7dd497f24ebc",
             "retryable": false
           }
         },
@@ -6779,7 +6798,7 @@
             "code": "admin.price_fetch_expired",
             "details": {},
             "message": "admin.price_fetch_expired",
-            "request_id": "3828eab549d1497e",
+            "request_id": "625764f018e145f1",
             "retryable": false
           }
         },
@@ -6800,7 +6819,7 @@
             "code": "admin.price_odd",
             "details": {},
             "message": "admin.price_odd",
-            "request_id": "a70e55993cbb41f6",
+            "request_id": "576eb9cf12dc4df0",
             "retryable": false
           }
         },
@@ -6815,7 +6834,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "22e0c8f250964aa6",
+            "request_id": "c674c4026b7f4df2",
             "retryable": false
           }
         },
@@ -6839,7 +6858,7 @@
               "field": "price_ids"
             },
             "message": "request.invalid",
-            "request_id": "add1858e621049c2",
+            "request_id": "aaa05176c73241f9",
             "retryable": false
           }
         }
@@ -6884,7 +6903,7 @@
               "menu": "usage"
             },
             "message": "admin.forbidden",
-            "request_id": "59c83e93d9c04f0e",
+            "request_id": "4cad6d12c81f4463",
             "retryable": false
           }
         },
@@ -6899,7 +6918,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "eb5d4c53eb244b59",
+            "request_id": "2f167a26fe4c40d0",
             "retryable": false
           }
         }
@@ -6918,7 +6937,7 @@
         "状态码": 200,
         "回答": {
           "current_version": "0.2.0",
-          "sha256": "4ecf392b19e92ad8f0d5c86c9640fa75ef3c212202347e2bf467fad722650514",
+          "sha256": "5cc1bf518356dc777187ad61731c89d3e4553cbfd3b592fb451a6ec9fb8e1dac",
           "size_bytes": 984,
           "upload_id": "rel_示例1",
           "version": "0.3.0"
@@ -6938,7 +6957,7 @@
               "menu": "release"
             },
             "message": "admin.forbidden",
-            "request_id": "a4c0124a67fc4487",
+            "request_id": "0188b916617a4aa1",
             "retryable": false
           }
         },
@@ -6958,7 +6977,7 @@
               "reason": "no_key"
             },
             "message": "admin.release_invalid",
-            "request_id": "4f46b9e761284157",
+            "request_id": "c31fce73c6e14a96",
             "retryable": false
           }
         },
@@ -6976,7 +6995,7 @@
             "code": "admin.release_store_failed",
             "details": {},
             "message": "admin.release_store_failed",
-            "request_id": "8e80795dd7b54eff",
+            "request_id": "5aadda1420d049e6",
             "retryable": true
           }
         },
@@ -6991,7 +7010,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "aa5d1414da574904",
+            "request_id": "00a1324d63ef4ec3",
             "retryable": false
           }
         },
@@ -7009,7 +7028,7 @@
             "code": "request.too_large",
             "details": {},
             "message": "请求体过大",
-            "request_id": "788b6dd0ae7c445f",
+            "request_id": "5045785f6687488b",
             "retryable": false
           }
         }
@@ -7033,14 +7052,14 @@
         "回答": {
           "current": {
             "current": true,
-            "date": "2026-11-23",
+            "date": "2026-12-20",
             "downloads": 0,
             "notes": {
               "en": "English",
               "zh": "中文说明"
             },
             "published_by": "admin",
-            "sha256": "9fab8cbb756540e1a9560bc30bfd102150082a0c85978bc7602d6b3e83ff5ca6",
+            "sha256": "d80e7b2c0792c502ea226dea4c5ba39dc69a8216a0bfc3565ff13e8db3b18320",
             "size_bytes": 984,
             "version": "0.3.0"
           },
@@ -7048,14 +7067,14 @@
           "history": [
             {
               "current": true,
-              "date": "2026-11-23",
+              "date": "2026-12-20",
               "downloads": 0,
               "notes": {
                 "en": "English",
                 "zh": "中文说明"
               },
               "published_by": "admin",
-              "sha256": "9fab8cbb756540e1a9560bc30bfd102150082a0c85978bc7602d6b3e83ff5ca6",
+              "sha256": "d80e7b2c0792c502ea226dea4c5ba39dc69a8216a0bfc3565ff13e8db3b18320",
               "size_bytes": 984,
               "version": "0.3.0"
             },
@@ -7101,7 +7120,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "4337cc6822fd48be",
+            "request_id": "fcfc9f83349b4dc5",
             "retryable": false
           }
         },
@@ -7118,7 +7137,7 @@
               "menu": "release"
             },
             "message": "admin.forbidden",
-            "request_id": "0abf0f99185f445d",
+            "request_id": "37ae09de2383469d",
             "retryable": false
           }
         },
@@ -7143,7 +7162,7 @@
               "v": "0.3.0"
             },
             "message": "admin.release_invalid",
-            "request_id": "91f952c7e24b4257",
+            "request_id": "0a87cba3cd824d7e",
             "retryable": false
           }
         },
@@ -7165,7 +7184,7 @@
             "code": "admin.release_store_failed",
             "details": {},
             "message": "admin.release_store_failed",
-            "request_id": "a963bf7f85014115",
+            "request_id": "35140acaa8404a04",
             "retryable": true
           }
         },
@@ -7180,7 +7199,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "465f7145644a46f3",
+            "request_id": "3c65c8d109774275",
             "retryable": false
           }
         },
@@ -7202,7 +7221,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "6abe8f9380de46d8",
+            "request_id": "c066e264bbe14e02",
             "retryable": false
           }
         },
@@ -7225,7 +7244,7 @@
               "field": "notes"
             },
             "message": "request.invalid",
-            "request_id": "2b66cabcb2b2483c",
+            "request_id": "049dfc7246be4412",
             "retryable": false
           }
         }
@@ -7244,14 +7263,14 @@
         "回答": {
           "current": {
             "current": true,
-            "date": "2026-11-23",
+            "date": "2026-12-20",
             "downloads": 0,
             "notes": {
               "en": "Bug fixes",
               "zh": "修正若干问题"
             },
             "published_by": "admin",
-            "sha256": "a59fc18aad6199739529f0cccbdc48980f967b4f035fc3a9cdf147c4a4835069",
+            "sha256": "995f2e0fa9d2a0edf5ca91b6b438ec17d1e8dc54db950a6ece6c58cbe7306975",
             "size_bytes": 984,
             "version": "0.3.0"
           },
@@ -7259,14 +7278,14 @@
           "history": [
             {
               "current": true,
-              "date": "2026-11-23",
+              "date": "2026-12-20",
               "downloads": 0,
               "notes": {
                 "en": "Bug fixes",
                 "zh": "修正若干问题"
               },
               "published_by": "admin",
-              "sha256": "a59fc18aad6199739529f0cccbdc48980f967b4f035fc3a9cdf147c4a4835069",
+              "sha256": "995f2e0fa9d2a0edf5ca91b6b438ec17d1e8dc54db950a6ece6c58cbe7306975",
               "size_bytes": 984,
               "version": "0.3.0"
             },
@@ -7307,7 +7326,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "d3f46c70a4a34134",
+            "request_id": "01f5186cbc9f4de2",
             "retryable": false
           }
         },
@@ -7324,7 +7343,7 @@
               "menu": "release"
             },
             "message": "admin.forbidden",
-            "request_id": "d5b9e5d1af9f4280",
+            "request_id": "bf659a80eacd49e0",
             "retryable": false
           }
         },
@@ -7344,7 +7363,7 @@
               "v": "0.2.0"
             },
             "message": "admin.release_invalid",
-            "request_id": "66e45bf1668c4124",
+            "request_id": "7828e7386cb54831",
             "retryable": false
           }
         },
@@ -7359,7 +7378,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "de217b73a5304bf0",
+            "request_id": "59af775a2c784604",
             "retryable": false
           }
         },
@@ -7376,7 +7395,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "272e5608d2b54c6a",
+            "request_id": "4c656d9c7c5a4a4c",
             "retryable": false
           }
         },
@@ -7395,7 +7414,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "4a1b1199c70c4589",
+            "request_id": "0e575bb965104be7",
             "retryable": false
           }
         }
@@ -7416,7 +7435,7 @@
         "状态码": 200,
         "回答": {
           "admins": [],
-          "created_at": "2026-11-23T13:18:59.625222+09:00",
+          "created_at": "2026-12-20T15:16:09.147148+09:00",
           "id": "rol_示例1",
           "is_super": false,
           "menus": [
@@ -7440,7 +7459,7 @@
               "menu": "perm"
             },
             "message": "admin.forbidden",
-            "request_id": "04fd20cd49a34f9f",
+            "request_id": "258409e961da4ebf",
             "retryable": false
           }
         },
@@ -7461,7 +7480,7 @@
             "code": "admin.out_of_scope",
             "details": {},
             "message": "admin.out_of_scope",
-            "request_id": "acb25805ca714e06",
+            "request_id": "d99a2107a3d54c1e",
             "retryable": false
           }
         },
@@ -7481,7 +7500,7 @@
             "code": "admin.role_taken",
             "details": {},
             "message": "admin.role_taken",
-            "request_id": "8cf050cd21f240e2",
+            "request_id": "7fb82167a74e4397",
             "retryable": false
           }
         },
@@ -7496,7 +7515,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "d89d71bffaa24503",
+            "request_id": "774033b6b46e453a",
             "retryable": false
           }
         },
@@ -7516,7 +7535,7 @@
             "code": "request.csrf_failed",
             "details": {},
             "message": "request.csrf_failed",
-            "request_id": "0c960942d3134fee",
+            "request_id": "1eeb0eb345d34ffe",
             "retryable": false
           }
         },
@@ -7538,7 +7557,7 @@
               "field": "menus"
             },
             "message": "菜单不存在",
-            "request_id": "065d41b0787a46c0",
+            "request_id": "17d1a3af9bfb4aff",
             "retryable": false
           }
         }
@@ -7553,19 +7572,19 @@
         "请求": null,
         "状态码": 200,
         "回答": {
-          "last_used_since": "2026-11-23",
+          "last_used_since": "2026-12-20",
           "stats_timezone": "Asia/Shanghai",
           "usd_to_cny": 6.6927,
           "user": {
             "acquisition": null,
             "browser_language": null,
             "country": null,
-            "created_at": "2026-11-23T13:21:21.255299+09:00",
+            "created_at": "2026-12-20T15:18:23.898474+09:00",
             "email": "user1@example.com",
             "extension_sessions": 0,
             "first_generation_at": null,
             "id": "usr_示例1",
-            "last_used_day": "2026-11-23",
+            "last_used_day": "2026-12-20",
             "models": [
               {
                 "model": "m-translation",
@@ -7592,7 +7611,7 @@
             "signup_via": null,
             "status": "disabled",
             "subtitles": 2,
-            "terms_version": "1.1",
+            "terms_version": "1.2",
             "ui_language": "zh",
             "web_sessions": 0
           }
@@ -7612,7 +7631,7 @@
               "menu": "users"
             },
             "message": "admin.forbidden",
-            "request_id": "a7c2faf0d0c4470c",
+            "request_id": "2214cf2e10344791",
             "retryable": false
           }
         },
@@ -7627,7 +7646,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "1552b563f53642dc",
+            "request_id": "3c6ab45a0e254bda",
             "retryable": false
           }
         },
@@ -7642,7 +7661,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "8e23f0c6db3b4e40",
+            "request_id": "2de057f979c44dcb",
             "retryable": false
           }
         },
@@ -7657,7 +7676,7 @@
             "code": "request.csrf_failed",
             "details": {},
             "message": "request.csrf_failed",
-            "request_id": "fe9088eda79e437d",
+            "request_id": "f2e159cbbb5548e3",
             "retryable": false
           }
         }
@@ -7679,7 +7698,7 @@
             "acquisition": null,
             "browser_language": null,
             "country": null,
-            "created_at": "2026-11-23T13:21:21.961926+09:00",
+            "created_at": "2026-12-20T15:18:24.495179+09:00",
             "email": "user1@example.com",
             "extension_sessions": 0,
             "first_generation_at": null,
@@ -7700,7 +7719,7 @@
             "signup_via": null,
             "status": "active",
             "subtitles": 0,
-            "terms_version": "1.1",
+            "terms_version": "1.2",
             "ui_language": "zh",
             "web_sessions": 0
           }
@@ -7720,7 +7739,7 @@
               "menu": "users"
             },
             "message": "admin.forbidden",
-            "request_id": "de14e37feb9548c4",
+            "request_id": "555be6816a3a4b59",
             "retryable": false
           }
         },
@@ -7735,7 +7754,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "aeb30bf478304ffa",
+            "request_id": "9a73a72773184391",
             "retryable": false
           }
         },
@@ -7750,7 +7769,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "39dfdf12a2c84d35",
+            "request_id": "2b60acdd0bdc4d5a",
             "retryable": false
           }
         }
@@ -7773,7 +7792,7 @@
             "acquisition": null,
             "browser_language": null,
             "country": null,
-            "created_at": "2026-11-23T13:21:23.444349+09:00",
+            "created_at": "2026-12-20T15:18:25.809006+09:00",
             "email": "user1@example.com",
             "extension_sessions": 0,
             "first_generation_at": null,
@@ -7794,7 +7813,7 @@
             "signup_via": null,
             "status": "disabled",
             "subtitles": 0,
-            "terms_version": "1.1",
+            "terms_version": "1.2",
             "ui_language": "zh",
             "web_sessions": 0
           }
@@ -7814,7 +7833,7 @@
               "menu": "users"
             },
             "message": "admin.forbidden",
-            "request_id": "d54ad53865974252",
+            "request_id": "da3f978bac6c42b6",
             "retryable": false
           }
         },
@@ -7829,7 +7848,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "4b4bd3ec64934c85",
+            "request_id": "613b9348fa9a4606",
             "retryable": false
           }
         },
@@ -7844,7 +7863,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "341fc330d3d948a2",
+            "request_id": "5ad55373639e4c8b",
             "retryable": false
           }
         }
@@ -7865,7 +7884,7 @@
         "状态码": 200,
         "回答": {
           "account": "dsup",
-          "created_at": "2026-11-23T13:36:24.155477+09:00",
+          "created_at": "2026-12-20T15:29:46.505435+09:00",
           "disabled": true,
           "display_name": "dsup",
           "id": "adm_示例1",
@@ -7898,7 +7917,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "6057ec55308747a9",
+            "request_id": "2200e0511b4a4c21",
             "retryable": false
           }
         },
@@ -7915,7 +7934,7 @@
               "menu": "perm"
             },
             "message": "admin.forbidden",
-            "request_id": "4363d9285698440d",
+            "request_id": "41f50cddc892415f",
             "retryable": false
           }
         },
@@ -7935,7 +7954,7 @@
             "code": "admin.self_super",
             "details": {},
             "message": "admin.self_super",
-            "request_id": "016456f7f654401b",
+            "request_id": "dc26b9b376c74ad7",
             "retryable": false
           }
         },
@@ -7950,7 +7969,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "ebd68559e1dc4944",
+            "request_id": "f219948d8c8a42b6",
             "retryable": false
           }
         },
@@ -7970,27 +7989,29 @@
             "code": "admin.super_only",
             "details": {},
             "message": "admin.super_only",
-            "request_id": "f061f6ee09e14c2d",
+            "request_id": "558cb7f5f7fc453f",
             "retryable": false
           }
         },
         "request.invalid": {
           "环境": "模拟",
-          "来自测试": "tests/test_admin_cross.py::test_single_menu_admins",
-          "路径": "/api/v1/admin/admins/zz-none/roles",
+          "来自测试": "tests/test_admin_perm.py::test_delete_role_while_assigning",
+          "路径": "/api/v1/admin/admins/adm_示例1/roles",
           "查询参数": {},
-          "请求": {},
+          "请求": {
+            "role_ids": [
+              "rol_示例2"
+            ],
+            "version": 1
+          },
           "状态码": 422,
           "回答": {
             "code": "request.invalid",
             "details": {
-              "fields": [
-                "role_ids",
-                "version"
-              ]
+              "field": "role_ids"
             },
-            "message": "请求格式不正确",
-            "request_id": "e496b3cc4946470f",
+            "message": "角色不存在",
+            "request_id": "cc8af397497e4dff",
             "retryable": false
           }
         }
@@ -8074,7 +8095,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "477fdd1d361d46ab",
+            "request_id": "4fcc1223844f4695",
             "retryable": false
           }
         },
@@ -8101,7 +8122,7 @@
               "menu": "config"
             },
             "message": "admin.forbidden",
-            "request_id": "a4aa726d986344b5",
+            "request_id": "2e507985e4154e3d",
             "retryable": false
           }
         },
@@ -8126,7 +8147,7 @@
             "code": "admin.mail_host_blocked",
             "details": {},
             "message": "admin.mail_host_blocked",
-            "request_id": "46a1a721a0b54c09",
+            "request_id": "5a94ca5f0c2f42e1",
             "retryable": false
           }
         },
@@ -8154,7 +8175,7 @@
               "reason": "missing"
             },
             "message": "admin.mail_password_required",
-            "request_id": "2412565c0a9642ed",
+            "request_id": "32078dce67b045fd",
             "retryable": false
           }
         },
@@ -8169,7 +8190,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "f637c90c5a714e27",
+            "request_id": "0c477524d78845e6",
             "retryable": false
           }
         },
@@ -8196,7 +8217,7 @@
               "field": "host"
             },
             "message": "request.invalid",
-            "request_id": "6b34559ab1ef446c",
+            "request_id": "8e18ba3cf87a4454",
             "retryable": false
           }
         }
@@ -8236,7 +8257,7 @@
           "protocol": "gemini",
           "purpose": "translation",
           "tag": null,
-          "updated_at": "2026-11-23T04:19:52.645842Z",
+          "updated_at": "2026-12-20T06:17:00.944983Z",
           "version": 2
         }
       },
@@ -8264,7 +8285,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "89aca77920ad49c5",
+            "request_id": "de510256e3c9425a",
             "retryable": false
           }
         },
@@ -8281,7 +8302,7 @@
               "menu": "models"
             },
             "message": "admin.forbidden",
-            "request_id": "4a930e1d88374b2c",
+            "request_id": "0d7aa7fab65c489a",
             "retryable": false
           }
         },
@@ -8308,7 +8329,7 @@
             "code": "admin.model_locked",
             "details": {},
             "message": "admin.model_locked",
-            "request_id": "03e047c8a5a54e9e",
+            "request_id": "500b13aea9d24286",
             "retryable": false
           }
         },
@@ -8335,7 +8356,7 @@
             "code": "admin.model_taken",
             "details": {},
             "message": "admin.model_taken",
-            "request_id": "eba30a8062074fdf",
+            "request_id": "7a7c1102a1b74d7c",
             "retryable": false
           }
         },
@@ -8350,7 +8371,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "81281e66412645d5",
+            "request_id": "ff46850274d0418b",
             "retryable": false
           }
         },
@@ -8377,7 +8398,7 @@
             "code": "admin.super_only",
             "details": {},
             "message": "admin.super_only",
-            "request_id": "a09fafbba63449d5",
+            "request_id": "487dec471cfa468c",
             "retryable": false
           }
         },
@@ -8404,7 +8425,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "bbdc3ca274a040a0",
+            "request_id": "93edb4d43ba544c1",
             "retryable": false
           }
         },
@@ -8433,7 +8454,7 @@
               "field": "is_default"
             },
             "message": "request.invalid",
-            "request_id": "70d77d43f8b74d6f",
+            "request_id": "99afc02d15cc4207",
             "retryable": false
           }
         }
@@ -8574,7 +8595,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "8d3ccf5447ec4b3a",
+            "request_id": "2888119b1c7e46b3",
             "retryable": false
           }
         },
@@ -8591,7 +8612,7 @@
               "menu": "usage"
             },
             "message": "admin.forbidden",
-            "request_id": "330cb94ef2e34892",
+            "request_id": "2a28006c8dca4634",
             "retryable": false
           }
         },
@@ -8606,7 +8627,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "07a8d1752a464718",
+            "request_id": "ff5acd38ed7e4877",
             "retryable": false
           }
         },
@@ -8626,7 +8647,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "acaf69121c2b4638",
+            "request_id": "f41a4f8ec7c0445f",
             "retryable": false
           },
           "说明": [
@@ -8766,7 +8787,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "7568a07d79f94252",
+            "request_id": "1a9df3c6fef04d20",
             "retryable": false
           }
         },
@@ -8783,7 +8804,7 @@
               "menu": "usage"
             },
             "message": "admin.forbidden",
-            "request_id": "14b8c18ea163400c",
+            "request_id": "56b1a19d59fb4962",
             "retryable": false
           }
         },
@@ -8798,7 +8819,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "15bedd815bcb40a6",
+            "request_id": "fb2254c3601249df",
             "retryable": false
           }
         },
@@ -8817,7 +8838,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "5bbb720b029348f0",
+            "request_id": "583eaf66d79444a6",
             "retryable": false
           }
         },
@@ -8836,7 +8857,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "dcfad49fa5b1496e",
+            "request_id": "b372c132c85945aa",
             "retryable": false
           }
         }
@@ -8860,7 +8881,7 @@
           "admins": [
             "low1"
           ],
-          "created_at": "2026-11-23T13:36:17.908326+09:00",
+          "created_at": "2026-12-20T15:29:41.063259+09:00",
           "id": "rol_示例1",
           "is_super": false,
           "menus": [
@@ -8888,7 +8909,7 @@
             "code": "admin.conflict",
             "details": {},
             "message": "admin.conflict",
-            "request_id": "1dedcd5ca1a348c6",
+            "request_id": "bde6f31ec6c74a8f",
             "retryable": false
           }
         },
@@ -8905,7 +8926,7 @@
               "menu": "perm"
             },
             "message": "admin.forbidden",
-            "request_id": "0069f1062e4c4647",
+            "request_id": "3f58a035bb844a64",
             "retryable": false
           }
         },
@@ -8926,7 +8947,7 @@
             "code": "admin.out_of_scope",
             "details": {},
             "message": "admin.out_of_scope",
-            "request_id": "396f1b38354a443a",
+            "request_id": "771362190fbe4d64",
             "retryable": false
           }
         },
@@ -8947,7 +8968,7 @@
             "code": "admin.role_locked",
             "details": {},
             "message": "admin.role_locked",
-            "request_id": "b3d6921d69ea4e1c",
+            "request_id": "8f17099cecc34b41",
             "retryable": false
           }
         },
@@ -8962,7 +8983,7 @@
             "code": "admin.session_expired",
             "details": {},
             "message": "admin.session_expired",
-            "request_id": "6753ba8bfe034c0e",
+            "request_id": "f7d0b35e322a4930",
             "retryable": false
           }
         },
@@ -8984,7 +9005,7 @@
             "code": "admin.super_only",
             "details": {},
             "message": "admin.super_only",
-            "request_id": "7ae059a6fc7b469a",
+            "request_id": "1859b71d9db24f86",
             "retryable": false
           }
         },
@@ -9004,7 +9025,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "5b46ff6c7dc84f48",
+            "request_id": "e3ee32ea045b4eaf",
             "retryable": false
           },
           "说明": [

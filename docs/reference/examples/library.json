@@ -30,7 +30,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "3f1899f69de944fe",
+            "request_id": "ff839e36c3c04349",
             "retryable": false
           }
         }
@@ -65,7 +65,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "f11f004225eb44cf",
+            "request_id": "1a179b73fa0244b3",
             "retryable": false
           }
         },
@@ -80,7 +80,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "43ff72a979b445c8",
+            "request_id": "53d7a876cad4465c",
             "retryable": false
           }
         }
@@ -139,7 +139,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "9df9ca833e244f77",
+            "request_id": "87bc6085542d49d0",
             "retryable": false
           }
         }
@@ -219,18 +219,18 @@
                   "target_language": "zh-Hans",
                   "title": "Lecture",
                   "video": {
-                    "canonical_url": "https://www.youtube.com/watch?v=dxfbl5e5yki",
+                    "canonical_url": "https://www.youtube.com/watch?v=2be6nfv6ny6",
                     "id": "vid_示例1",
                     "platform": "youtube",
-                    "platform_video_id": "dxfbl5e5yki"
+                    "platform_video_id": "2be6nfv6ny6"
                   }
                 }
               ],
               "video": {
-                "canonical_url": "https://www.youtube.com/watch?v=dxfbl5e5yki",
+                "canonical_url": "https://www.youtube.com/watch?v=2be6nfv6ny6",
                 "id": "vid_示例1",
                 "platform": "youtube",
-                "platform_video_id": "dxfbl5e5yki"
+                "platform_video_id": "2be6nfv6ny6"
               },
               "video_id": "vid_示例1"
             }
@@ -254,22 +254,24 @@
             "code": "auth.password_change_required",
             "details": {},
             "message": "auth.password_change_required",
-            "request_id": "8b2c2f2cef2f4a35",
+            "request_id": "0530d044190d41cf",
             "retryable": false
           }
         },
         "auth.required": {
           "环境": "模拟",
-          "来自测试": "tests/test_library.py::test_requires_login",
+          "来自测试": "tests/test_iss237.py::test_library_not_signed_in_unchanged",
           "路径": "/api/v1/library",
-          "查询参数": {},
+          "查询参数": {
+            "target_language": "EN"
+          },
           "请求": null,
           "状态码": 401,
           "回答": {
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "abd07d3f26864264",
+            "request_id": "5f0a65b658644bb3",
             "retryable": false
           }
         },
@@ -284,7 +286,7 @@
             "code": "auth.session_expired",
             "details": {},
             "message": "auth.session_expired",
-            "request_id": "f7a05979ba934ec0",
+            "request_id": "864c7153a1104a46",
             "retryable": false
           }
         },
@@ -305,7 +307,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "836b54c12c3741ba",
+            "request_id": "5db89104df2f4551",
             "retryable": false
           }
         }
@@ -424,10 +426,10 @@
               "target_language": "zh-Hans",
               "title": "Lecture",
               "video": {
-                "canonical_url": "https://www.youtube.com/watch?v=33kcwqwrwqb",
+                "canonical_url": "https://www.youtube.com/watch?v=eqbknq5mjpw",
                 "id": "vid_示例3",
                 "platform": "youtube",
-                "platform_video_id": "33kcwqwrwqb"
+                "platform_video_id": "eqbknq5mjpw"
               }
             }
           ],
@@ -513,10 +515,10 @@
             "usd_total": 1.581
           },
           "video": {
-            "canonical_url": "https://www.youtube.com/watch?v=33kcwqwrwqb",
+            "canonical_url": "https://www.youtube.com/watch?v=eqbknq5mjpw",
             "id": "vid_示例3",
             "platform": "youtube",
-            "platform_video_id": "33kcwqwrwqb"
+            "platform_video_id": "eqbknq5mjpw"
           }
         },
         "说明": [
@@ -535,7 +537,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "ff9203ac3479427a",
+            "request_id": "5d0abcae25f548c3",
             "retryable": false
           }
         },
@@ -550,7 +552,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "d3b4a81f5a224337",
+            "request_id": "894ea0c618f34f6f",
             "retryable": false
           }
         }
@@ -591,7 +593,7 @@
             "total_ms": 500000,
             "untranslated_cues": 0
           },
-          "file_name": "Lecture.u5ji4sstzye.zh-Hans.partial.srt",
+          "file_name": "Lecture.vjym2ral5qd.zh-Hans.partial.srt",
           "format": "srt"
         }
       },
@@ -610,7 +612,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "3d39e8618a374ed9",
+            "request_id": "0595eabfaf434b10",
             "retryable": false
           }
         },
@@ -628,7 +630,7 @@
             "code": "library.nothing_to_export",
             "details": {},
             "message": "library.nothing_to_export",
-            "request_id": "a528934ec5ff4f8f",
+            "request_id": "70a6ea1d5ae9496c",
             "retryable": false
           }
         },
@@ -646,7 +648,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "e022a0de3a6943cb",
+            "request_id": "7ddf61a765d84975",
             "retryable": false
           }
         },
@@ -667,7 +669,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "2e7f1b1c0e4d46eb",
+            "request_id": "699fffb61e7f4c6e",
             "retryable": false
           }
         }
@@ -714,7 +716,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "701f287e68ae41d1",
+            "request_id": "481a67c7c51c4978",
             "retryable": false
           }
         },
@@ -729,7 +731,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "f653003a91364408",
+            "request_id": "6452cd6d02114f0f",
             "retryable": false
           }
         },
@@ -750,7 +752,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "193651bb72594380",
+            "request_id": "bc1dcf59dfbd4f40",
             "retryable": false
           }
         }
@@ -819,7 +821,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "779a8d0cef2c4ddd",
+            "request_id": "e90f5f6da7d4427b",
             "retryable": false
           }
         },
@@ -836,7 +838,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "740a4c62fbaa4c13",
+            "request_id": "8426f03215854926",
             "retryable": false
           }
         },
@@ -857,7 +859,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "6b25f79c5eb94820",
+            "request_id": "f4540d7d819f4486",
             "retryable": false
           }
         }
@@ -925,7 +927,7 @@
             "share_block": null,
             "share_min_ms": 120000,
             "share_min_percent": 50,
-            "shared_at": "2026-11-23T04:34:16.439109+00:00",
+            "shared_at": "2026-12-20T06:27:36.560666+00:00",
             "shared_updated_at": null,
             "sharing_enabled": true,
             "source_kind": "audio",
@@ -935,10 +937,10 @@
             "target_language": "zh-Hans",
             "title": "Lecture",
             "video": {
-              "canonical_url": "https://www.youtube.com/watch?v=6vrac54aocy",
+              "canonical_url": "https://www.youtube.com/watch?v=jzqkolnimtb",
               "id": "vid_示例3",
               "platform": "youtube",
-              "platform_video_id": "6vrac54aocy"
+              "platform_video_id": "jzqkolnimtb"
             }
           }
         }
@@ -957,7 +959,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "ed831d11df914ed8",
+            "request_id": "00601ee08a3142a8",
             "retryable": false
           }
         },
@@ -976,7 +978,7 @@
               "reason": "not_owner"
             },
             "message": "library.not_shareable",
-            "request_id": "4094bfc201e74d34",
+            "request_id": "fd7cf753229a46ec",
             "retryable": false
           }
         },
@@ -993,7 +995,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "2b07cb0cd2a74a9e",
+            "request_id": "74689fd141894eb1",
             "retryable": false
           }
         },
@@ -1012,7 +1014,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "5ad81ce481054b15",
+            "request_id": "6b80d08a77564de9",
             "retryable": false
           }
         }
@@ -1074,14 +1076,31 @@
           "target_language": "zh-Hans",
           "title": "Other",
           "video": {
-            "canonical_url": "https://www.youtube.com/watch?v=sijvhyfiyy6",
+            "canonical_url": "https://www.youtube.com/watch?v=cgkjtxjp36h",
             "id": "vid_示例3",
             "platform": "youtube",
-            "platform_video_id": "sijvhyfiyy6"
+            "platform_video_id": "cgkjtxjp36h"
           }
         }
       },
       "错误": {
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss237.py::test_library_not_signed_in_unchanged",
+          "路径": "/api/v1/library/lib_示例1/source-language",
+          "查询参数": {},
+          "请求": {
+            "language": "JA"
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "3088d7e894be499a",
+            "retryable": false
+          }
+        },
         "not_found": {
           "环境": "模拟",
           "来自测试": "tests/test_library_detail.py::test_only_own_items_and_same_not_found",
@@ -1095,17 +1114,17 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "43357d3b02b543cc",
+            "request_id": "787d39914959405f",
             "retryable": false
           }
         },
         "request.invalid": {
           "环境": "模拟",
-          "来自测试": "tests/test_library_detail.py::test_revise_source_language",
+          "来自测试": "tests/test_iss237.py::test_trailing_newline_rejected[参数化]",
           "路径": "/api/v1/library/lib_示例1/source-language",
           "查询参数": {},
           "请求": {
-            "language": "UND"
+            "language": "en\n"
           },
           "状态码": 422,
           "回答": {
@@ -1116,7 +1135,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "3fbf143314314355",
+            "request_id": "02977d92784148ff",
             "retryable": false
           }
         }

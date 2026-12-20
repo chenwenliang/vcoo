@@ -23,7 +23,7 @@
             "code": "service.unavailable",
             "details": {},
             "message": "安装包不可用",
-            "request_id": "39bac33794a847a6",
+            "request_id": "a4c3f10be2d84b86",
             "retryable": true
           }
         }
@@ -54,7 +54,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "55404b8d16c04323",
+            "request_id": "eccdf8baabc1486d",
             "retryable": false
           }
         },
@@ -69,7 +69,7 @@
             "code": "service.unavailable",
             "details": {},
             "message": "安装包不可用",
-            "request_id": "9f0f8b68467c4b8d",
+            "request_id": "da3c530b19704d22",
             "retryable": true
           }
         }
@@ -84,14 +84,14 @@
         "请求": null,
         "状态码": 200,
         "回答": {
-          "date": "2026-11-23",
-          "dev_build": "60084419",
+          "date": "2026-12-20",
+          "dev_build": "9f828696",
           "download_url": "/api/v1/extension/files/vco-extension-0.3.0.zip",
           "notes": {
             "en": "English",
             "zh": "中文说明"
           },
-          "sha256": "9fab8cbb756540e1a9560bc30bfd102150082a0c85978bc7602d6b3e83ff5ca6",
+          "sha256": "d80e7b2c0792c502ea226dea4c5ba39dc69a8216a0bfc3565ff13e8db3b18320",
           "size_bytes": 984,
           "store_listed": false,
           "store_url": null,
@@ -108,7 +108,7 @@
         "查询参数": {},
         "请求": {
           "browser_language": "zh-CN",
-          "install_id": "eb0618f5-cc8a-4076-b57f-9365a31d4f22",
+          "install_id": "1b311ac2-3226-4260-a4b3-f9ea8a345d28",
           "kind": "install",
           "version": "0.2.0"
         },
@@ -125,7 +125,7 @@
           "查询参数": {},
           "请求": {
             "browser_language": "zh-CN",
-            "install_id": "9ae1345e-ed1e-471a-bb21-78b65734ba8a",
+            "install_id": "d90c5584-a251-4f6d-8611-d02840e21f71",
             "kind": "install",
             "version": "0.2.0"
           },
@@ -133,10 +133,10 @@
           "回答": {
             "code": "auth.rate_limited",
             "details": {
-              "retry_after_s": 720
+              "retry_after_s": 938
             },
             "message": "auth.rate_limited",
-            "request_id": "7d25d9e96b624917",
+            "request_id": "6075e91d6b0745c6",
             "retryable": true
           }
         },
@@ -147,7 +147,7 @@
           "查询参数": {},
           "请求": {
             "browser_language": "zh-CN",
-            "install_id": "3c035c7b-4388-4331-b859-1bc4bde22dea",
+            "install_id": "7e82dc07-0d45-4206-8ae9-5a787e3c6bd0",
             "kind": "other",
             "version": "0.2.0"
           },
@@ -160,7 +160,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "5458f7bdec254ffd",
+            "request_id": "93b33e6e4c724f32",
             "retryable": false
           }
         }

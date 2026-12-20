@@ -16,14 +16,14 @@
           "items": [
             {
               "audio": null,
-              "created_at": "2026-11-23T13:44:40.581872+09:00",
+              "created_at": "2026-12-20T15:40:51.170591+09:00",
               "domain": {
                 "custom_text": null,
                 "id": "computing"
               },
               "error_code": null,
               "error_purpose": null,
-              "finished_at": "2026-11-23T13:44:40.619218+09:00",
+              "finished_at": "2026-12-20T15:40:51.220661+09:00",
               "id": "job_示例2",
               "initiated_by": "extension",
               "last_event_seq": 3,
@@ -36,7 +36,7 @@
               "status": "cancelled",
               "target_language": "ja",
               "title": "Demo",
-              "updated_at": "2026-11-23T13:44:40.619218+09:00",
+              "updated_at": "2026-12-20T15:40:51.220661+09:00",
               "version_id": "sub_示例3",
               "video": {
                 "canonical_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
@@ -54,40 +54,40 @@
     "GET /api/v1/jobs/{job_id}": {
       "成功": {
         "环境": "模拟",
-        "来自测试": "tests/test_iss085.py::test_platform_auto_needs_only_translation_and_completes",
+        "来自测试": "tests/test_iss258.py::test_one_row_per_setting_grouped_and_ordered",
         "路径": "/api/v1/jobs/job_示例1",
         "查询参数": {},
         "请求": null,
         "状态码": 200,
         "回答": {
           "audio": null,
-          "created_at": "2026-11-23T13:35:19.100288+09:00",
+          "created_at": "2026-12-20T15:40:33.316820+09:00",
           "domain": {
             "custom_text": null,
-            "id": "news"
+            "id": "general"
           },
           "error_code": null,
           "error_purpose": null,
           "finished_at": null,
           "id": "job_示例1",
           "initiated_by": "extension",
-          "last_event_seq": 3,
+          "last_event_seq": 1,
           "mode": "generate",
           "parent_job_id": null,
           "progress": null,
           "rate_limited": false,
           "source_language": "auto",
-          "source_path": "platform_auto",
-          "status": "awaiting_capture",
-          "target_language": "zh-Hans",
+          "source_path": "human_caption",
+          "status": "created",
+          "target_language": "en",
           "title": "Demo",
-          "updated_at": "2026-11-23T13:35:19.139610+09:00",
+          "updated_at": "2026-12-20T15:40:33.316820+09:00",
           "version_id": "sub_示例2",
           "video": {
-            "canonical_url": "https://x.com/i/status/2111142161584628060",
-            "duration_ms": 90000,
+            "canonical_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            "duration_ms": 600000,
             "id": "vid_示例3",
-            "platform": "x"
+            "platform": "youtube"
           }
         }
       },
@@ -103,7 +103,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "1976381aaf44410b",
+            "request_id": "05ef2ed4e3c848a0",
             "retryable": false
           }
         }
@@ -131,7 +131,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "6a4db0023e8f4503",
+            "request_id": "0a09d554333f4034",
             "retryable": false
           }
         },
@@ -150,7 +150,7 @@
               "last_event_seq": 9
             },
             "message": "events.cursor_expired",
-            "request_id": "f2dd5d64437047d0",
+            "request_id": "c41fc8f1d5a64bc2",
             "retryable": false
           }
         },
@@ -165,7 +165,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "d403e058d175447d",
+            "request_id": "24f52afab4584984",
             "retryable": false
           }
         }
@@ -216,14 +216,14 @@
           ],
           "job": {
             "audio": null,
-            "created_at": "2026-11-23T13:39:24.098486+09:00",
+            "created_at": "2026-12-20T15:33:23.127317+09:00",
             "domain": {
               "custom_text": null,
               "id": "computing"
             },
             "error_code": null,
             "error_purpose": null,
-            "finished_at": "2026-11-23T13:39:24.214710+09:00",
+            "finished_at": "2026-12-20T15:33:23.248928+09:00",
             "id": "job_示例1",
             "initiated_by": "extension",
             "last_event_seq": 13,
@@ -241,7 +241,7 @@
             "status": "partial",
             "target_language": "zh-Hans",
             "title": "Demo",
-            "updated_at": "2026-11-23T13:39:24.214710+09:00",
+            "updated_at": "2026-12-20T15:33:23.248928+09:00",
             "version_id": "sub_示例2",
             "video": {
               "canonical_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
@@ -269,7 +269,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "311031d4bfc04290",
+            "request_id": "d841ed918d93465f",
             "retryable": false
           }
         }
@@ -278,27 +278,23 @@
     "POST /api/v1/jobs": {
       "成功": {
         "环境": "模拟",
-        "来自测试": "tests/test_jobs.py::test_fake_pipeline_and_snapshot",
+        "来自测试": "tests/test_iss235_236.py::test_job_source_upper_hits_existing_complete_version",
         "路径": "/api/v1/jobs",
         "查询参数": {},
         "请求": {
-          "asr_profile_id": "mp_示例3",
           "domain": {
             "id": "computing"
           },
+          "source_language": "UND",
           "source_path": "human_caption",
           "target_language": "zh-Hans",
-          "translation_profile_id": "mp_示例2",
-          "video_id": "vid_示例1",
-          "video_meta": {
-            "title": "Demo"
-          }
+          "video_id": "vid_示例1"
         },
         "状态码": 200,
         "回答": {
           "cache_hit": true,
           "job": null,
-          "version_id": "sub_示例4"
+          "version_id": "sub_示例2"
         }
       },
       "错误": {
@@ -323,7 +319,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "46a1609e5ca34c06",
+            "request_id": "1b39ef2f602b4134",
             "retryable": false
           }
         },
@@ -352,7 +348,7 @@
               "active_job_id": "job_示例4"
             },
             "message": "job.active_exists",
-            "request_id": "4b680bb2533447e5",
+            "request_id": "7f3e49c9b4fd43d7",
             "retryable": false
           }
         },
@@ -378,7 +374,7 @@
             "code": "job.idempotency_conflict",
             "details": {},
             "message": "job.idempotency_conflict",
-            "request_id": "0249181435e240e3",
+            "request_id": "ce1113feb10141d7",
             "retryable": false
           }
         },
@@ -405,7 +401,7 @@
               "field": "video_id"
             },
             "message": "not_found",
-            "request_id": "e59b711be4c5413b",
+            "request_id": "a78d73e2917a46b8",
             "retryable": false
           }
         },
@@ -430,7 +426,7 @@
             "code": "request.invalid",
             "details": {},
             "message": "Idempotency-Key 长度应为 8–100",
-            "request_id": "56f4dc93e47a4361",
+            "request_id": "6d1bacfcc8df40c0",
             "retryable": false
           }
         },
@@ -458,7 +454,7 @@
             "code": "version.not_continuable",
             "details": {},
             "message": "version.not_continuable",
-            "request_id": "0249e07e7c9b492e",
+            "request_id": "7e1b16d212c043a6",
             "retryable": false
           }
         }
@@ -494,7 +490,7 @@
               "status": "created"
             },
             "message": "audio.not_accepting",
-            "request_id": "d4dbf1a6f49c4fe0",
+            "request_id": "76fecb06ed9947dd",
             "retryable": false
           }
         },
@@ -522,7 +518,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "3a01c1d6486944a7",
+            "request_id": "d1e9d4e5577f4a4f",
             "retryable": false
           }
         }
@@ -593,7 +589,7 @@
             "code": "audio.chunk_conflict",
             "details": {},
             "message": "audio.chunk_conflict",
-            "request_id": "fc03ea6edf53445e",
+            "request_id": "872e844d7ae14d56",
             "retryable": false
           }
         },
@@ -629,7 +625,7 @@
               "status": "running"
             },
             "message": "audio.not_accepting",
-            "request_id": "de5c71c1cdd84284",
+            "request_id": "0e024b6d807d425c",
             "retryable": false
           }
         },
@@ -670,7 +666,7 @@
               "retry_after_s": 5
             },
             "message": "audio.rate_limited",
-            "request_id": "6fdc3076283f4418",
+            "request_id": "1740d1ca88cb4536",
             "retryable": true
           },
           "说明": [
@@ -707,7 +703,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "f6975431615a4098",
+            "request_id": "74c0a9dc48dd45a7",
             "retryable": false
           }
         },
@@ -741,7 +737,7 @@
             "code": "auth.session_expired",
             "details": {},
             "message": "auth.session_expired",
-            "request_id": "41c252eba8c94fe9",
+            "request_id": "4b5d716e27954ef7",
             "retryable": false
           }
         },
@@ -775,7 +771,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "9d9cd42754ca4864",
+            "request_id": "dc2ff72d46554c32",
             "retryable": false
           }
         },
@@ -809,7 +805,7 @@
             "code": "request.invalid",
             "details": {},
             "message": "声音太长",
-            "request_id": "ff4e19c796bc4549",
+            "request_id": "b8fd5ff7d7f348c2",
             "retryable": false
           }
         }
@@ -825,14 +821,14 @@
         "状态码": 200,
         "回答": {
           "audio": null,
-          "created_at": "2026-11-23T13:44:40.581872+09:00",
+          "created_at": "2026-12-20T15:40:51.170591+09:00",
           "domain": {
             "custom_text": null,
             "id": "computing"
           },
           "error_code": null,
           "error_purpose": null,
-          "finished_at": "2026-11-23T13:44:40.619218+09:00",
+          "finished_at": "2026-12-20T15:40:51.220661+09:00",
           "id": "job_示例1",
           "initiated_by": "extension",
           "last_event_seq": 3,
@@ -845,7 +841,7 @@
           "status": "cancelled",
           "target_language": "ja",
           "title": "Demo",
-          "updated_at": "2026-11-23T13:44:40.619218+09:00",
+          "updated_at": "2026-12-20T15:40:51.220661+09:00",
           "version_id": "sub_示例2",
           "video": {
             "canonical_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
@@ -867,7 +863,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "27b0e70492ae414c",
+            "request_id": "923d1abcfda2474c",
             "retryable": false
           }
         }
@@ -901,7 +897,7 @@
             "vad_off": 0.35,
             "vad_on": 0.5
           },
-          "created_at": "2026-11-23T13:37:14.130360+09:00",
+          "created_at": "2026-12-20T15:30:26.022539+09:00",
           "domain": {
             "custom_text": null,
             "id": "general"
@@ -929,7 +925,7 @@
           "status": "probing",
           "target_language": "zh-Hans",
           "title": "Demo",
-          "updated_at": "2026-11-23T13:37:14.375395+09:00",
+          "updated_at": "2026-12-20T15:30:26.294547+09:00",
           "version_id": "sub_示例2",
           "video": {
             "canonical_url": "https://www.youtube.com/watch?v=aaaaaaaaaaa",
@@ -953,7 +949,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "b91e78e9ad9e4260",
+            "request_id": "adf2bc91718e4371",
             "retryable": false
           }
         },
@@ -974,7 +970,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "fa3f44218b34458e",
+            "request_id": "871d0c16bdcb44c8",
             "retryable": false
           }
         }
@@ -1017,7 +1013,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "0492f9542e4a45c0",
+            "request_id": "a66776f1ff56493e",
             "retryable": false
           }
         },
@@ -1040,7 +1036,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "958f5089725e4e8a",
+            "request_id": "6c582721b4e54967",
             "retryable": false
           }
         }
@@ -1056,7 +1052,7 @@
         "状态码": 200,
         "回答": {
           "audio": null,
-          "created_at": "2026-11-23T13:33:58.482821+09:00",
+          "created_at": "2026-12-20T15:27:18.742581+09:00",
           "domain": null,
           "error_code": null,
           "error_purpose": null,
@@ -1078,10 +1074,10 @@
           "status": "probing",
           "target_language": null,
           "title": "Lecture",
-          "updated_at": "2026-11-23T13:33:58.640536+09:00",
+          "updated_at": "2026-12-20T15:27:18.759036+09:00",
           "version_id": "sub_示例2",
           "video": {
-            "canonical_url": "https://www.youtube.com/watch?v=ejgp6lnooru",
+            "canonical_url": "https://www.youtube.com/watch?v=lm6b55gigtl",
             "duration_ms": 600000,
             "id": "vid_示例3",
             "platform": "youtube"
@@ -1103,7 +1099,7 @@
               "to": "probing"
             },
             "message": "job.invalid_transition",
-            "request_id": "6b7e5f9483074adb",
+            "request_id": "844dbfbae2814c76",
             "retryable": false
           }
         },
@@ -1118,7 +1114,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "0c09830f9c1e4d91",
+            "request_id": "59c8ee0176f54322",
             "retryable": false
           }
         }
@@ -1153,7 +1149,7 @@
           "accepted": true,
           "job": {
             "audio": null,
-            "created_at": "2026-11-23T13:35:21.360641+09:00",
+            "created_at": "2026-12-20T15:28:46.050841+09:00",
             "domain": {
               "custom_text": null,
               "id": "news"
@@ -1178,7 +1174,7 @@
             "status": "created",
             "target_language": "zh-Hans",
             "title": "Demo",
-            "updated_at": "2026-11-23T13:35:21.411229+09:00",
+            "updated_at": "2026-12-20T15:28:46.086831+09:00",
             "version_id": "sub_示例2",
             "video": {
               "canonical_url": "https://x.com/i/status/2111142161584628060",
@@ -1193,6 +1189,41 @@
         ]
       },
       "错误": {
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss235_236.py::test_not_signed_in_unchanged",
+          "路径": "/api/v1/jobs/job_示例1/source-track",
+          "查询参数": {},
+          "请求": {
+            "cues": [
+              {
+                "end_ms": 1900,
+                "start_ms": 0,
+                "text": "Sentence number 0."
+              },
+              {
+                "end_ms": 3900,
+                "start_ms": 2000,
+                "text": "Sentence number 1."
+              }
+            ],
+            "kind": "manual",
+            "label": "English",
+            "language": "en",
+            "platform": "youtube"
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "e662f3889d3d425d",
+            "retryable": false
+          },
+          "说明": [
+            "请求.cues 共 5 项，只列 2 项"
+          ]
+        },
         "job.invalid_transition": {
           "环境": "模拟",
           "来自测试": "tests/test_human_path.py::test_upload_rejected_for_audio_job",
@@ -1224,7 +1255,7 @@
               "to": "source_track"
             },
             "message": "job.invalid_transition",
-            "request_id": "1220c2f4fd324461",
+            "request_id": "7716148b19df4265",
             "retryable": false
           },
           "说明": [
@@ -1259,7 +1290,7 @@
             "code": "job.source_exists",
             "details": {},
             "message": "job.source_exists",
-            "request_id": "5079b83cdeae43a4",
+            "request_id": "76504edebf4e4019",
             "retryable": false
           },
           "说明": [
@@ -1294,7 +1325,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "3b3c27d393ad4b46",
+            "request_id": "cf645e48677a4345",
             "retryable": false
           },
           "说明": [
@@ -1333,7 +1364,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "aaa29adb29624ecc",
+            "request_id": "f13ebce4ae3c4e5c",
             "retryable": false
           },
           "说明": [
@@ -1351,7 +1382,7 @@
             "code": "request.too_large",
             "details": {},
             "message": "请求体过大",
-            "request_id": "ba626e2873944013",
+            "request_id": "9acf9e1f54f74eab",
             "retryable": false
           }
         }

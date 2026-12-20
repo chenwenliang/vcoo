@@ -12,12 +12,19 @@ from vco.app.jobs import DomainInput, VideoMeta, job_view, version_source_kind
 from vco.app.library import _cov_view, last_updated, version_coverage
 from vco.app import videos
 from vco.config import fake_model_provider, get_settings
-from vco.domain.catalog import canonical_language_tag, domain_fingerprint, is_language_tag, is_undetermined
+from vco.domain.catalog import canonical_language_tag, detected_from_meta, domain_fingerprint, is_language_tag, is_undetermined
 from vco.domain.coverage import missing, share_rank, shared_beats_own
 from vco.domain.jobs import ACTIVE
 from vco.errors import AppError
 from vco.ids import new_id
 from vco.models import Job, LibraryItem, ShareGrant, SourceCue, SubtitleVersion, TranslatedCue, Video
+
+# 面板列“这个视频已有你其他设置的字幕”时最多回几行（ISS-258，PLAN-051-v1）；others_total 仍是真实总数
+OTHERS_MAX = 20
+# 列表里同一目标语言之内：正在生成 → 完整 → 部分，再按最近建立的
+_OTHERS_RANK = {"in_progress": 0, "complete": 1, "partial": 2}
+# 同一设置有几份时选哪一份（F09.1）：完整的优先，再最新建立的
+_PICK_ORDER = (case((SubtitleVersion.status == "complete", 0), else_=1), SubtitleVersion.created_at.desc(), SubtitleVersion.id.desc())
 
 
 class MatchIn(BaseModel):
@@ -52,6 +59,14 @@ def _domain_hash(domain: DomainInput) -> str:
 
 def _has_translation():
     return exists().where(TranslatedCue.version_id == SubtitleVersion.id, TranslatedCue.finalized.is_(True))
+
+
+def _own_saved(user_id: str, video_id: str) -> list:
+    """自己的、能加载的字幕（F09.1）：完整 / 部分、至少一句已定稿译文；真实环境下不算模拟生成的"""
+    conds = [SubtitleVersion.owner_id == user_id, SubtitleVersion.video_id == video_id, SubtitleVersion.status.in_(("complete", "partial")), _has_translation()]
+    if not fake_model_provider(get_settings()):
+        conds.append(SubtitleVersion.generation_metadata["simulated"].as_boolean().is_not(True))
+    return conds
 
 
 def _total_ms(db: Session, v: SubtitleVersion, viewer: str | None = None) -> int | None:
@@ -147,35 +162,98 @@ def find_match(db: Session, user_id: str, req: MatchIn) -> dict:
         raise AppError("not_found", details={"field": "video_id"})
     dh = _domain_hash(req.domain)
     active = db.scalars(select(Job).where(Job.owner_id == user_id, Job.video_id == req.video_id, Job.status.in_(ACTIVE)).order_by(Job.created_at.desc())).all()
+    running = []  # 别的设置正在生成的（任务记的源语言, 字幕），others 用
     for job in active:
         snap = job.config_snapshot or {}
         v = db.get(SubtitleVersion, job.version_id)
         same_source = req.source_language == "auto" or snap.get("source_language") in (req.source_language, "auto")
         if v is not None and v.target_language == req.target_language and v.domain_hash == dh and same_source:
-            return {"match": None, "active_job": job_view(db, job)}
-    q = select(SubtitleVersion).where(
-        SubtitleVersion.owner_id == user_id,
-        SubtitleVersion.video_id == req.video_id,
-        SubtitleVersion.target_language == req.target_language,
-        SubtitleVersion.domain_hash == dh,
-        SubtitleVersion.status.in_(("complete", "partial")),
-        _has_translation(),
-    )
-    if not fake_model_provider(get_settings()):
-        q = q.where(SubtitleVersion.generation_metadata["simulated"].as_boolean().is_not(True))
+            return {"match": None, "active_job": job_view(db, job), "others": [], "others_total": 0}
+        if v is not None:
+            running.append((snap.get("source_language"), v))
+    q = select(SubtitleVersion).where(*_own_saved(user_id, req.video_id), SubtitleVersion.target_language == req.target_language, SubtitleVersion.domain_hash == dh)
     if req.source_language != "auto":
         q = q.where(SubtitleVersion.source_language == req.source_language)
-    q = q.order_by(case((SubtitleVersion.status == "complete", 0), else_=1), SubtitleVersion.created_at.desc(), SubtitleVersion.id.desc()).limit(1)
-    found = db.scalars(q).first()
+    found = db.scalars(q.order_by(*_PICK_ORDER).limit(1)).first()
     own_cov = _coverage(db, found) if found else None
     shared = _best_shared(db, user_id, req, dh)
     if shared is not None and own_cov is not None and not shared_beats_own(shared[1], own_cov):
         shared = None
+    others = _others(db, user_id, req, dh, running, found)
     return {
         "match": version_view(db, found, user_id, own_cov) if found else None,
         "shared": version_view(db, shared[0], user_id, shared[1]) if shared else None,
         "active_job": None,
+        "others": others[:OTHERS_MAX],
+        "others_total": len(others),
     }
+
+
+def _other_view(v, status: str, switch: str) -> dict:
+    meta = v.generation_metadata or {}
+    return {
+        "id": v.id,
+        "target_language": v.target_language,
+        # 非自定义领域回 null：面板改用这一行时也只发 null（独立审查低-1）
+        "domain": {"id": v.domain_id, "custom_text": meta.get("domain_custom_text") if v.domain_id == "custom" else None},
+        "source_language": v.source_language,
+        "detected_source_language": detected_from_meta(meta) if v.source_language == "und" else None,
+        "switch_source": switch,
+        "status": status,
+        "created_at": v.created_at.isoformat(),
+    }
+
+
+def _others(db: Session, user_id: str, req: MatchIn, dh: str, running: list, found: SubtitleVersion | None) -> list[dict]:
+    """ISS-258：这个视频你自己其他设置的字幕，一种设置一行（PLAN-051-v1 第三节 1），已排好序。每一行都是面板改用它的设置
+    （目标语言、领域、switch_source）后照常查找会选中的那一份：按上面同样的条件和顺序取出候选，再用同样的请求检查在程序里“再查一次”。只读。"""
+    cols = (SubtitleVersion.id, SubtitleVersion.target_language, SubtitleVersion.domain_id, SubtitleVersion.domain_hash, SubtitleVersion.source_language, SubtitleVersion.status, SubtitleVersion.created_at, SubtitleVersion.generation_metadata)
+    saved_rows = db.execute(select(*cols).where(*_own_saved(user_id, req.video_id)).order_by(*_PICK_ORDER)).all()
+
+    def ask(target: str, domain_id: str, custom: str | None, src: str):
+        """面板切过去时发出的查找；发不出合法请求的（领域已不在、描述超长等）为 None"""
+        try:
+            r = MatchIn(video_id=req.video_id, source_language=src, target_language=target, domain=DomainInput(id=domain_id, custom_text=custom))
+            return r, _domain_hash(r.domain)
+        except (ValueError, AppError):
+            return None
+
+    def pick(r: MatchIn, h: str):
+        for snap_src, v in running:  # 与 find_match 同序：最新建立的任务在前
+            if v.target_language == r.target_language and v.domain_hash == h and (r.source_language == "auto" or snap_src in (r.source_language, "auto")):
+                return v, "in_progress"
+        for v in saved_rows:
+            if v.target_language == r.target_language and v.domain_hash == h and (r.source_language == "auto" or v.source_language == r.source_language):
+                return v, v.status
+        return None
+
+    rows: list[tuple] = []
+
+    def add(hit, switch: str) -> None:
+        if hit is not None and (found is None or hit[0].id != found.id) and all(x[0].id != hit[0].id for x in rows):
+            rows.append((*hit, switch))
+
+    settings: dict[tuple, list] = {}
+    for v in [*(v for _, v in running), *saved_rows]:
+        custom = (v.generation_metadata or {}).get("domain_custom_text") if v.domain_id == "custom" else None
+        settings.setdefault((v.target_language, v.domain_id, (custom or "").strip() or None), []).append(v)
+    for (target, domain_id, custom), vs in settings.items():
+        asked = ask(target, domain_id, custom, "auto")
+        if asked is None:
+            continue
+        r, h = asked
+        if (r.target_language, h) != (req.target_language, dh):
+            add(pick(r, h), "auto")
+            continue
+        # 和现在选的同一种设置、只差源语言的：先试“自动识别”，再试每种源语言，选得中的各列一行，用它切过去
+        for src in dict.fromkeys(["auto", *(v.source_language for v in vs)]):
+            asked = ask(target, domain_id, custom, src)
+            if asked is not None and asked[0].source_language != req.source_language:
+                add(pick(*asked), asked[0].source_language)
+    rows.sort(key=lambda x: x[0].id, reverse=True)
+    rows.sort(key=lambda x: x[0].created_at, reverse=True)
+    rows.sort(key=lambda x: (x[0].target_language != req.target_language, x[0].target_language, _OTHERS_RANK[x[1]]))
+    return [_other_view(*x) for x in rows]
 
 
 class ReuseIn(BaseModel):

@@ -68,7 +68,7 @@
               "total_ms": 600000,
               "untranslated_cues": 0
             },
-            "created_at": "2026-11-23T13:34:55.815521+09:00",
+            "created_at": "2026-12-20T15:28:17.479999+09:00",
             "domain": {
               "custom_text": null,
               "id": "general"
@@ -91,14 +91,14 @@
             "target_language": "zh-Hans",
             "total_cues": 2,
             "untranslated_cues": 0,
-            "updated_at": "2026-11-23T13:34:55.830878+09:00",
+            "updated_at": "2026-12-20T15:28:17.495145+09:00",
             "video_id": "vid_示例2"
           },
           "video": {
-            "canonical_url": "https://www.youtube.com/watch?v=rbwk6gqndcf",
+            "canonical_url": "https://www.youtube.com/watch?v=ihgdktnvuy7",
             "id": "vid_示例2",
             "platform": "youtube",
-            "platform_video_id": "rbwk6gqndcf"
+            "platform_video_id": "ihgdktnvuy7"
           }
         }
       },
@@ -114,7 +114,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "2c333e754dff42fe",
+            "request_id": "9751d774e42d4e2f",
             "retryable": false
           }
         },
@@ -129,7 +129,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "6d13300805394317",
+            "request_id": "19be3bc7c5b34b20",
             "retryable": false
           }
         }
@@ -173,7 +173,7 @@
               "total_ms": 600000,
               "untranslated_cues": 0
             },
-            "created_at": "2026-11-23T13:34:42.251241+09:00",
+            "created_at": "2026-12-20T15:28:04.472145+09:00",
             "domain": {
               "custom_text": null,
               "id": "general"
@@ -196,7 +196,7 @@
             "target_language": "zh-Hans",
             "total_cues": 2,
             "untranslated_cues": 0,
-            "updated_at": "2026-11-23T13:34:42.251241+09:00",
+            "updated_at": "2026-12-20T15:28:04.472145+09:00",
             "video_id": "vid_示例3"
           }
         }
@@ -213,7 +213,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "c474640ce1f94220",
+            "request_id": "7e40db6474fe4328",
             "retryable": false
           }
         },
@@ -234,7 +234,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "49585443f825460c",
+            "request_id": "4bf87416062140b0",
             "retryable": false
           }
         }

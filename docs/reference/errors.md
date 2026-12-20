@@ -181,7 +181,7 @@
 | `admin.price_fetch_expired` | 409 | 否 | 采用官网价格：这次价格对比的凭据不对、被改过或已过期 | 无 | 提示重新获取 | `POST /admin/prices/apply` |
 | `admin.price_odd` | 409 | 否 | 采用官网价格：这一条官网价格被标为异常，不能直接保存 | 无 | 提示到官网核对后手动填 | `POST /admin/prices/apply` |
 | `admin.mail_password_required` | 409 | 否 | 发信设置：需要重新填发信密码 | `field: "password"`；`reason`：`changed` 改了服务器 / 端口 / 加密方式 / 账号，`missing` 还没保存过密码或已保存的密码解不开 | 在密码框旁提示 | `POST /admin/config/mail/test` |
-| `admin.mail_test_limited` | 429 | 是 | 发测试信：这个管理员一小时内发的次数到上限（`mail_test_per_admin_hour`） | `retry_after_s` | 提示稍后再试 | `POST /admin/config/mail/test` |
+| `admin.mail_test_limited` | 429 | 是 | 发测试信：这个管理员在同一个 UTC 整点小时内发的次数到上限（`mail_test_per_admin_hour`） | `retry_after_s` | 提示稍后再试 | `POST /admin/config/mail/test` |
 | `admin.mail_host_blocked` | 422 | 否 | 公共实例上，发信服务器地址解析到了内网或本机 | 无 | 提示不能用内网或本机地址 | `POST /admin/config/mail/test` |
 | `admin.release_invalid` | 422 | 否 | 插件安装包检查不通过，或不能发布、不能退回 | `reason`：上传检查 `too_large`、`not_zip`、`unsafe_path`、`no_manifest`、`bad_manifest`、`bad_version`、`not_newer`（不高于当前版本）、`used_before`（不高于发布过的最高版本）、`no_key`、`wrong_origin`、`origin_count`、`dev_build`；发布 `published`（这个版本发布过），以及再查一次的 `not_newer`、`used_before`；退回 `file_missing`（文件不见了或被改动）。另带 `v`、`c`、`m` 等版本号 | 按 `reason` 提示 | `POST /admin/release/upload` |
 | `admin.release_store_failed` | 503 | 是 | 安装包保存到文件夹失败（磁盘满、没有权限等） | 无 | 稍后重试 | `POST /admin/release/upload` |
@@ -251,3 +251,4 @@
 - 2026-11-23 `profile.endpoint_invalid` 的“示例”一列：按重新采集的示例库（2026-11-23 重写）改为 `model-profiles.json` · `POST /model-profiles`，原来写“—”（PLAN-028-v2 R10）。
 - 2026-11-23 `profile.endpoint_invalid`、`profile.endpoint_blocked` 的“什么情况下出现”补全（读不出地址、`#…` 片段、端口写错、内网 IP、解析不出地址，域名格式这一步在 https、端口检查之后）；`audio.rate_limited` 补“插件等待不设上限”（PLAN-028-v2 R10 独立审查低-10、建议-4，按代码 `vco/domain/endpoints.py`、`apps/extension/src/capture/capture.ts` 的 `retryWaitMs` 核实）。
 - 2026-12-12 3.4 节写明 `model.refused` 不登记、只在用量记录里出现（ISS-232，用户 2026-11-24 选 B；PLAN-034-v1）。
+- 2026-12-20 `admin.mail_test_limited` 写明按 UTC 整点小时计（ISS-260，PLAN-052-v1，按代码 `vco/app/common.py` 的 `rate_limit` 核实）。

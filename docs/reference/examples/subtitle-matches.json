@@ -4,35 +4,52 @@
     "POST /api/v1/subtitle-matches": {
       "成功": {
         "环境": "模拟",
-        "来自测试": "tests/test_f11_2.py::test_conditions_must_match",
+        "来自测试": "tests/test_iss258.py::test_case_a_other_domain_one_row_and_switch",
         "路径": "/api/v1/subtitle-matches",
         "查询参数": {},
         "请求": {
           "domain": {
+            "custom_text": null,
             "id": "general"
           },
           "source_language": "auto",
-          "target_language": "ja",
+          "target_language": "zh-Hans",
           "video_id": "vid_示例1"
         },
         "状态码": 200,
         "回答": {
           "active_job": null,
           "match": null,
+          "others": [
+            {
+              "created_at": "2026-12-20T15:40:31.665225+09:00",
+              "detected_source_language": "en",
+              "domain": {
+                "custom_text": null,
+                "id": "computing"
+              },
+              "id": "sub_示例2",
+              "source_language": "und",
+              "status": "partial",
+              "switch_source": "auto",
+              "target_language": "zh-Hans"
+            }
+          ],
+          "others_total": 1,
           "shared": null
         }
       },
       "错误": {
         "auth.required": {
           "环境": "模拟",
-          "来自测试": "tests/test_saved.py::test_only_own_versions",
+          "来自测试": "tests/test_iss235_236.py::test_not_signed_in_unchanged",
           "路径": "/api/v1/subtitle-matches",
           "查询参数": {},
           "请求": {
             "domain": {
               "id": "computing"
             },
-            "target_language": "zh-Hans",
+            "target_language": "en",
             "video_id": "vid_示例1"
           },
           "状态码": 401,
@@ -40,7 +57,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "411bf9a899c246a4",
+            "request_id": "98ce3a68b68c4289",
             "retryable": false
           }
         },
@@ -63,7 +80,7 @@
               "field": "video_id"
             },
             "message": "not_found",
-            "request_id": "c8a73787466c4650",
+            "request_id": "eb5e2e1f1fd0421c",
             "retryable": false
           }
         },
@@ -88,7 +105,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "38add8657d4a4950",
+            "request_id": "ba3b788800d34cb6",
             "retryable": false
           }
         }
