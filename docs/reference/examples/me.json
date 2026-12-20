@@ -29,8 +29,25 @@
             "code": "auth.required",
             "details": {},
             "message": "仅网站会话可用",
-            "request_id": "640d580f4c6b4156",
+            "request_id": "f99b421dd5694410",
             "retryable": false
+          }
+        },
+        "internal": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss233.py::test_r3_delete_while_preparing_gap[参数化]",
+          "路径": "/api/v1/me",
+          "查询参数": {},
+          "请求": {
+            "confirm": true
+          },
+          "状态码": 500,
+          "回答": {
+            "code": "internal",
+            "details": {},
+            "message": "内部错误",
+            "request_id": "00e9980c5a524264",
+            "retryable": true
           }
         },
         "request.invalid": {
@@ -48,7 +65,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "242ffd079d4249cd",
+            "request_id": "85b74a1bb00b43c5",
             "retryable": false
           }
         }
@@ -63,7 +80,7 @@
         "请求": null,
         "状态码": 200,
         "回答": {
-          "created_at": "2026-11-23T13:23:23.892722+09:00",
+          "created_at": "2026-12-20T15:20:53.005669+09:00",
           "email": "user1@example.com",
           "id": "usr_示例2",
           "identities": [
@@ -83,8 +100,8 @@
             "ui_language": "zh"
           },
           "terms": {
-            "accepted_version": "1.1",
-            "current_version": "1.1"
+            "accepted_version": "1.2",
+            "current_version": "1.2"
           }
         }
       },
@@ -100,7 +117,7 @@
             "code": "auth.last_identity",
             "details": {},
             "message": "auth.last_identity",
-            "request_id": "e217519313bd4faf",
+            "request_id": "effbedeeb1b84676",
             "retryable": false
           }
         },
@@ -115,7 +132,7 @@
             "code": "not_found",
             "details": {},
             "message": "not_found",
-            "request_id": "f40380f8395143c0",
+            "request_id": "4411e88b792e475a",
             "retryable": false
           }
         }
@@ -130,7 +147,7 @@
         "请求": null,
         "状态码": 200,
         "回答": {
-          "created_at": "2026-11-23T13:44:48.082277+09:00",
+          "created_at": "2026-12-20T15:40:59.450172+09:00",
           "email": "user1@example.com",
           "id": "usr_示例1",
           "identities": [
@@ -151,7 +168,7 @@
           },
           "terms": {
             "accepted_version": null,
-            "current_version": "1.1"
+            "current_version": "1.2"
           }
         }
       },
@@ -167,7 +184,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "aa6ac11408764df5",
+            "request_id": "107140db1fb8464f",
             "retryable": false
           }
         },
@@ -182,7 +199,7 @@
             "code": "auth.session_expired",
             "details": {},
             "message": "auth.session_expired",
-            "request_id": "9d7e303c1cee436f",
+            "request_id": "4614f443db86406e",
             "retryable": false
           }
         }
@@ -242,7 +259,24 @@
             "code": "auth.password_change_required",
             "details": {},
             "message": "auth.password_change_required",
-            "request_id": "a803ed7a1fbc42ae",
+            "request_id": "9e97e927cbba4e1c",
+            "retryable": false
+          }
+        },
+        "auth.required": {
+          "环境": "模拟",
+          "来自测试": "tests/test_iss235_236.py::test_not_signed_in_unchanged",
+          "路径": "/api/v1/me/preferences",
+          "查询参数": {},
+          "请求": {
+            "default_target_language": "en"
+          },
+          "状态码": 401,
+          "回答": {
+            "code": "auth.required",
+            "details": {},
+            "message": "auth.required",
+            "request_id": "47a857d852d3401a",
             "retryable": false
           }
         },
@@ -259,7 +293,7 @@
             "code": "request.csrf_failed",
             "details": {},
             "message": "request.csrf_failed",
-            "request_id": "174c4a9280b74bd3",
+            "request_id": "147286eda1b7466f",
             "retryable": false
           }
         },
@@ -280,7 +314,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "767396ec137d4480",
+            "request_id": "3cfef2d7ec7f45e4",
             "retryable": false
           }
         }
@@ -313,7 +347,7 @@
         },
         "状态码": 200,
         "回答": {
-          "created_at": "2026-11-23T13:48:52.986124+09:00",
+          "created_at": "2026-12-20T15:44:51.941531+09:00",
           "email": "user1@example.com",
           "id": "usr_示例1",
           "identities": [
@@ -333,8 +367,8 @@
             "ui_language": "zh"
           },
           "terms": {
-            "accepted_version": "1.1",
-            "current_version": "1.1"
+            "accepted_version": "1.2",
+            "current_version": "1.2"
           }
         }
       },
@@ -352,7 +386,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "8c39405d7a1e47b9",
+            "request_id": "07bf2b5b7a7443ea",
             "retryable": false
           }
         },
@@ -369,7 +403,7 @@
             "code": "auth.session_expired",
             "details": {},
             "message": "auth.session_expired",
-            "request_id": "0794e2884b574166",
+            "request_id": "9314f9d32c174ff3",
             "retryable": false
           }
         },
@@ -388,7 +422,7 @@
               "field": "password"
             },
             "message": "密码不符合要求",
-            "request_id": "018add82210643c3",
+            "request_id": "0050e1588bea4f8f",
             "retryable": false
           }
         }
@@ -401,11 +435,11 @@
         "路径": "/api/v1/me/terms",
         "查询参数": {},
         "请求": {
-          "version": "1.1"
+          "version": "1.2"
         },
         "状态码": 200,
         "回答": {
-          "created_at": "2026-11-23T13:44:48.409483+09:00",
+          "created_at": "2026-12-20T15:40:59.924469+09:00",
           "email": "user1@example.com",
           "id": "usr_示例1",
           "identities": [
@@ -425,8 +459,8 @@
             "ui_language": "zh"
           },
           "terms": {
-            "accepted_version": "1.1",
-            "current_version": "1.1"
+            "accepted_version": "1.2",
+            "current_version": "1.2"
           }
         }
       },
@@ -444,7 +478,7 @@
             "code": "auth.password_change_required",
             "details": {},
             "message": "auth.password_change_required",
-            "request_id": "563b742ced49454b",
+            "request_id": "45671349e1ce4c22",
             "retryable": false
           }
         },
@@ -454,14 +488,14 @@
           "路径": "/api/v1/me/terms",
           "查询参数": {},
           "请求": {
-            "version": "1.1"
+            "version": "1.2"
           },
           "状态码": 401,
           "回答": {
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "a953c50c28a94661",
+            "request_id": "1fd679eadc714a75",
             "retryable": false
           }
         },
@@ -482,7 +516,7 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "4e465ec458ff4002",
+            "request_id": "0364c38fe446412a",
             "retryable": false
           }
         },
@@ -498,10 +532,10 @@
           "回答": {
             "code": "terms.version_outdated",
             "details": {
-              "current_version": "1.1"
+              "current_version": "1.2"
             },
             "message": "terms.version_outdated",
-            "request_id": "909345ad1bfd4a03",
+            "request_id": "f057f9e5ec244f3e",
             "retryable": false
           }
         }

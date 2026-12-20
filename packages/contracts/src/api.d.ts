@@ -3570,6 +3570,16 @@ export interface components {
             match: components["schemas"]["SavedVersion"] | null;
             shared?: components["schemas"]["SavedVersion"] | null;
             active_job: components["schemas"]["JobOut"] | null;
+            /**
+             * Others
+             * @default []
+             */
+            others: components["schemas"]["OtherVersion"][];
+            /**
+             * Others Total
+             * @default 0
+             */
+            others_total: number;
         };
         /** Me */
         Me: {
@@ -4163,6 +4173,30 @@ export interface components {
             dead_s: number;
             /** Workers */
             workers: components["schemas"]["OpsWorker"][];
+        };
+        /**
+         * OtherVersion
+         * @description ISS-258：这个视频你自己其他设置的一份字幕（面板列表里的一行，一种设置一行）
+         */
+        OtherVersion: {
+            /** Id */
+            id: string;
+            /** Target Language */
+            target_language: string;
+            domain: components["schemas"]["SavedDomain"];
+            /** Source Language */
+            source_language: string;
+            /** Detected Source Language */
+            detected_source_language?: string | null;
+            /** Switch Source */
+            switch_source: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "in_progress" | "complete" | "partial";
+            /** Created At */
+            created_at: string;
         };
         /** OverlayStyle */
         OverlayStyle: {

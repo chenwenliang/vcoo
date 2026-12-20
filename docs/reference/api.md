@@ -550,7 +550,7 @@
 | `POST /jobs/{job_id}/capture-end` | 录音结束 | 插件 | 已登录 |
 | `POST /jobs/{job_id}/cancel` | 停止任务 | 插件 | 已登录 |
 | `POST /jobs/{job_id}/resume` | “需要配置”的任务配好后继续 | 网站、插件 | 已登录 |
-| `POST /subtitle-matches` | 找自己已保存的、或别人共享的同条件字幕 | 插件 | 已登录 |
+| `POST /subtitle-matches` | 找自己已保存的、或别人共享的同条件字幕；同时列出这个视频自己其他设置的字幕 | 插件 | 已登录 |
 | `POST /subtitle-versions/{version_id}/reuse` | 加载别人共享的字幕 | 插件 | 已登录 |
 | `GET /subtitle-versions/{version_id}/cues` | 读一份已保存字幕的全部内容 | 插件 | 已登录 |
 | `POST /watch-progress` | 报告看到视频的哪里 | 插件 | 已登录 |
@@ -1004,16 +1004,20 @@
 - **调用方与权限**：插件面板，选好目标语言和领域后；已登录。不建任务、不调用模型。
 - **输入**：`video_id`、`source_language`（默认 `auto`；按统一写法比，`und` / `mul` 系按 `auto` 处理）、`target_language`（按统一写法比，不能是 `und` / `mul` 系）、`domain`（3.6）。
 - **输出**：
-  - `active_job`：自己在这个视频上有进行中的任务，并且条件相同（目标语言、领域相同；请求或那个任务的原文语言是 `auto`，或两者相同）时，是那个任务的任务信息（3.4），这时 `match`、`shared` 都是 `null`，面板显示任务进度。
+  - `active_job`：自己在这个视频上有进行中的任务，并且条件相同（目标语言、领域相同；请求或那个任务的原文语言是 `auto`，或两者相同）时，是那个任务的任务信息（3.4），这时 `match`、`shared` 都是 `null`、`others` 是空列表、`others_total` 是 0，面板显示任务进度。
   - `match`：自己的、同条件的一份已保存字幕（字幕版本说明，3.5）：完整或部分、至少一句已定稿译文；请求的原文语言不是 `auto` 时还要相同；真实环境下不算模拟生成的（ISS-031 ⑤）；完整的优先，再按建立时间取最新的。没有为 `null`。
   - `shared`：别人共享的一份（含平台公共字幕）：同条件、生成中 / 完整 / 部分、至少一句已定稿译文、不是模拟生成的，并且正在共享或我已拿到授权（对方撤销后照常）。几份里选：完整的优先 → 已处理时间最多 → 最近更新 → 编号。自己已有 `match` 时，只有自己的不完整、而共享的完整或已处理更多才给，否则为 `null`。
+  - `others`：这个视频你自己其他设置的字幕（ISS-258），一种设置一行，最多 20 行；`others_total` 是一共几行（超过 20 时只回前 20 行）。“一种设置”按目标语言、领域分（自定义领域再按描述，去掉首尾空格后比）。每一行是面板改用这一行的设置（`target_language`、`domain`，原文语言用 `switch_source`）后照常查找会选中的那一份：先看自己进行中的任务（条件同 `active_job`，这时 `status` 为 `in_progress`），再按 `match` 同样的条件和顺序（完整的优先，再按建立时间取最新的）；所以同一种设置有几份时只列会被选中的那一份。和这次请求同一种设置、只差原文语言的：先试原文语言 `auto`，再试那几份各自的原文语言，原文语言和请求不同、选得中的各列一行（`switch_source` 是那种原文语言或 `auto`）。已作为 `match` 的那一份不列，同一份字幕只列一次。不列：别人的（含共享给我的）、没有已定稿译文的、真实环境下模拟生成的、按现在的领域规则选不中的（领域指纹版本不同）、发不出合法查找的设置（领域已不在领域列表里、描述超长等）。
+  - `others` 每行：`id`、`target_language`、`domain`（`id`；`custom_text` 是自定义领域的描述，其他为 `null`）、`source_language`、`detected_source_language`（原文语言记为 `und` 时识别出的语言，没有或不是 `und` 时为 `null`）、`switch_source`、`status`（`in_progress` / `complete` / `partial`）、`created_at`。
+  - `others` 顺序：和这次请求同目标语言的在前，其他目标语言按代码；同目标语言内 生成中 → 完整 → 部分，再按建立时间新的在前，一样时编号大的在前。插件面板把其他目标语言的几组再按界面语言的语言名称重排（modules.md 3.2 `orderOthers`）。
 - **影响**：
   - 选共享的那份时，会先整理那份的所有者在这个视频上的组（一组字幕只有显示的那份对外共享，整理可能把共享记号挪到那一组显示的那份上，然后再选一次），整理规则见 4.3。
+  - 列 `others` 只读，不改任何数据；同样的请求重复查找结果相同。
   - 不写安全记录。
 - **错误**：`not_found`（视频不存在，`details.field` 为 `video_id`）、`request.invalid`（自定义领域没有描述等）、登录类。
-- **规则出处**：F09.1；F11.2 第二节（共享推荐）、F11.1-v2（一组只显示一份）；原型 v8 Q3（共享的要更完整才提）；ISS-031 ⑤；A17。
-- **示例**（模拟环境，`tests/test_f11_2.py::test_conditions_must_match`）：请求 `{"domain": {"id": "general"}, "source_language": "auto", "target_language": "ja", "video_id": "vid_示例1"}` → 200 `{"active_job": null, "match": null, "shared": null}`（这次条件不同，没找到）；找到时的字幕版本说明见下面 `reuse` 的示例。错误示例（`auth.required`、`not_found`、`request.invalid`）见 `examples/subtitle-matches.json`。
-- **变更记录**：2026-11-14 按当时代码补写（PLAN-028-v2 R4）。2026-12-12 `target_language` 写成大写的 `und` / `mul` 也回答 `request.invalid`；`source_language` 写成任何大小写的 `und` / `mul` 按小写比（以前只认小写，PLAN-036-v1，ISS-236）。2026-12-12 语言代码按统一写法比，`EN` 能找到 `en` 的字幕和进行中的任务；`und-Latn` 这类原文语言按 `und` 比、目标语言回答 `request.invalid`；末尾带换行回答 `request.invalid`（PLAN-037-v1，ISS-237）。2026-12-13 `source_language` 写成 `und` / `mul` 系按 `auto` 处理，找已保存字幕和进行中的任务都不限原文语言（以前只找原文语言记为 `und` / `mul` 的，PLAN-038-v1，ISS-238）。
+- **规则出处**：F09.1；F11.2 第二节（共享推荐）、F11.1-v2（一组只显示一份）；原型 v8 Q3（共享的要更完整才提）；ISS-031 ⑤；A17；ISS-258（PLAN-051-v1、PROTO-001-v29：`others`）。
+- **示例**（模拟环境，`tests/test_iss258.py::test_case_a_other_domain_one_row_and_switch`）：请求 `{"domain": {"custom_text": null, "id": "general"}, "source_language": "auto", "target_language": "zh-Hans", "video_id": "vid_示例1"}` → 200 `{"active_job": null, "match": null, "others": [{"created_at": "2026-12-20T13:55:57.312468+09:00", "detected_source_language": "en", "domain": {"custom_text": null, "id": "computing"}, "id": "sub_示例2", "source_language": "und", "status": "partial", "switch_source": "auto", "target_language": "zh-Hans"}], "others_total": 1, "shared": null}`（选的“通用”没有，只有“计算机”的一份部分字幕）；找到时的字幕版本说明见下面 `reuse` 的示例。错误示例（`auth.required`、`not_found`、`request.invalid`）见 `examples/subtitle-matches.json`。
+- **变更记录**：2026-11-14 按当时代码补写（PLAN-028-v2 R4）。2026-12-12 `target_language` 写成大写的 `und` / `mul` 也回答 `request.invalid`；`source_language` 写成任何大小写的 `und` / `mul` 按小写比（以前只认小写，PLAN-036-v1，ISS-236）。2026-12-12 语言代码按统一写法比，`EN` 能找到 `en` 的字幕和进行中的任务；`und-Latn` 这类原文语言按 `und` 比、目标语言回答 `request.invalid`；末尾带换行回答 `request.invalid`（PLAN-037-v1，ISS-237）。2026-12-13 `source_language` 写成 `und` / `mul` 系按 `auto` 处理，找已保存字幕和进行中的任务都不限原文语言（以前只找原文语言记为 `und` / `mul` 的，PLAN-038-v1，ISS-238）。2026-12-20 回答加 `others`、`others_total`：这个视频你自己其他设置的字幕（PLAN-051-v1，ISS-258）；示例换成有 `others` 的一条（按重新采集的示例）。
 
 #### `POST /subtitle-versions/{version_id}/reuse` 加载别人共享的字幕
 

@@ -397,12 +397,27 @@ class SavedVersion(BaseModel):
     updated_at: str
 
 
+class OtherVersion(BaseModel):
+    """ISS-258：这个视频你自己其他设置的一份字幕（面板列表里的一行，一种设置一行）"""
+    id: str
+    target_language: str
+    domain: SavedDomain
+    source_language: str
+    detected_source_language: str | None = None  # 原文记为 und 时识别出的语言（同资料库）
+    switch_source: str  # 改用这一行时面板用的源语言：auto 或具体语言
+    status: Literal["in_progress", "complete", "partial"]
+    created_at: str
+
+
 class MatchOut(BaseModel):
     match: SavedVersion | None
     # F11.2：别人共享的那一份（自己没有、或自己的是部分且共享的更完整时才有）
     shared: SavedVersion | None = None
     # 同条件的任务正在进行：面板显示任务进度，不显示“加载”
     active_job: JobOut | None
+    # ISS-258：这个视频你自己其他设置的字幕，已排好序，最多 20 行；others_total 是一共几种（行）
+    others: list[OtherVersion] = []
+    others_total: int = 0
 
 
 class SavedVideo(BaseModel):

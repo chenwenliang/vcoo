@@ -468,3 +468,107 @@ describe('声音上传被判过快：把错误码和秒数交回录音页面（I
   });
 });
 
+// PLAN-051-v1 P1：先给现有的查找补测试，在改前代码上跑过（改前也通过）
+describe('面板查找已保存字幕（lookup，F09.1 / F11.2）', () => {
+  const look = (over: Record<string, unknown> = {}) => env.popup({ type: 'lookup', videoId: 'vid_1', source: '', target: 'zh-Hans', domain: 'computing', ...over });
+  const matchCalls = () => env.calls.filter((c) => c.path === '/subtitle-matches');
+  const MINE = { id: 'sub_mine', status: 'partial' };
+  const SHARED = { id: 'sub_shared', status: 'complete' };
+  const JOB = { id: 'job_run', status: 'running' };
+  const answer = (body: unknown, status = 200) => (_m: string, path: string) => (path === '/subtitle-matches' ? json(status, body) : undefined);
+
+  it('找到自己的：带回 match，shared 为空；请求按选择发出，源语言没选时是 auto', async () => {
+    await load();
+    env.route = answer({ match: MINE, shared: null, active_job: null, others: [], others_total: 0 });
+    expect(await look()).toEqual({ result: 'found', match: MINE, shared: null, others: [], othersTotal: 0 });
+    expect(matchCalls()).toHaveLength(1);
+    expect(matchCalls()[0].body).toEqual({ video_id: 'vid_1', source_language: 'auto', target_language: 'zh-Hans', domain: { id: 'computing', custom_text: null } });
+  });
+
+  it('只找到别人共享的：带回 shared；回答里没有 shared 字段时当作没有', async () => {
+    await load();
+    env.route = answer({ match: null, shared: SHARED, active_job: null, others: [], others_total: 0 });
+    expect(await look({ source: 'ja' })).toEqual({ result: 'found', match: null, shared: SHARED, others: [], othersTotal: 0 });
+    expect(matchCalls()[0].body.source_language).toBe('ja');
+    env.route = answer({ match: MINE, active_job: null });
+    expect(await look()).toEqual({ result: 'found', match: MINE, shared: null, others: [], othersTotal: 0 }); // 旧后端：没有 shared、others
+  });
+
+  // ISS-258（PLAN-051-v1）：这个视频你自己其他设置的字幕
+  const OTHER = { id: 'sub_other', target_language: 'zh-Hans', domain: { id: 'computing', custom_text: null }, source_language: 'und', detected_source_language: 'en', switch_source: 'auto', status: 'partial', created_at: '2026-12-20T00:00:00+00:00' };
+
+  it('现在的设置没找到、但有其他设置的字幕：也是 found，带回列表与总数（照收到的顺序）', async () => {
+    await load();
+    const second = { ...OTHER, id: 'sub_second', target_language: 'ja' };
+    env.route = answer({ match: null, shared: null, active_job: null, others: [OTHER, second], others_total: 23 });
+    expect(await look({ domain: 'general' })).toEqual({ result: 'found', match: null, shared: null, others: [OTHER, second], othersTotal: 23 });
+  });
+
+  it('现在的设置找到了，同时有其他设置的：两样都带回', async () => {
+    await load();
+    env.route = answer({ match: MINE, shared: SHARED, active_job: null, others: [OTHER], others_total: 1 });
+    expect(await look()).toEqual({ result: 'found', match: MINE, shared: SHARED, others: [OTHER], othersTotal: 1 });
+  });
+
+  it('同设置的任务正在进行：仍是 active，不看列表', async () => {
+    await load();
+    env.route = answer({ match: null, shared: null, active_job: JOB, others: [], others_total: 0 });
+    expect(await look()).toEqual({ result: 'active', job: JOB });
+  });
+
+  it('列表是空的、也没找到：none；旧后端没有 others_total 时按列表行数', async () => {
+    await load();
+    env.route = answer({ match: null, shared: null, active_job: null, others: [], others_total: 0 });
+    expect(await look()).toEqual({ result: 'none' });
+    env.route = answer({ match: null, shared: null, active_job: null, others: [OTHER] });
+    expect(await look()).toEqual({ result: 'found', match: null, shared: null, others: [OTHER], othersTotal: 1 });
+  });
+
+  it('都没有：none', async () => {
+    await load();
+    env.route = answer({ match: null, shared: null, active_job: null });
+    expect(await look()).toEqual({ result: 'none' });
+  });
+
+  it('同设置的任务正在进行：active，带回任务', async () => {
+    await load();
+    env.route = answer({ match: null, shared: null, active_job: JOB });
+    expect(await look()).toEqual({ result: 'active', job: JOB });
+  });
+
+  it('自定义领域：描述去掉首尾空格后发出；描述是空的不查找，直接 none', async () => {
+    await load();
+    env.route = answer({ match: null, shared: null, active_job: null });
+    await look({ domain: 'custom', customText: '  数据库内核  ' });
+    expect(matchCalls()[0].body.domain).toEqual({ id: 'custom', custom_text: '数据库内核' });
+    expect(await look({ domain: 'custom', customText: '   ' })).toEqual({ result: 'none' });
+    expect(matchCalls()).toHaveLength(1);
+  });
+
+  it('参数不对：不发请求，invalid；后端回 422 也是 invalid', async () => {
+    await load();
+    expect(await look({ videoId: 'bad id' })).toEqual({ result: 'invalid' });
+    expect(await look({ target: '' })).toEqual({ result: 'invalid' });
+    expect(await look({ domain: 'Not-A-Domain' })).toEqual({ result: 'invalid' });
+    expect(matchCalls()).toHaveLength(0);
+    env.route = answer({ code: 'request.invalid', message: 'x', retryable: false, request_id: 'r1', details: {} }, 422);
+    expect(await look()).toEqual({ result: 'invalid' });
+  });
+
+  it('登录过期：auth，并清掉插件里的登录', async () => {
+    await load();
+    env.route = answer({ code: 'auth.session_expired', message: 'x', retryable: false, request_id: 'r1', details: {} }, 401);
+    expect(await look()).toEqual({ result: 'auth' });
+    expect(env.local.data.refresh).toBeUndefined();
+    expect(env.session.data.access).toBeUndefined();
+  });
+
+  it('服务出错、断网：error', async () => {
+    await load();
+    env.route = answer({ code: 'service.unavailable', message: 'x', retryable: true, request_id: 'r1', details: {} }, 503);
+    expect(await look()).toEqual({ result: 'error' });
+    env.route = (_m, path) => (path === '/subtitle-matches' ? new TypeError('offline') : undefined);
+    expect(await look()).toEqual({ result: 'error' });
+  });
+});
+

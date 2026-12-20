@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { translate } from '@vco/i18n';
-import type { SavedVersion } from '@vco/contracts';
-import { askedSource, captionLanguages, continueSource, continueState, currentSource, partialKey, savedDate, savedMeta, sourceName } from './saved-text';
+import type { OtherVersion, SavedVersion } from '@vco/contracts';
+import { askedSource, captionLanguages, continueSource, continueState, currentSource, orderOthers, otherSource, otherWhat, OTHERS_SHOW, othersLine, partialKey, sameSetting, savedDate, savedMeta, sourceName } from './saved-text';
 
 const v: SavedVersion = { id: 'sub_a', video_id: 'vid_a', status: 'complete', source_language: 'en', target_language: 'zh-Hans', domain: { id: 'general', custom_text: null }, created_at: '2026-10-09T03:00:00+00:00', total_cues: 169, untranslated_cues: 0, refused_cues: 0, stopped: false, simulated: false, library_item_id: null, origin: 'mine', coverage: { complete: true, label: 'complete', processed_ms: 0, total_ms: null, percent: null, untranslated_cues: 0, total_cues: 169, blocks: [], gaps: [] }, missing: [], updated_at: '2026-10-09T03:00:00+00:00' };
 
@@ -159,5 +159,56 @@ describe('有字幕、但没有所选原文语言时列出能用的语言（ISS-
     expect(translate('zh', 'popup.noLangNote', { langs: '英语' })).toBe('这个视频的字幕里没有你选的源语言。能用的有：英语。把源语言改成“自动识别”或其中一种，就能用这些字幕翻译。');
     expect(translate('zh', 'popup.noLangNoteMore', { langs: '英语、西班牙语、法语', n: 5 })).toContain('能用的有：英语、西班牙语、法语 等 5 种。');
     for (const lang of ['zh', 'en', 'ja'] as const) for (const k of ['popup.pathNoLang', 'popup.noLangNote', 'popup.noLangNoteMore']) expect(translate(lang, k)).not.toBe(k);
+  });
+});
+
+describe('这个视频你自己其他设置的字幕（ISS-258，PROTO-001-v29）', () => {
+  const o = (id: string, target: string, over: Partial<OtherVersion> = {}): OtherVersion => ({ id, target_language: target, domain: { id: 'computing', custom_text: null }, source_language: 'en', detected_source_language: null, switch_source: 'auto', status: 'complete', created_at: '2026-12-20T00:00:00+00:00', ...over });
+  const tz = (k: string, p?: Record<string, string | number>) => translate('zh', k, p);
+  const te = (k: string, p?: Record<string, string | number>) => translate('en', k, p);
+
+  it('先显示 3 行（Q4）', () => {
+    expect(OTHERS_SHOW).toBe(3);
+  });
+
+  it('现在的目标语言一组照后端放最前；其他目标语言几组按界面语言的名称排（用户选 A），组内顺序不动', () => {
+    const rows = [o('a1', 'zh-Hans'), o('a2', 'zh-Hans', { status: 'partial' }), o('e1', 'en', { status: 'in_progress' }), o('j1', 'ja'), o('j2', 'ja', { status: 'partial' }), o('k1', 'ko')];
+    const ids = (lang: 'zh' | 'en' | 'ja') => orderOthers(rows, 'zh-Hans', lang).map((r) => r.id);
+    expect(ids('en')).toEqual(['a1', 'a2', 'e1', 'j1', 'j2', 'k1']); // English、Japanese、Korean
+    const zhNames = ['en', 'ja', 'ko'].map((l) => ({ l, n: new Intl.DisplayNames(['zh-CN'], { type: 'language' }).of(l)! })).sort((a, b) => a.n.localeCompare(b.n, 'zh-CN'));
+    const byLang: Record<string, string[]> = { en: ['e1'], ja: ['j1', 'j2'], ko: ['k1'] };
+    expect(ids('zh')).toEqual(['a1', 'a2', ...zhNames.flatMap((x) => byLang[x.l])]);
+    expect(orderOthers(rows, 'ZH-hans', 'en')[0].id).toBe('a1'); // 大小写不同也算现在的目标语言
+    expect(orderOthers([], 'zh-Hans', 'zh')).toEqual([]);
+  });
+
+  it('同一种设置（只差源语言）才写源语言；自定义按描述（去首尾空格）', () => {
+    expect(sameSetting(o('x', 'zh-Hans'), 'zh-Hans', 'computing', '')).toBe(true);
+    expect(sameSetting(o('x', 'zh-Hans'), 'zh-Hans', 'general', '')).toBe(false);
+    expect(sameSetting(o('x', 'ja'), 'zh-Hans', 'computing', '')).toBe(false);
+    const c = o('x', 'zh-Hans', { domain: { id: 'custom', custom_text: '数据库内核' } });
+    expect(sameSetting(c, 'zh-Hans', 'custom', ' 数据库内核 ')).toBe(true);
+    expect(sameSetting(c, 'zh-Hans', 'custom', '别的描述')).toBe(false);
+  });
+
+  it('源语言：und 写识别出的语言，识别不出写“自动识别”', () => {
+    expect(otherSource(tz, 'zh', o('x', 'zh-Hans', { source_language: 'en' }))).toBe('源语言：英语');
+    expect(otherSource(tz, 'zh', o('x', 'zh-Hans', { source_language: 'und', detected_source_language: 'en' }))).toBe('源语言：英语');
+    expect(otherSource(tz, 'zh', o('x', 'zh-Hans', { source_language: 'und' }))).toBe('源语言：自动识别');
+    expect(otherSource(te, 'en', o('x', 'zh-Hans', { source_language: 'und' }))).toBe('Source: auto-detected');
+  });
+
+  it('读屏名称：语言 · 领域（· 源语言）· 状态；自定义写描述', () => {
+    expect(otherWhat(tz, 'zh', o('x', 'zh-Hans', { status: 'partial' }), false)).toBe('简体中文 · 计算机 · 部分字幕');
+    expect(otherWhat(tz, 'zh', o('x', 'zh-Hans'), true)).toBe('简体中文 · 计算机 · 源语言：英语 · 完整字幕');
+    expect(otherWhat(tz, 'zh', o('x', 'en', { status: 'in_progress', domain: { id: 'custom', custom_text: '量子计算讲座' } }), false)).toBe('英语 · 量子计算讲座 · 正在生成');
+    expect(translate('zh', 'popup.others.useLabel', { what: '简体中文 · 计算机 · 部分字幕' })).toBe('改用这个设置：简体中文 · 计算机 · 部分字幕');
+  });
+
+  it('情况 B 那一行：英文 1 种用单数，中日不分', () => {
+    expect(othersLine(te, 'en', 1)).toBe('You also have subtitles for this video in 1 other setting');
+    expect(othersLine(te, 'en', 2)).toBe('You also have subtitles for this video in 2 other settings');
+    expect(othersLine(tz, 'zh', 1)).toBe('这个视频还有 1 种其他设置的字幕');
+    expect(othersLine((k, p) => translate('ja', k, p), 'ja', 3)).toBe('この動画には、ほかの設定の字幕が 3 種類あります');
   });
 });

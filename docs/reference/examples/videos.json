@@ -72,7 +72,7 @@
             "code": "auth.required",
             "details": {},
             "message": "auth.required",
-            "request_id": "21de759f52834d03",
+            "request_id": "6b5ad0a988b94f6a",
             "retryable": false
           }
         },
@@ -94,13 +94,13 @@
               ]
             },
             "message": "请求格式不正确",
-            "request_id": "e8ed364e73c04b09",
+            "request_id": "6186f43fed514a1d",
             "retryable": false
           }
         },
         "video.invalid": {
           "环境": "模拟",
-          "来自测试": "tests/test_videos.py::test_probe_evidence_is_validated",
+          "来自测试": "tests/test_iss237.py::test_resolve_caption_language_newline_rejected_case_kept",
           "路径": "/api/v1/videos/resolve",
           "查询参数": {},
           "请求": {
@@ -111,9 +111,11 @@
               "caption_tracks": [
                 {
                   "kind": "manual",
-                  "lang": "<script>"
+                  "lang": "en\n"
                 }
-              ]
+              ],
+              "captions_known": true,
+              "playable": "ok"
             }
           },
           "状态码": 422,
@@ -121,7 +123,7 @@
             "code": "video.invalid",
             "details": {},
             "message": "字幕语言代码无效",
-            "request_id": "3dd0076b8713492a",
+            "request_id": "7130beb097694c87",
             "retryable": false
           }
         }

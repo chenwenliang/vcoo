@@ -20,6 +20,7 @@ export type DomainList = Schemas['DomainList'];
 export type Health = Schemas['Health'];
 export type Snapshot = Schemas['SnapshotOut'];
 export type SavedVersion = Schemas['SavedVersion'];
+export type OtherVersion = Schemas['OtherVersion'];
 export type MatchOut = Schemas['MatchOut'];
 export type VersionCuesOut = Schemas['VersionCuesOut'];
 export type ReuseOut = Schemas['ReuseOut'];

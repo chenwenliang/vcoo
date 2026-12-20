@@ -10,8 +10,8 @@
         "请求": null,
         "状态码": 200,
         "回答": {
-          "effective_date": "2026-10-22",
-          "version": "1.1"
+          "effective_date": "2026-12-16",
+          "version": "1.2"
         }
       },
       "错误": {}

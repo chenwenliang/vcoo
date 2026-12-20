@@ -347,7 +347,7 @@
 | `evaluate(batch, items, target_language, source_language=None)` | 逐句 `check_item`，返回（合格译文，不合格的句子）；多出的编号忽略 |
 | `check_item(source, target, target_language, source_language=None)` | 合格为 `None`，否则给出问题：`empty` 空；`no_text` 原文有文字、译文只有标点；`too_long` 长于原文 4 倍加 40 字；`wrong_language` 原文至少 3 个字母时，目标是中日韩粤而译文没有中日韩文字（原文至少 4 个词才查），或目标不是中日韩、原文里有中日韩文字，而译文里中日韩文字多于字母数的一半；`untranslated` 与原文规范化后完全相同、原文至少 4 个词，又不属于可以照抄的情况（同一种语言、拼写几乎一样的语言组 `SIMILAR_LANGUAGES`、每个词大写开头的名字或标题、网址邮箱、字母不到一半、像代码） |
 | `numbers_differ(source, target)` | 原文和译文的数字不一致（只作提示，不判失败） |
-| `echo_matches(source, head, tail)`、`first_misaligned(batch, good, echoes)` | 错开检查（ISS-132）：抄回的开头、结尾在原文相应位置按顺序能找到至少 80%（`ECHO_MIN_SIMILARITY`），其中的数字必须原样在；对不上说明译文放错了句子。`first_misaligned` 给出一批里第一个“译文合格但抄回对不上（或没抄）”的位置 |
+| `echo_matches(source, head, tail)`、`first_misaligned(batch, good, echoes)` | 错开检查（ISS-132）：抄回的开头、结尾在原文相应位置按顺序能找到至少 80%（`ECHO_MIN_SIMILARITY`），其中的数字必须原样在；对不上说明译文放错了句子。开头、结尾各自判断（ISS-257）：整段抄回对不上、又超过提示要求的长度（`ECHO_WORDS` = 3 个词，原文没有空格时 `ECHO_CHARS` = 6 个字；按词还是按字看原文，纯符号不算词）时，只取要求的那一部分按同一规则再比一次，通过也算对上；抄回整段全是符号的那一段不比，只看另一段。`first_misaligned` 给出一批里第一个“译文合格但抄回对不上（或没抄）”的位置 |
 | `repeats_previous(target, previous_translation, previous_source)` | 重新请求的译文只是在重复前一句已有译文，并且前一句原文没说完（结尾不是句末标点）：这时不保存（ISS-033、PLAN-015-v1-C3 Q4） |
 
 **术语表**（录音路径，S2a）：`parse_terms` 取模型顺带列出的术语；`valid_terms(batch, terms, good)` 只收长度不超过 80 字、术语原文出现在某一句原文里且译法出现在这一句合格译文里的，每批最多 10 条（ISS-144）；`term_key`、`term_in`、`term_used` 是匹配规则：拉丁字母按整词，中日韩文字按子串，中日韩文字算词的分界（ISS-161）。
@@ -935,7 +935,7 @@
 
 ### 3.2 当前视频、开始翻译与防重复
 
-- **代码位置**：`sw.ts`（当前视频、开始翻译、录音路径的开始、已保存字幕、资料库“在原站接着生成”几段）、`start-key.ts`、`start-outcome.ts`、`auto-note.ts`、`saved-text.ts`（`askedSource`、`currentSource`、`captionLanguages`、`continueState`、`continueSource`）、`replay.ts`（`VERSION_ID`、`replayUrl`）。
+- **代码位置**：`sw.ts`（当前视频、开始翻译、录音路径的开始、已保存字幕、资料库“在原站接着生成”几段）、`start-key.ts`、`start-outcome.ts`、`auto-note.ts`、`saved-text.ts`（`askedSource`、`currentSource`、`captionLanguages`、`continueState`、`continueSource`、`orderOthers` 等）、`replay.ts`（`VERSION_ID`、`replayUrl`）。
 - **谁在用**：面板（`detect`、`start`、`lookup`、`loadSaved`、`job`、`cancel`、`resume`、`captureState`、`openPage`、`openYoutube`、`openPost`）；网站专用通道（`vco.continue`）。
 - 接口见 [api.md](api.md) 3.7（认出视频）、3.8（开始任务）、3.9（上传字幕、停止、继续）、3.10（已保存字幕与共享）。
 
@@ -1014,7 +1014,7 @@
 
 **查找和加载已保存字幕**（F09.1）：
 
-- `lookup`：视频编号（后端的视频编号，2–5 个小写字母、`_`、1–40 位小写字母数字）、目标语言、领域格式不对 → `invalid`；自定义领域没写文字 → `none`。`POST /subtitle-matches`：有没结束的任务 → `active`；有自己的或别人共享的 → `found`；都没有 → `none`。登录失效 → `auth`；422 → `invalid`；其他 → `error`。
+- `lookup`：视频编号（后端的视频编号，2–5 个小写字母、`_`、1–40 位小写字母数字）、目标语言、领域格式不对 → `invalid`；自定义领域没写文字 → `none`。`POST /subtitle-matches`：有没结束的任务 → `active`；有自己的或别人共享的，或这个视频有你自己其他设置的字幕（回答的 `others` 不为空）→ `found`，带上 `others`（照后端的顺序）和 `othersTotal`（`others_total`；旧后端没有这两个字段时 `others` 为空、`othersTotal` 为 `others` 的行数）；都没有 → `none`。登录失效 → `auth`；422 → `invalid`；其他 → `error`。
 - `loadSaved`（加载到当前标签页）：别人共享的（`shared`）先确认当前视频还是它，再 `POST /subtitle-versions/{id}/reuse`（带视频信息；资料库多一项“来自共享”，F11.2）。然后读字幕（`GET /subtitle-versions/{id}/cues`），视频对不上 → `unavailable`；对上了交给浮窗显示、记进本会话（3.7）→ `ok`。登录失效 → `auth`；`not_found` → `unavailable`；其他 → `error`。
 
 **资料库“在原站接着生成”**（网站 `vco.continue` → `continueFromSite`；F10.7-v2，PROTO-001-v12）：
@@ -1042,6 +1042,8 @@
 | `currentSource(probe, source?)`、`continueState(v, current, unavailable)`、`continueSource(source, v)` | `saved-text.ts` | 上（`SourceKind`：`human_caption` / `platform_auto` / `audio`）。面板传进来的 `source` 都先经过 `askedSource` |
 | `captionLanguages(probe)` | `saved-text.ts` | 视频有字幕、但没有所选源语言时面板列出的语言：后端定的来源是人工字幕（X 叫作者字幕）就给 `human_caption_languages`，是 X 平台自动字幕就给 `platform_auto_languages`（旧接口没给时为空），其余（录声音、还没定来源、没有探测结果）为空。X 同时有作者字幕和平台自动字幕时只给作者字幕的（作者字幕没有所选语言时也不改用平台自动字幕）。给出的每种语言选了以后 `currentSource` 都不是 `null`（PLAN-038-v1，ISS-240） |
 | `savedDate`、`savedMeta`、`sourceName`、`partialKey` | `saved-text.ts` | 面板里已保存字幕的说明文字：保存日期 · 目标语言 · 领域；来源名称（中文句子里以英文字母开头的名称前加空格，用户 2026-10-17）；部分字幕用哪句说明（有没翻译成功的句子时说几句没翻译，一句都没有时说“视频还有部分没有字幕”，用户 2026-10-13） |
+| `OTHERS_SHOW`、`orderOthers(rows, target, lang)`、`sameSetting(r, target, domain, custom)` | `saved-text.ts` | 面板“这个视频已有你的字幕，但设置和现在选的不同”（ISS-258）：先显示 3 行；后端排好的 `others` 里，和现在目标语言相同（不分大小写）的一组放最前、组内不动，其他目标语言的几组按界面语言的语言名称（`languageName`）排（用户 2026-12-20 选 A）；和现在选的是同一种设置（目标语言不分大小写相同、领域相同、自定义描述去首尾空格后相同）的行要写源语言 |
+| `otherDomain`、`otherState`、`otherSource`、`otherWhat`、`othersLine` | `saved-text.ts` | 列表每一行的文字：领域（自定义写描述）；状态（完整字幕 / 正在生成 / 部分字幕）；源语言（记为 `und` 时写识别出的语言，识别不出写“自动识别”）；按钮的读屏名称“语言 · 领域（· 源语言）· 状态”；情况 B 那一行（英文 1 种时用单数 `popup.others.foundLineOne`） |
 | `feedNoteKinds(last, leftAudioJobId)` | `feed-notes.ts` | X 信息流说明（`FeedNote`：`caption` / `audio`） |
 | `replayUrl(canonicalUrl, versionId, ms)` | `replay.ts` | 拼回看链接（3.7） |
 
@@ -1051,8 +1053,9 @@
 - 同一次开始只用一个防重复编号；拿不到回答时不自动重发，再点开始才原样重发，服务器回原来的任务，不会建出两个。
 - 自动开始只开始一次；只停止网站说明框里你同意停止的那一个任务。
 - 面板没找到已保存字幕时显示“这次用哪种来源”一行和说明（`popup-video.tsx`）：`currentSource` 是人工字幕 / X 平台自动字幕 / 录声音时照各自的写；视频不可用（有 `unavailable_reason`）时只显示原因。**视频有字幕、但没有所选源语言**（`currentSource` 为 `null` 且 `captionLanguages` 不为空）时显示“✕ 字幕里没有所选的源语言”（`popup.pathNoLang`）和黄色提醒，列出 `captionLanguages` 的语言（最多 3 种，目标语言、英语排前，同 `captionSummary`；超过 3 种写共几种：`popup.noLangNote` / `popup.noLangNoteMore`），说明改成“自动识别”或其中一种就能开始；不点名所选的语言。这时仍不能开始（2026-10-17 决定），不显示录声音的说明（PLAN-038-v1 Q3 = A，PROTO-001-v27）。
+- **这个视频你自己其他设置的字幕**（`lookup` 的 `others`，`popup-video.tsx` 的 `Ready` / `OthersList`，PROTO-001-v29）：没找到时（情况 A）列表放在领域（和描述框）下面、来源一行上面，和现在目标语言相同的第一行是黄色主按钮、“开始翻译”降为次按钮，开始按钮上方说明“会另做一份新字幕”（开始不了时不显示）；找到自己的（情况 B）在最下面加收起的一行“这个视频还有 N 种其他设置的字幕 [查看]”；只找到别人共享的（情况 C）在共享那一块下面展开，从情况 B 点了“改用这份”时只有“返回”、不列。查找中保留上次展开显示的列表（情况 A / C），变灰、按钮不可点；查找失败只显示重试。点“改用这个设置”只改这一次面板上的源语言（`switch_source`）、目标语言、领域（自定义连描述），不改设置里的默认值，再查一次；查完焦点落到结果提示（`#o-result`）、来源一行（`#o-none-step`），或任务进度（`.ext-status`）。`LanguageSelect` 的值被外面改了时按新值重新判断“其他语言…”（两个方向）。
 
-**规则出处**：F07.1、F07.2、F07.3、F09.1、F09.2、F09.3、F10.7-v2、F11.2、F11.3；C5（P3，Q5）；DEC-011；ISS-085、ISS-088、ISS-208；ISS-181 S3；PLAN-006-v2-ISS-088-089-v2、-r1；ISS-238（PLAN-038-v1 Q1 = A，`askedSource`）；ISS-240（PLAN-038-v1 Q3 = A，`captionLanguages`，PROTO-001-v27）。
+**规则出处**：F07.1、F07.2、F07.3、F09.1、F09.2、F09.3、F10.7-v2、F11.2、F11.3；C5（P3，Q5）；DEC-011；ISS-085、ISS-088、ISS-208；ISS-181 S3；PLAN-006-v2-ISS-088-089-v2、-r1；ISS-238（PLAN-038-v1 Q1 = A，`askedSource`）；ISS-240（PLAN-038-v1 Q3 = A，`captionLanguages`，PROTO-001-v27）；ISS-258（PLAN-051-v1，PROTO-001-v29，`others`）。
 
 ### 3.3 站点识别与取字幕
 
@@ -1630,3 +1633,4 @@ X（`detect/x.ts`、`detect/x-parse.ts`、`page/x-main.ts`）：
 | 2026-12-13 | 3.7 浮窗：固定高度（三段、默认高度、头尾按实际量）、拉手、放不下（缩字 / 临时变高）、存法 `overlayHeight`、再留上一句（`heldView`，显示例外）、显示的先后；本机记录表加 `overlayHeight`；按独立审查中-2、低-5 改准显示的先后、`session` 带高度、最高还留 8 像素；按低-1、低-4、低-7 加拖动被打断 / 隐藏 / 换视频当作松开、只有上 / 下方向键不算滚页面、整个坏了当作没有；按复核低-8–10 补 `cancelResize()`、任务没了只结束不保存、换视频后新视频下次打开才用刚拉的高度 | ISS-241，PLAN-039-v1 |
 | 2026-12-14 | 新增 1.17 超级管理员恢复命令（`cli/recover_admin.py`、`app/admin.py` 的 4 个方法、设置 `admin_recover_lock_timeout_s`） | ISS-154，PLAN-041-v1 |
 | 2026-12-14 | 1.17 按独立审查：`app/admin.py` 挪出“代码位置”一行（只有命令文件算这个模块的代码，Plan 第六节第 11 条①）；补“没有任何账号持有超级管理员角色时只能手工修库” | PLAN-041-v1 独立审查低-5、建议② |
+| 2026-12-20 | 3.2 `lookup` 带上 `others` / `othersTotal`（只有其他设置的字幕也算 `found`）；加 `saved-text.ts` 的 `OTHERS_SHOW`、`orderOthers`、`sameSetting`、`otherDomain`、`otherState`、`otherSource`、`otherWhat`、`othersLine`；面板列出这个视频你自己其他设置的字幕、改用、`LanguageSelect` 跟着值变 | ISS-258，PLAN-051-v1 |

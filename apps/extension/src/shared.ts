@@ -1,5 +1,5 @@
 /** 说明书：docs/reference/modules.md 3.1（本机记录）、3.2（面板消息）（改这里时同步更新）。 */
-import type { Job, ResolveOut, SavedVersion } from '@vco/contracts';
+import type { Job, OtherVersion, ResolveOut, SavedVersion } from '@vco/contracts';
 import { fromBrowser, isUiLang, type UiLang } from '@vco/i18n';
 import type { Candidate, Detect } from './detect/types';
 import type { FeedNote } from './feed-notes';
@@ -65,7 +65,8 @@ export type StartResult =
   | { result: 'job'; job: Job }
   | { result: 'capture' | 'noaudio' | 'cache' | 'active' | 'rejected' | 'unavailable' | 'error' | 'notcontinuable' | 'changed' | 'moved' | 'notready'; job?: Job; reason?: string; activeJobId?: string };
 
-export type LookupResult = { result: 'found'; match: SavedVersion | null; shared: SavedVersion | null } | { result: 'active'; job: Job } | { result: 'none' | 'error' | 'auth' | 'invalid' };
+// others：这个视频你自己其他设置的字幕（ISS-258，后端已排好序）；othersTotal 是一共几种
+export type LookupResult = { result: 'found'; match: SavedVersion | null; shared: SavedVersion | null; others: OtherVersion[]; othersTotal: number } | { result: 'active'; job: Job } | { result: 'none' | 'error' | 'auth' | 'invalid' };
 
 export type LoadResult = { result: 'ok'; version: SavedVersion } | { result: 'unavailable' | 'error' | 'auth' };
 

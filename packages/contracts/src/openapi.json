@@ -10386,6 +10386,19 @@
                 "type": "null"
               }
             ]
+          },
+          "others": {
+            "items": {
+              "$ref": "#/components/schemas/OtherVersion"
+            },
+            "type": "array",
+            "title": "Others",
+            "default": []
+          },
+          "others_total": {
+            "type": "integer",
+            "title": "Others Total",
+            "default": 0
           }
         },
         "type": "object",
@@ -12252,6 +12265,65 @@
           "workers"
         ],
         "title": "OpsWorkers"
+      },
+      "OtherVersion": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "target_language": {
+            "type": "string",
+            "title": "Target Language"
+          },
+          "domain": {
+            "$ref": "#/components/schemas/SavedDomain"
+          },
+          "source_language": {
+            "type": "string",
+            "title": "Source Language"
+          },
+          "detected_source_language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detected Source Language"
+          },
+          "switch_source": {
+            "type": "string",
+            "title": "Switch Source"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "in_progress",
+              "complete",
+              "partial"
+            ],
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "target_language",
+          "domain",
+          "source_language",
+          "switch_source",
+          "status",
+          "created_at"
+        ],
+        "title": "OtherVersion",
+        "description": "ISS-258：这个视频你自己其他设置的一份字幕（面板列表里的一行，一种设置一行）"
       },
       "OverlayStyle": {
         "properties": {

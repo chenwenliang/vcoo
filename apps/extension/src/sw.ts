@@ -799,7 +799,9 @@ async function lookup(msg: Extract<PopupRequest, { type: 'lookup' }>): Promise<L
   try {
     const r = await (await authedClient()).post('/subtitle-matches', { video_id: msg.videoId, source_language: msg.source || 'auto', target_language: msg.target, domain: { id: msg.domain, custom_text: custom } });
     if (r.active_job) return { result: 'active', job: r.active_job };
-    return r.match || r.shared ? { result: 'found', match: r.match, shared: r.shared ?? null } : { result: 'none' };
+    // 旧后端没有 others（ISS-258）：照旧工作
+    const others = r.others ?? [];
+    return r.match || r.shared || others.length ? { result: 'found', match: r.match, shared: r.shared ?? null, others, othersTotal: r.others_total ?? others.length } : { result: 'none' };
   } catch (e) {
     if (isAuth(e)) {
       await forgetSession();

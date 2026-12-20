@@ -1,6 +1,6 @@
 /** 说明书：docs/reference/modules.md 3.2（改这里时同步更新）。文字与 PROTO-001-v7 相同。 */
-import type { SavedVersion } from '@vco/contracts';
-import { languageName, type UiLang } from '@vco/i18n';
+import type { OtherVersion, SavedVersion } from '@vco/contracts';
+import { HTML_LANG, languageName, type UiLang } from '@vco/i18n';
 import { humanFor } from './detect/captions';
 import { isUndetermined } from './detect/types';
 
@@ -58,3 +58,44 @@ export function continueSource(source: string, v: SavedVersion | null): string {
 export function partialKey(prefix: 'popup.saved.found' | 'popup.saved.loaded', stopped: boolean, untranslated: number): string {
   return `${prefix}${stopped ? 'Stopped' : 'Partial'}${untranslated > 0 ? '' : 'Gaps'}`;
 }
+
+// ---------- 这个视频你自己其他设置的字幕（ISS-258，PROTO-001-v29） ----------
+
+/** 列表先显示几行（不算语言小标题），多的收在“显示全部”里（PLAN-051 Q4） */
+export const OTHERS_SHOW = 3;
+
+const sameLang = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+
+/** 后端已排好序；只把“其他目标语言”的几组按界面语言的名称重排（名称只有插件有，用户 2026-12-20 选 A），组内与现在目标语言那一组不动 */
+export function orderOthers(rows: OtherVersion[], target: string, lang: UiLang): OtherVersion[] {
+  const groups = new Map<string, OtherVersion[]>();
+  for (const r of rows) groups.set(r.target_language, [...(groups.get(r.target_language) ?? []), r]);
+  const keys = [...groups.keys()];
+  const mine = keys.filter((k) => sameLang(k, target));
+  const rest = keys.filter((k) => !sameLang(k, target)).sort((a, b) => languageName(lang, a).localeCompare(languageName(lang, b), HTML_LANG[lang]));
+  return [...mine, ...rest].flatMap((k) => groups.get(k)!);
+}
+
+/** 和面板现在选的是同一种设置（只差源语言）：这样的行写明源语言 */
+export function sameSetting(r: OtherVersion, target: string, domain: string, custom: string): boolean {
+  if (!sameLang(r.target_language, target) || r.domain.id !== domain) return false;
+  return domain !== 'custom' || (r.domain.custom_text ?? '').trim() === custom.trim();
+}
+
+export const otherDomain = (t: T, r: OtherVersion): string => (r.domain.id === 'custom' ? (r.domain.custom_text ?? '') : t(`domain.${r.domain.id}`));
+
+export const otherState = (t: T, r: OtherVersion): string => t(r.status === 'in_progress' ? 'popup.others.stateRunning' : r.status === 'complete' ? 'popup.others.stateComplete' : 'popup.saved.badgePartial');
+
+/** 原文记为 und 的（录视频声音）写识别出的语言，识别不出写“自动识别”（同资料库） */
+export function otherSource(t: T, lang: UiLang, r: OtherVersion): string {
+  const src = isUndetermined(r.source_language) ? r.detected_source_language : r.source_language;
+  return t('popup.others.source', { lang: src ? languageName(lang, src) : t('popup.others.sourceAuto') });
+}
+
+/** 读屏名称里的这一行：简体中文 · 计算机（· 源语言：英语）· 部分字幕 */
+export function otherWhat(t: T, lang: UiLang, r: OtherVersion, showSource: boolean): string {
+  return [languageName(lang, r.target_language), otherDomain(t, r), ...(showSource ? [otherSource(t, lang, r)] : []), otherState(t, r)].join(' · ');
+}
+
+/** 情况 B 最下面那一行：英文 1 种时用单数 */
+export const othersLine = (t: T, lang: UiLang, n: number): string => (lang === 'en' && n === 1 ? t('popup.others.foundLineOne') : t('popup.others.foundLine', { n }));
